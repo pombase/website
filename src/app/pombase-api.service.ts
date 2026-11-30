@@ -4,7 +4,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { TermAndName, TermId, TermShort } from './pombase-query';
 import { Util } from './shared/util';
 import { Seq } from './seq';
-import { getAppConfig, ConfigOrganism, PanelConfig } from './config';
+import { getAppConfig, ConfigOrganism, PanelConfig, GeneExtRef } from './config';
 
 import { HttpRetryService, RetryOptions } from './http-retry.service';
 import { SolrTermSummary } from './complete.service';
@@ -693,6 +693,7 @@ export class GeneDetails {
   genotypes_by_uniquename: GenotypeShortByUniquename;
   gene_history: Array<GeneHistoryEntry>;
   split_by_parent_groups: OntSplitByGroups;
+  gene_external_references: Array<GeneExtRef>;
 }
 
 export class GenotypeDetails {
@@ -1446,7 +1447,8 @@ export class PombaseAPIService {
                            'ortholog_annotations', 'paralog_annotations',
                            'target_of_annotations', 'synonyms', 'name_descriptions',
                            'pdb_entries', 'transcripts',
-                           'interpro_matches', 'genetic_interactions']) {
+                           'interpro_matches', 'genetic_interactions',
+                           'gene_external_references']) {
       if (typeof(json[fieldName]) === 'undefined') {
         json[fieldName] = [];
       }

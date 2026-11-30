@@ -6,10 +6,10 @@
     <td class="ext-ref-name" *ngIf="!useNameAsLink">
       {{row.name}}
     </td>
-    <td *ngIf="!useNameAsLink">
+    <td class="ext-ref-link" *ngIf="!useNameAsLink">
       <a href="{{row.url}}">{{row.linkLabel}}</a>
     </td>
-    <td *ngIf="useNameAsLink">
+    <td class="ext-ref-link" *ngIf="useNameAsLink">
       <a href="{{row.url}}">{{row.name}}</a>
     </td>
     <td>

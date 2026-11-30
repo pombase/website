@@ -304,6 +304,12 @@ export interface ExamplePages {
   gocam: ExamplePageConfig;
 }
 
+export interface GeneExtRef {
+  external_id: string;
+  title: string;
+  xref_config_key: string;
+}
+
 export interface AppConfig {
   site_name: string;
   database_name: string;
@@ -1139,6 +1145,7 @@ export function getAppConfig(): AppConfig {
 }
 
 interface XrfConfig {
+  refType?: string;
   displayName: string;
   description: string;
   urlSyntax: string;
@@ -1228,14 +1235,16 @@ let xrfExtraConfigMap: { [key: string]: XrfConfig } = {
     website: "https://www.alliancegenome.org/",
   },
   ModelArchive: {
+    refType: 'Models',
     description: "ModelArchive repository for computational structure models",
     displayName: "ModelArchive",
-    urlSyntax: "https://doi.org/[example_id]",
+    urlSyntax: "https://modelarchive.org/doi/10.5452/[example_id]",
     website: "https://modelarchive.org/"
   },
 };
 
 export interface XrfDetails {
+  refType?: string;
   displayName: string;
   description: string;
   url: string;
@@ -1287,6 +1296,7 @@ export function getXrfWithPrefix(prefix: string, id: string): XrfDetails|undefin
 
     if (linkTemplate) {
       return {
+        refType: xrfDetail.refType,
         displayName: xrfDetail.displayName,
         description: xrfDetail.description,
         url: replaceExampleId(linkTemplate, id),

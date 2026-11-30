@@ -1,3 +1,7 @@
 .ext-ref-type, .ext-ref-name {
   white-space: nowrap;
 }
+
+.ext-ref-link {
+  min-width: 10em;
+}

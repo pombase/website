@@ -1,7 +1,8 @@
 import { Component, OnChanges, Input } from '@angular/core';
 
 import { getAppConfig, ExternalGeneReference,
-         makeGeneExternalUrl} from '../config';
+         makeGeneExternalUrl,
+         getXrfWithPrefix} from '../config';
 import { GeneDetails } from '../pombase-api.service';
 
 interface RefRow {
@@ -72,6 +73,21 @@ export class ExternalRefsTableComponent implements OnChanges {
           };
           this.table.push(row);
         }
+      }
+    }
+
+    for (const extRef of this.geneDetails.gene_external_references) {
+      const xrfDetails = getXrfWithPrefix(extRef.xref_config_key, extRef.external_id);
+
+      if (xrfDetails) {
+        const row: RefRow = {
+          refType: xrfDetails?.refType || xrfDetails?.displayName,
+          name: xrfDetails.displayName,
+          description: extRef.title,
+          linkLabel: extRef.external_id,
+          url: xrfDetails.url,
+        };
+        this.table.push(row);
       }
     }
   }
