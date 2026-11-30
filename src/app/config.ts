@@ -1226,7 +1226,13 @@ let xrfExtraConfigMap: { [key: string]: XrfConfig } = {
     displayName: "The Alliance of Genome Resources",
     urlSyntax: "https://www.alliancegenome.org/gene/[example_id]",
     website: "https://www.alliancegenome.org/",
-  }
+  },
+  ModelArchive: {
+    description: "ModelArchive repository for computational structure models",
+    displayName: "ModelArchive",
+    urlSyntax: "https://doi.org/[example_id]",
+    website: "https://modelarchive.org/"
+  },
 };
 
 export interface XrfDetails {
