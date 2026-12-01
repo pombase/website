@@ -1,5 +1,10 @@
 ## Genome statistics
 
+### Assembly versions
+
+ - Current assembly: [ASM294v3](https://www.ebi.ac.uk/ena/browser/view/GCA_000002945.3)
+ - Previous: [ASM294v2](https://www.ebi.ac.uk/ena/browser/view/GCA_000002945.2)
+
 ### Chromosomes
 
 <app-chromosome-overview></app-chromosome-overview>
