@@ -2750,7 +2750,7 @@
       "id" : "status/sequencing-updates"
    },
    {
-      "content" : "Genome statistics\n\nChromosomes\n\n``\n\nFeature type statistics\n\n``\n\nGenome Structure and Organisation\n\n- -\n Genome Size (sequenced portion, excluding rDNA)  12.57Mbp\n Number of Chromosomes  3\n Chromosome Size Range  2.45Mbp - 5.58Mbp\n Gene Density (genes per Mb)  552.7\n Genome GC Content  36.1%\n Intergenic Length (mean for protein coding genes)  227.4bp\n Intergenic GC Content (protein coding genes)  28.9%\n Mitochondrial Genome Size  19.4kbp\n Mitochondrial GC Content  30.1%\n - -\n\nSee also\n\n- Non-gene features",
+      "content" : "Genome statistics\n\nAssembly versions\n\n- Current assembly: ASM294v3\n- Previous: ASM294v2\n\nChromosomes\n\n``\n\nFeature type statistics\n\n``\n\nGenome Structure and Organisation\n\n- -\n Genome Size (sequenced portion, excluding rDNA)  12.57Mbp\n Number of Chromosomes  3\n Chromosome Size Range  2.45Mbp - 5.58Mbp\n Gene Density (genes per Mb)  552.7\n Genome GC Content  36.1%\n Intergenic Length (mean for protein coding genes)  227.4bp\n Intergenic GC Content (protein coding genes)  28.9%\n Mitochondrial Genome Size  19.4kbp\n Mitochondrial GC Content  30.1%\n - -\n\nSee also\n\n- Non-gene features",
       "heading" : "Documentation: Genome statistics",
       "id" : "status/statistics"
    },
