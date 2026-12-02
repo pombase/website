@@ -7,6 +7,7 @@ import { faWarning } from '@fortawesome/free-solid-svg-icons';
 import { FrontPageContentConfig, getAppConfig, PanelConfig } from '../config';
 import { DeployConfigService } from '../deploy-config.service';
 import { Util } from '../shared/util';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-front',
@@ -44,9 +45,14 @@ export class FrontComponent implements OnInit {
   frontBoxConf?: FrontPageContentConfig = undefined;
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private sanitizer: DomSanitizer,
               public deployConfigService: DeployConfigService) {
     const testimonialsPromise = this.pombaseApiService.getTestimonialConfig('random', 'front');
     testimonialsPromise.then(res => this.randomTestimonials = res);
+  }
+
+  sanitise(text: string): SafeHtml {
+    return this.sanitizer.bypassSecurityTrustHtml(text);
   }
 
   ngOnInit() {

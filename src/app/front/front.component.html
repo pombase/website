@@ -107,10 +107,10 @@
        class="bs-callout bs-callout-info front-right-row front-info-box">
     <details>
       <summary>
-        <span [innerHTML]="frontBoxConf.summary"></span>
+        <span [innerHTML]="sanitise(frontBoxConf.summary)"></span>
         <div><a class="summary-details">details ...</a></div>
       </summary>
-      <ng-component [innerHTML]="frontBoxConf.details" class="front-info-box-content"></ng-component>
+      <ng-component [innerHTML]="sanitise(frontBoxConf.details)" class="front-info-box-content"></ng-component>
     </details>
   </div>
 </div>
