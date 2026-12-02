@@ -84,6 +84,7 @@ Slack.
             </div>
           </li>
         </ul>
+        <div><a href="https://youtu.be/TsUrXttwyWI?list=PLUkIPHKkXe7Y">Recording (YouTube)</a></div>
       </td>
     </tr>
     <tr>
