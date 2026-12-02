@@ -537,9 +537,11 @@ sub lines_from_file
               push @lines, "<th>Release</th><th>Zenodo archive / DOI</th>\n";
               push @lines, "</thead>\n";
               for my $release_id (sort keys %$zenodo_doi_map) {
-                my $url = $zenodo_doi_map->{$release_id};
-                my $doi = $url =~ s|https://doi.org/(.*)|$1|r;
-                push @lines, "<tr><td>$release_id</td><td><a href='$url'>$doi</a></td></tr>\n";
+                my $release_year = $release_id =~ s/pombase-(\d\d\d\d)-\d\d-\d\d/$1/r;
+                my $release_url = "$base_url/monthly_releases/$release_year/$release_id";
+                my $zenodo_url = $zenodo_doi_map->{$release_id};
+                my $doi = $zenodo_url =~ s|https://doi.org/(.*)|$1|r;
+                push @lines, "<tr><td><a href='$release_url'>$release_id</a></td><td><a href='$zenodo_url'>$doi</a></td></tr>\n";
               }
               push @lines, "</table>\n";
               next;
