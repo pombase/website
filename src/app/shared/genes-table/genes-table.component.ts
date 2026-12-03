@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
@@ -21,7 +21,6 @@ import { TextOrTermId, Util } from '../util';
     selector: 'app-genes-table',
     templateUrl: './genes-table.component.html',
     styleUrls: ['./genes-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenesTableComponent implements OnInit {
@@ -95,6 +94,7 @@ export class GenesTableComponent implements OnInit {
               private queryRouterSerice: QueryRouterService,
               private settingsService: SettingsService,
               private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               public deployConfigService: DeployConfigService,
               private router: Router) {
     this.slimNames = this.geneResultConfig.slim_table_slim_names;
@@ -128,6 +128,7 @@ export class GenesTableComponent implements OnInit {
   }
 
   sortDisplayGenes(): void {
+    this.changeDetector.markForCheck();
     if (this.orderByFieldName === 'name' || this.orderByFieldName === '+name') {
       this.displayGenes.sort(Util.geneCompare);
     } else {
@@ -537,6 +538,7 @@ export class GenesTableComponent implements OnInit {
 
       this.pombaseApiService.getGeneSummaryMapPromise()
         .then((geneSummaries: GeneSummaryMap) => {
+          this.changeDetector.markForCheck();
           this.genes =
             this.queryResult.getRows().map((row) => {
               return geneSummaries[row.gene_uniquename];

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 import { ParalogAnnotation } from '../pombase-api.service';
 
@@ -8,7 +8,6 @@ import { getAnnotationTableConfig, AnnotationTableConfig } from '../config';
     selector: 'app-paralog-annotation-table',
     templateUrl: './paralog-annotation-table.component.html',
     styleUrls: ['./paralog-annotation-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ParalogAnnotationTableComponent implements OnInit {

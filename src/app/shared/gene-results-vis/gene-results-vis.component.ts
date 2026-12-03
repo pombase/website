@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ElementRef, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
@@ -108,7 +108,6 @@ class AttrValueConf {
     selector: 'app-gene-results-vis',
     templateUrl: './gene-results-vis.component.html',
     styleUrls: ['./gene-results-vis.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneResultsVisComponent implements OnInit {
@@ -172,6 +171,7 @@ export class GeneResultsVisComponent implements OnInit {
   constructor(private settingsService: SettingsService,
               private queryService: QueryService,
               private router: Router,
+              private changeDetector: ChangeDetectorRef,
               private modalService: BsModalService) {
   }
 
@@ -519,6 +519,7 @@ export class GeneResultsVisComponent implements OnInit {
                                                                ancestorTerms, 'none');
     this.queryService.postQuery(geneListQuery, outputOptions)
       .then(results => {
+        this.changeDetector.markForCheck();
         this.loading = false;
         this.geneDataMap = this.makeGeneDataMap(results);
         this.sortGeneUniquenames();
@@ -527,6 +528,7 @@ export class GeneResultsVisComponent implements OnInit {
   }
 
   updateDisplayData(): void {
+    this.changeDetector.markForCheck();
     if (Object.keys(this.geneDataMap).length > 0) {
       this.activeColumnNames = [];
       for (const visConfigName of this.visColumnNames) {
@@ -720,6 +722,7 @@ export class GeneResultsVisComponent implements OnInit {
     this.columnsSubscription =
       this.settingsService.extraGeneVisColumns$
         .subscribe(extraColumns => {
+          this.changeDetector.markForCheck();
           this.extraColumns = extraColumns;
 
           this.initialise();

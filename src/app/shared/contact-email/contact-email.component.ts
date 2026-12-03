@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 import { getAppConfig } from '../../config';
 
@@ -6,7 +6,6 @@ import { getAppConfig } from '../../config';
     selector: 'app-contact-email',
     templateUrl: './contact-email.component.html',
     styleUrls: ['./contact-email.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ContactEmailComponent implements OnInit {

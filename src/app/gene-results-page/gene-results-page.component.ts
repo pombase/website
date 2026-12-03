@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Subscription, timer } from 'rxjs';
 import { QueryService } from '../query.service';
@@ -9,7 +9,6 @@ import { getAppConfig } from '../config';
     selector: 'app-gene-results-page',
     templateUrl: './gene-results-page.component.html',
     styleUrls: ['./gene-results-page.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneResultsPageComponent implements OnInit, OnDestroy {
@@ -20,6 +19,7 @@ export class GeneResultsPageComponent implements OnInit, OnDestroy {
   err?: string;
 
   constructor(private queryService: QueryService,
+              private changeDetector: ChangeDetectorRef,
               private router: Router,
               private route: ActivatedRoute) { }
 
@@ -28,7 +28,9 @@ export class GeneResultsPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+
     this.route.params.forEach((params: Params) => {
+      this.changeDetector.markForCheck();
 
       this.mode = params['mode'];
 
@@ -75,10 +77,12 @@ export class GeneResultsPageComponent implements OnInit, OnDestroy {
     }
     this.timerSubscription = timer$.subscribe(_ => {
       this.showLoading = true;
+      this.changeDetector.markForCheck();
     });
     this.err = undefined;
     resultPromise
       .then(results => {
+        this.changeDetector.markForCheck();
         if (results instanceof QueryResult) {
           this.results = results;
         } else {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 
@@ -9,7 +9,6 @@ import { AppConfig, getAppConfig } from '../config';
     selector: 'app-term-genotypes-view',
     templateUrl: './term-genotypes-view.component.html',
     styleUrls: ['./term-genotypes-view.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermGenotypesViewComponent implements OnInit {
@@ -18,6 +17,7 @@ export class TermGenotypesViewComponent implements OnInit {
   appConfig: AppConfig = getAppConfig();
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               private route: ActivatedRoute,
               private titleService: Title,
               private meta: Meta) { }
@@ -37,11 +37,14 @@ export class TermGenotypesViewComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['termid'] !== undefined) {
+        this.changeDetector.markForCheck();
         let termid = params['termid'];
         this.pombaseApiService.getTerm(termid)
               .then(termDetails => {
+                this.changeDetector.markForCheck();
                 this.termDetails = termDetails;
                 this.setPageTitle();
               });

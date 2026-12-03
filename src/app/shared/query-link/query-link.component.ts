@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 import { QueryService } from '../../query.service';
 import { QueryRouterService } from '../../query-router.service';
@@ -7,7 +7,6 @@ import { QueryRouterService } from '../../query-router.service';
     selector: 'app-query-link',
     templateUrl: './query-link.component.html',
     styleUrls: ['./query-link.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryLinkComponent implements OnInit {

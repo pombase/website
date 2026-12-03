@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 import { getAppConfig } from '../../config';
 
@@ -6,7 +6,6 @@ import { getAppConfig } from '../../config';
     selector: 'app-social-contact',
     templateUrl: './social-contact.component.html',
     styleUrls: ['./social-contact.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SocialContactComponent implements OnInit {

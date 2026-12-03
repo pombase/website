@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { ChromosomeConfig, getXrfWithPrefix, getAppConfig } from '../../config';
 import { PombaseAPIService } from '../../pombase-api.service';
@@ -16,7 +16,6 @@ interface DisplayChromosome extends ChromosomeConfig {
     selector: 'app-chromosome-overview',
     templateUrl: './chromosome-overview.component.html',
     styleUrls: ['./chromosome-overview.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ChromosomeOverviewComponent implements OnInit {
@@ -29,7 +28,8 @@ export class ChromosomeOverviewComponent implements OnInit {
   totalGeneCount = 0;
   totalCodingGeneCount = 0;
 
-  constructor(private pombaseApiService: PombaseAPIService) { }
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) { }
 
   chrBarWidth(chr: DisplayChromosome): number {
     return Math.trunc(200 * chr.length / this.longestChrLength + 1.0) / 10;
@@ -61,6 +61,7 @@ export class ChromosomeOverviewComponent implements OnInit {
 
     this.pombaseApiService.getChromosomeSummaryMapPromise()
       .then(chrSummaryMap => {
+        this.changeDetector.markForCheck();
         this.appConfig.chromosomes.map(chrConfig => {
           if (chrSummaryMap[chrConfig.name]) {
             const chr = chrSummaryMap[chrConfig.name];

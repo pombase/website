@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, ChangeDetectorRef,  } from '@angular/core';
 import { QueryResult, TermAndName } from '../../pombase-query';
 import { Util, TextOrTermId } from '../util';
 
@@ -6,7 +6,6 @@ import { Util, TextOrTermId } from '../util';
     selector: 'app-gene-results',
     templateUrl: './gene-results.component.html',
     styleUrls: ['./gene-results.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneResultsComponent implements OnInit, OnChanges {
@@ -18,12 +17,13 @@ export class GeneResultsComponent implements OnInit, OnChanges {
   descriptionParts: Array<TextOrTermId> = [];
   termsInQuery: Array<TermAndName> = [];
 
-  constructor() { }
+  constructor(private changeDetector: ChangeDetectorRef) { }
 
   ngOnInit() {
   }
 
   ngOnChanges() {
+    this.changeDetector.markForCheck();
     this.description = '';
     this.descriptionParts = [];
     if (this.results) {

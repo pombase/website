@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { ChromosomeConfig, getAppConfig, QueryNodeConfig } from '../config';
 import { GeneQueryNode, GenomeRangeNode, NodeEventDetails } from '../pombase-query';
 import { PombaseAPIService } from '../pombase-api.service';
@@ -12,7 +12,6 @@ interface DisplayChromosome extends ChromosomeConfig {
     selector: 'app-query-genome-range-node',
     templateUrl: './query-genome-range-node.component.html',
     styleUrls: ['./query-genome-range-node.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryGenomeRangeNodeComponent implements OnInit, OnChanges {

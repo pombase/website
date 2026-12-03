@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
 import { QueryNodeConfig } from '../config';
 import { FloatRangeNode, GeneQueryNode, IntRangeNode, NodeEventDetails } from '../pombase-query';
 
@@ -6,7 +6,6 @@ import { FloatRangeNode, GeneQueryNode, IntRangeNode, NodeEventDetails } from '.
     selector: 'app-query-range-node',
     templateUrl: './query-range-node.component.html',
     styleUrls: ['./query-range-node.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryRangeNodeComponent implements OnInit, OnChanges {

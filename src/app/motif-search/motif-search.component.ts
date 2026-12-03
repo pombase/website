@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { firstValueFrom, Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -22,7 +22,6 @@ enum SearchState {
     selector: 'app-motif-search',
     templateUrl: './motif-search.component.html',
     styleUrls: ['./motif-search.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MotifSearchComponent implements OnInit {
@@ -47,6 +46,7 @@ export class MotifSearchComponent implements OnInit {
 
   constructor(pombaseApiService: PombaseAPIService,
               private queryRouterService: QueryRouterService,
+              private changeDetector: ChangeDetectorRef,
               private motifService: MotifService) {
     this.appConfig = getAppConfig();
 
@@ -56,7 +56,10 @@ export class MotifSearchComponent implements OnInit {
     }
 
     pombaseApiService.getGeneSummaryMapPromise()
-      .then(geneSummaries => this.geneSummaries = geneSummaries);
+      .then(geneSummaries => {
+        this.changeDetector.markForCheck();
+        this.geneSummaries = geneSummaries;
+      });
 
     this.motifSub = this.motifChanged.pipe(
       map(motif => {

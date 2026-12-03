@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 
 import { SolrSearchService, SolrSearchResults } from '../../solr-search.service';
 import { PombaseAPIService, GeneSummaryMap } from '../../pombase-api.service';
@@ -19,7 +19,6 @@ enum SearchState {
     selector: 'app-faceted-search',
     templateUrl: './faceted-search.component.html',
     styleUrls: ['./faceted-search.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FacetedSearchComponent implements OnInit {
@@ -46,10 +45,14 @@ export class FacetedSearchComponent implements OnInit {
 
   constructor(pombaseApiService: PombaseAPIService,
               private settingsService: SettingsService,
+              private changeDetector: ChangeDetectorRef,
               private solrSearch: SolrSearchService) {
 
     pombaseApiService.getGeneSummaryMapPromise()
-      .then(geneSummaries => this.geneSummaries = geneSummaries);
+      .then(geneSummaries => {
+        this.changeDetector.markForCheck();
+        this.geneSummaries = geneSummaries;
+      });
 
     this.solrSub = this.queryChanged.pipe(
       map(query => {
@@ -68,6 +71,7 @@ export class FacetedSearchComponent implements OnInit {
       distinctUntilChanged(),
       switchMap(query => this.solrSearch.search(this.scope, query)))
       .subscribe((results: SolrSearchResults) => {
+        this.changeDetector.markForCheck();
         if (results.status === 'Ok') {
           this.results = results;
           this.processResults(this.results);
@@ -108,15 +112,18 @@ export class FacetedSearchComponent implements OnInit {
   }
 
   queryChange(query: string): void {
+    this.changeDetector.markForCheck();
     this.queryChanged.next(query);
   }
 
   resetSearch(): void {
+    this.changeDetector.markForCheck();
     this.query = '';
     this.queryChange('');
   }
 
   ngOnInit() {
+    this.changeDetector.markForCheck();
     this.query = this.settingsService.currentSearchText;
     this.queryChange(this.query);
 

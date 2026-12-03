@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 import { PombaseAPIService, APIError } from '../../pombase-api.service';
 
@@ -55,7 +55,6 @@ const conf: { [key: string]: StatusConfig } = {
     selector: 'app-characterisation-status-table',
     templateUrl: './characterisation-status-table.component.html',
     styleUrls: ['./characterisation-status-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CharacterisationStatusTableComponent implements OnInit {

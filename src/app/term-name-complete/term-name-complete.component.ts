@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnChanges } from '@angular/core';
 import { CompleteService } from '../complete.service';
 import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
 
@@ -11,7 +11,6 @@ import { TermShort } from '../pombase-query';
     selector: 'app-term-name-complete',
     templateUrl: './term-name-complete.component.html',
     styleUrls: ['./term-name-complete.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermNameCompleteComponent implements OnInit, OnChanges {

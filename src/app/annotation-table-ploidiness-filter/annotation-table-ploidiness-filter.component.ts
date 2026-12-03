@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges } from '@angular/core';
 
 import { TermAnnotation, AnnotationTable } from '../pombase-api.service';
 import { FilterConfig } from '../config';
@@ -16,7 +16,6 @@ class SelectData {
     selector: 'app-annotation-table-ploidiness-filter',
     templateUrl: './annotation-table-ploidiness-filter.component.html',
     styleUrls: ['./annotation-table-ploidiness-filter.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTablePloidinessFilterComponent implements OnInit, OnChanges {

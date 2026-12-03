@@ -1,4 +1,5 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChange, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter,
+         OnChanges, SimpleChange, ChangeDetectorRef } from '@angular/core';
 
 import { TermAnnotation, AnnotationTable, PombaseAPIService, TermSubsets } from '../pombase-api.service';
 import { FilterConfig, TermFilterCategory } from '../config';
@@ -18,7 +19,6 @@ class SelectData {
     selector: 'app-annotation-table-term-filter',
     templateUrl: './annotation-table-term-filter.component.html',
     styleUrls: ['./annotation-table-term-filter.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableTermFilterComponent implements OnInit, OnChanges {
@@ -46,14 +46,17 @@ export class AnnotationTableTermFilterComponent implements OnInit, OnChanges {
     }
   }
 
-  constructor(pombaseApiService: PombaseAPIService) {
+  constructor(pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,) {
     this.subsetPromise = pombaseApiService.getTermSubsets();
   }
 
   ngOnInit() {
+    this.changeDetector.markForCheck();
   }
 
   processChanges(termCategories: Array<TermFilterCategory>): void {
+    this.changeDetector.markForCheck();
     this.choiceData = [];
 
     let seenAncestors: { [key: string]: boolean } = {};
@@ -128,6 +131,8 @@ export class AnnotationTableTermFilterComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: { [propName: string]: SimpleChange }) {
+    this.changeDetector.markForCheck();
+
     // reset unless the only change is moving the annotation table to
     // Details mode
     if (Object.keys(changes).length != 1 ||

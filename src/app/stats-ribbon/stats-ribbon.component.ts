@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { Metadata, DatabaseStatistics, StatCountsByTaxon,
          PombaseAPIService } from '../pombase-api.service';
@@ -8,7 +8,6 @@ import { getAppConfig, ConfigOrganism } from '../config';
     selector: 'app-stats-ribbon',
     templateUrl: './stats-ribbon.component.html',
     styleUrls: ['./stats-ribbon.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StatsRibbonComponent implements OnInit {
@@ -21,7 +20,8 @@ export class StatsRibbonComponent implements OnInit {
   dbCreationDate: string|undefined = undefined;
   appConfig = getAppConfig();
 
-  constructor(private pombaseApiService: PombaseAPIService) { }
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) { }
 
   ngOnInit() {
 
@@ -29,6 +29,7 @@ export class StatsRibbonComponent implements OnInit {
 
     this.pombaseApiService.getMetadata()
       .then(metadata => {
+        this.changeDetector.markForCheck();
         this.metadata = metadata;
         const dateVersionMatch = this.metadata.date_version.match(/^\d\d\d\d-\d\d-\d\d/g);
         if (dateVersionMatch) {
@@ -40,6 +41,7 @@ export class StatsRibbonComponent implements OnInit {
 
     this.pombaseApiService.getStatistics()
       .then(stats => {
+        this.changeDetector.markForCheck();
         this.stats = stats;
         if (this.configOrganism) {
           this.organismStats = stats.by_taxon[this.configOrganism.taxonid];

@@ -1,4 +1,4 @@
-import { Component, OnChanges, Input, Inject, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnChanges, Input, Inject, ElementRef, ViewChild } from '@angular/core';
 
 import { saveAs } from 'file-saver';
 
@@ -11,7 +11,6 @@ import { getAppConfig, replaceFieldsInUrl } from '../config';
     selector: 'app-transcript-sequence-select',
     templateUrl: './transcript-sequence-select.component.html',
     styleUrls: ['./transcript-sequence-select.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TranscriptSequenceSelectComponent implements OnChanges {

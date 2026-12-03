@@ -1,7 +1,6 @@
 import {
   Component, OnInit, Input, Output, OnChanges,
-  EventEmitter,
-  ChangeDetectionStrategy
+  EventEmitter, ChangeDetectorRef
 } from '@angular/core';
 
 import { TermAnnotation, AnnotationTable } from '../pombase-api.service';
@@ -13,7 +12,6 @@ import { TableViewState } from '../pombase-types';
     selector: 'app-annotation-table-filters',
     templateUrl: './annotation-table-filters.component.html',
     styleUrls: ['./annotation-table-filters.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableFiltersComponent implements OnInit, OnChanges {
@@ -27,6 +25,7 @@ export class AnnotationTableFiltersComponent implements OnInit, OnChanges {
   scopeFilterConfig: Array<FilterConfig> = [];
 
   filterChanged(filterType: string, event: AnnotationFilter) {
+    this.changeDetector.markForCheck();
     if (event) {
       this.currentFilters[filterType] = event;
     } else {
@@ -46,12 +45,14 @@ export class AnnotationTableFiltersComponent implements OnInit, OnChanges {
     }
   }
 
-  constructor() { }
+  constructor(private changeDetector: ChangeDetectorRef) { }
 
   ngOnInit() {
+    this.changeDetector.markForCheck();
   }
 
   ngOnChanges() {
+    this.changeDetector.markForCheck();
     this.scopeFilterConfig =
       this.filterConfig.filter(conf => {
         return conf.scope.indexOf(this.scope) !== -1 &&

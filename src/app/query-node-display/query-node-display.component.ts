@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnChanges } from '@angular/core';
 
 import { GeneQuery, GeneListNode, TermNode, SubsetNode,
          GeneQueryNode, TermShort,
@@ -12,7 +12,6 @@ import { ConfigOrganism, getAppConfig,
     selector: 'app-query-node-display',
     templateUrl: './query-node-display.component.html',
     styleUrls: ['./query-node-display.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryNodeDisplayComponent implements OnInit, OnChanges {

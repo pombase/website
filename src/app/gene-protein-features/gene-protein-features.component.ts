@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 
 import { ActivatedRoute, Params } from '@angular/router';
 import { GeneDetails, PombaseAPIService } from '../pombase-api.service';
@@ -9,7 +9,6 @@ import { DeployConfigService } from '../deploy-config.service';
     selector: 'app-gene-protein-features',
     templateUrl: './gene-protein-features.component.html',
     styleUrls: ['./gene-protein-features.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneProteinFeaturesComponent implements OnInit {
@@ -20,6 +19,7 @@ export class GeneProteinFeaturesComponent implements OnInit {
   featureTableVisible = false;
 
   constructor(private sanitizer: DomSanitizer,
+              private changeDetector: ChangeDetectorRef,
               private pombaseApiService: PombaseAPIService,
               private route: ActivatedRoute,
               public deployConfigService: DeployConfigService) {
@@ -30,12 +30,15 @@ export class GeneProteinFeaturesComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
     this.route.params.forEach((params: Params) => {
       if (params['uniquename'] !== undefined) {
+          this.changeDetector.markForCheck();
           const uniquename = params['uniquename'];
 
           this.pombaseApiService.getGene(uniquename)
             .then(geneDetails => {
+              this.changeDetector.markForCheck();
               this.geneDetails = geneDetails;
 
               if (this.geneDetails.uniprot_identifier) {

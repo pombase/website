@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 import { QueryService, QueryOutputOptions } from '../../query.service';
 import { QueryResult } from '../../pombase-query';
@@ -8,7 +8,6 @@ import { Subscription } from 'rxjs';
     selector: 'app-predefined-query-results',
     templateUrl: './predefined-query-results.component.html',
     styleUrls: ['./predefined-query-results.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PredefinedQueryResultsComponent implements OnInit {

@@ -1,7 +1,6 @@
 import {
   Component, OnInit, Input,
-  Inject, HostListener,
-  ChangeDetectionStrategy
+  Inject, HostListener
 } from '@angular/core';
 import { getAppConfig, AppConfig } from '../../config';
 
@@ -9,7 +8,6 @@ import { getAppConfig, AppConfig } from '../../config';
     selector: 'app-page-contents-menu',
     templateUrl: './page-contents-menu.component.html',
     styleUrls: ['./page-contents-menu.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PageContentsMenuComponent implements OnInit {

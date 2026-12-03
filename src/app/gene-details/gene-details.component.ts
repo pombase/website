@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Inject, ChangeDetectorRef } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -23,7 +23,6 @@ import { AnnotationTableIntersection } from '../annotation-table-intersection-ev
     selector: 'app-gene-details',
     templateUrl: './gene-details.component.html',
     styleUrls: ['./gene-details.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneDetailsComponent implements OnInit {
@@ -71,6 +70,7 @@ export class GeneDetailsComponent implements OnInit {
               private route: ActivatedRoute,
               private titleService: Title,
               public deployConfigService: DeployConfigService,
+              private changeDetector: ChangeDetectorRef,
               private readonly meta: Meta,
               @Inject('Window') private window: any
              ) { }
@@ -452,10 +452,12 @@ export class GeneDetailsComponent implements OnInit {
   ngOnInit(): void {
     this.route.params.forEach((params: Params) => {
       if (params['uniquename'] !== undefined) {
+          this.changeDetector.markForCheck();
           let uniquename = params['uniquename'];
 
           this.pombaseApiService.getGene(uniquename)
             .then(geneDetails => {
+              this.changeDetector.markForCheck();
               this.geneDetails = geneDetails;
               this.externalLinks =
                 this.appConfig.getGenePageExternalLinks(this.geneDetails);

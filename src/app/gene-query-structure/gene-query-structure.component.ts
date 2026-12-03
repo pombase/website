@@ -1,11 +1,10 @@
-import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { GeneBoolNode, GeneQuery, GeneQueryNode } from '../pombase-query';
 
 @Component({
     selector: 'app-gene-query-structure',
     templateUrl: './gene-query-structure.component.html',
     styleUrls: ['./gene-query-structure.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneQueryStructureComponent implements OnInit {

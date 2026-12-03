@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, Output, EventEmitter } from '@angular/core';
 import { TermAnnotation, AnnotationTable } from '../pombase-api.service';
 import { FilterConfig } from '../config';
 import { AnnotationExtensionFilter } from '../filtering/annotation-extension-filter';
@@ -17,7 +17,6 @@ class SelectData {
     selector: 'app-annotation-table-extension-filter',
     templateUrl: './annotation-table-extension-filter.component.html',
     styleUrls: ['./annotation-table-extension-filter.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableExtensionFilterComponent implements OnInit, OnChanges {

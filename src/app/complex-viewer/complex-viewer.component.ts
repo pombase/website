@@ -1,5 +1,4 @@
-import { Component, OnInit, OnChanges, Input,
-         ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, ChangeDetectorRef } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { PombaseAPIService, GeneSummaryMap, GeneSummary,
          GeneDetails, ProteinComplexDetails,
@@ -10,7 +9,6 @@ import { getAppConfig, getXrfWithPrefix } from '../config';
   selector: 'app-complex-viewer',
   templateUrl: './complex-viewer.component.html',
   styleUrl: './complex-viewer.component.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
 export class ComplexViewerComponent implements OnInit, OnChanges {

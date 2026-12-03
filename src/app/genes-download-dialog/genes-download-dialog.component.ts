@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ViewChild, OnInit } from '@angular/core';
 
 import { saveAs } from 'file-saver';
 import { BsModalRef } from 'ngx-bootstrap/modal';
@@ -14,7 +14,6 @@ import { SettingsService } from '../settings.service';
     selector: 'app-genes-download-dialog',
     templateUrl: './genes-download-dialog.component.html',
     styleUrls: ['./genes-download-dialog.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenesDownloadDialogComponent implements OnInit {

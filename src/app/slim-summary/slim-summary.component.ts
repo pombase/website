@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectorRef } from '@angular/core';
 
 import { TermSubsets, PombaseAPIService, GeneDetails } from '../pombase-api.service';
 import { AnnotationType, getAnnotationTableConfig } from '../config';
@@ -18,7 +18,6 @@ class SlimSubsetElement implements TermShort {
     selector: 'app-slim-summary',
     templateUrl: './slim-summary.component.html',
     styleUrls: ['./slim-summary.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SlimSummaryComponent implements OnInit, OnChanges {
@@ -56,7 +55,8 @@ export class SlimSummaryComponent implements OnInit, OnChanges {
     return ret;
   }
 
-  constructor(private pombaseApiService: PombaseAPIService) {
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) {
     this.subsetPromise = this.pombaseApiService.getTermSubsets();
   }
 
@@ -64,9 +64,11 @@ export class SlimSummaryComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
+    this.changeDetector.markForCheck();
     this.annotationType = getAnnotationTableConfig().getAnnotationType(this.annotationTypeName);
     this.subsetPromise
       .then((subsets) => {
+        this.changeDetector.markForCheck();
         let allAncestors = this.getAllAncestors();
         this.geneSlimTerms = [];
         const slimSubsetName = this.annotationType!.slim_subset_name;

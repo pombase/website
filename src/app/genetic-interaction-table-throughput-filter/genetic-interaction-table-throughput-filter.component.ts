@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges } from '@angular/core';
 
 import { GeneticInteractionGroup, ThroughputType } from '../pombase-api.service';
 import { FilterConfig } from '../config';
@@ -18,7 +18,6 @@ class SelectData {
     selector: 'app-genetic-interaction-table-throughput-filter',
     templateUrl: './genetic-interaction-table-throughput-filter.component.html',
     styleUrls: ['./genetic-interaction-table-throughput-filter.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneticInteractionTableThroughputFilterComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
 import { AppConfig, getAppConfig } from '../config';
@@ -8,7 +8,6 @@ import { ReferenceDetails, APIError, PombaseAPIService, GeneShort } from '../pom
     selector: 'app-ref-genes-view',
     templateUrl: './ref-genes-view.component.html',
     styleUrls: ['./ref-genes-view.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RefGenesViewComponent implements OnInit {
@@ -23,6 +22,7 @@ export class RefGenesViewComponent implements OnInit {
   genes: Array<GeneShort>;
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               private route: ActivatedRoute,
               private titleService: Title,
               private meta: Meta) {
@@ -45,12 +45,15 @@ export class RefGenesViewComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['uniquename'] !== undefined) {
+        this.changeDetector.markForCheck();
         this.genes = [];
         let uniquename = params['uniquename'] as string;
         this.pombaseApiService.getReference(uniquename)
           .then(refDetails => {
+            this.changeDetector.markForCheck();
             this.apiError = undefined;
             this.refDetails = refDetails;
             let re = /(PMID):(\d+)/i;

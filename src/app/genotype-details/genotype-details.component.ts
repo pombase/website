@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 
@@ -14,7 +14,6 @@ import { MenuItem } from '../types';
     selector: 'app-genotype-details',
     templateUrl: './genotype-details.component.html',
     styleUrls: ['./genotype-details.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenotypeDetailsComponent implements OnInit {
@@ -34,6 +33,7 @@ export class GenotypeDetailsComponent implements OnInit {
   constructor(private pombaseApiService: PombaseAPIService,
               private route: ActivatedRoute,
               private titleService: Title,
+              private changeDetector: ChangeDetectorRef,
               private readonly meta: Meta) { }
 
   displayNameLong(): string {
@@ -100,11 +100,14 @@ export class GenotypeDetailsComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['uniquename'] !== undefined) {
+        this.changeDetector.markForCheck();
         let uniquename = params['uniquename'];
         this.pombaseApiService.getGenotype(uniquename)
           .then(genotypeDetails => {
+            this.changeDetector.markForCheck();
             this.genotypeDetails = genotypeDetails;
             this.setDisplayName();
             this.annotationTypeNames = [];

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 import { GenotypeShort } from '../pombase-api.service';
 
@@ -6,7 +6,6 @@ import { GenotypeShort } from '../pombase-api.service';
     selector: 'app-genotype-link',
     templateUrl: './genotype-link.component.html',
     styleUrls: ['./genotype-link.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenotypeLinkComponent implements OnInit {

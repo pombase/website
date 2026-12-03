@@ -1,4 +1,4 @@
-import { Component, OnChanges, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnChanges, Input } from '@angular/core';
 
 import { getAppConfig, ExternalGeneReference,
          makeGeneExternalUrl,
@@ -17,7 +17,6 @@ interface RefRow {
     selector: 'app-external-refs-table',
     templateUrl: './external-refs-table.component.html',
     styleUrls: ['./external-refs-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ExternalRefsTableComponent implements OnChanges {

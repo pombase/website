@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
 import { GeneticInteractionTable, GeneticInteractionGroup } from '../pombase-api.service';
 import { FilterConfig } from '../config';
@@ -8,7 +8,6 @@ import { FilterCombiner, GeneticInteractionFilter } from '../filtering';
     selector: 'app-genetic-interaction-table-filters',
     templateUrl: './genetic-interaction-table-filters.component.html',
     styleUrls: ['./genetic-interaction-table-filters.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneticInteractionTableFiltersComponent implements OnInit {

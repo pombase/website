@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { PombaseAPIService, Metadata } from '../../pombase-api.service';
 import { getAppConfig } from '../../config';
 
@@ -13,7 +13,6 @@ class OntologyDetail {
   selector: 'app-dataset-versions',
   templateUrl: './dataset-versions.component.html',
   styleUrl: './dataset-versions.component.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DatasetVersionsComponent implements OnInit {
@@ -22,11 +21,13 @@ export class DatasetVersionsComponent implements OnInit {
 
   cvDetails: Array<OntologyDetail> = [];
 
-  constructor(private pombaseApiService: PombaseAPIService) { }
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     this.pombaseApiService.getMetadata()
       .then(metadata => {
+        this.changeDetector.markForCheck();
         this.metadata = metadata;
 
         let dataSourceNames = Object.keys(metadata.data_source_versions);

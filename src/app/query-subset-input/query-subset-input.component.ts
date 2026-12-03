@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { QueryNodeConfig } from '../config';
 import { GeneQueryNode, NodeEventDetails, SubsetNode } from '../pombase-query';
 
@@ -6,7 +6,6 @@ import { GeneQueryNode, NodeEventDetails, SubsetNode } from '../pombase-query';
     selector: 'app-query-subset-input',
     templateUrl: './query-subset-input.component.html',
     styleUrls: ['./query-subset-input.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QuerySubsetInputComponent implements OnInit {

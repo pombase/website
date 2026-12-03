@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 
@@ -17,7 +17,6 @@ import { NotDirectionSelectDialogComponent } from '../not-direction-select-dialo
     selector: 'app-query-history',
     templateUrl: './query-history.component.html',
     styleUrls: ['./query-history.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryHistoryComponent implements OnInit, OnDestroy {
@@ -49,7 +48,8 @@ export class QueryHistoryComponent implements OnInit, OnDestroy {
   constructor(private modalService: BsModalService,
               private queryService: QueryService,
               private toastr: ToastrService,
-              public deployConfigService: DeployConfigService) {
+              public deployConfigService: DeployConfigService,
+              private changeDetector: ChangeDetectorRef) {
     this.importExportVisible = !deployConfigService.productionMode();
   }
 
@@ -58,6 +58,7 @@ export class QueryHistoryComponent implements OnInit, OnDestroy {
   }
 
   sortEntries(): void {
+    this.changeDetector.markForCheck();
     if (this.sortColumn === 'default') {
       this.sortedHistoryEntries = this.historyEntries;
     } else {
@@ -224,6 +225,7 @@ export class QueryHistoryComponent implements OnInit, OnDestroy {
     let fileReader = new FileReader();
 
     fileReader.onloadend = (e) => {
+      this.changeDetector.markForCheck();
       const errorString = this.queryService.saveImportedQueries(fileReader.result as string);
       if (errorString) {
         this.toastr.error(errorString);

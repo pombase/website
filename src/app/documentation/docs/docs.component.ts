@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, OnDestroy, Renderer2, AfterViewInit, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Inject, OnDestroy, Renderer2, AfterViewInit, DOCUMENT, ChangeDetectorRef } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Title } from '@angular/platform-browser';
 
@@ -18,7 +18,6 @@ const urlRe = new RegExp('/([^/]+)(?:/([^/]+))?');
     selector: 'app-docs',
     templateUrl: './docs.component.html',
     styleUrls: ['./docs.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
@@ -37,6 +36,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
               private pombaseApi: PombaseAPIService,
               private queryService: QueryService,
               private queryRouterService: QueryRouterService,
+              private changeDetector: ChangeDetectorRef,
               private readonly meta: Meta,
               @Inject('Window') private window: any,
               private renderer2: Renderer2,
@@ -44,6 +44,7 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
              ) {
     this.subscription = router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
+        this.changeDetector.markForCheck();
         this.setSectPage(event.url);
         this.addAltmetrics();
         setTimeout(() => {

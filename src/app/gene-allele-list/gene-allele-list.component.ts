@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 
 import { ActivatedRoute, Params } from '@angular/router';
 import { GeneDetails, PombaseAPIService, GenotypeShort,
@@ -72,7 +72,6 @@ function genotypeSorter(g1: GenotypeShort, g2: GenotypeShort) {
     selector: 'app-gene-allele-list',
     templateUrl: './gene-allele-list.component.html',
     styleUrls: ['./gene-allele-list.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneAlleleListComponent implements OnInit {
@@ -84,6 +83,7 @@ export class GeneAlleleListComponent implements OnInit {
   genotypeVisible: { [key: string ]: boolean } = {};
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               private route: ActivatedRoute,
               public deployConfigService: DeployConfigService) { }
 
@@ -231,12 +231,15 @@ export class GeneAlleleListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
     this.route.params.forEach((params: Params) => {
       if (params['uniquename'] !== undefined) {
+          this.changeDetector.markForCheck();
           let uniquename = params['uniquename'];
 
           this.pombaseApiService.getGene(uniquename)
             .then(geneDetails => {
+              this.changeDetector.markForCheck();
               this.geneDetails = geneDetails;
 
               this.makeAlleleTable();

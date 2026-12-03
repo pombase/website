@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Inject, ChangeDetectorRef } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -14,7 +14,6 @@ import { Util } from '../shared/util';
     selector: 'app-term-details',
     templateUrl: './term-details.component.html',
     styleUrls: ['./term-details.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermDetailsComponent implements OnInit {
@@ -40,6 +39,7 @@ export class TermDetailsComponent implements OnInit {
               private titleService: Title,
               private router: Router,
               private readonly meta: Meta,
+              private changeDetector: ChangeDetectorRef,
               @Inject('Window') private window: any
              ) { }
 
@@ -142,9 +142,11 @@ export class TermDetailsComponent implements OnInit {
   ngOnInit() {
     this.route.params.forEach((params: Params) => {
       if (params['termid'] !== undefined) {
+        this.changeDetector.markForCheck();
         let termid = params['termid'];
         this.pombaseApiService.getTerm(termid)
               .then(termDetails => {
+                this.changeDetector.markForCheck();
                 this.termDetails = termDetails;
                 this.typeConfig =
                   getAnnotationTableConfig().getAnnotationType(termDetails.cv_name);

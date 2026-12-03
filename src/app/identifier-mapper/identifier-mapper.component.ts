@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 import { IdentifierMapperService, MapperType } from '../identifier-mapper.service';
 import { AppConfig, getAppConfig } from '../config';
@@ -8,7 +8,6 @@ import { Router } from '@angular/router';
     selector: 'app-identifier-mapper',
     templateUrl: './identifier-mapper.component.html',
     styleUrls: ['./identifier-mapper.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class IdentifierMapperComponent implements OnInit {

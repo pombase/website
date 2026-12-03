@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 import { getAnnotationTableConfig, AnnotationTableConfig, AnnotationType } from '../config';
 
@@ -8,7 +8,6 @@ import { GeneDetails } from '../pombase-api.service';
     selector: 'app-misc-annotation-table',
     templateUrl: './misc-annotation-table.component.html',
     styleUrls: ['./misc-annotation-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MiscAnnotationTableComponent implements OnInit {

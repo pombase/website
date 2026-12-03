@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, Output, EventEmitter } from '@angular/core';
 import { TermAnnotation, GeneDetails } from '../pombase-api.service';
 
 import { getAnnotationTableConfig, AnnotationTableConfig, AnnotationType,
@@ -12,7 +12,6 @@ import { AnnotationTableIntersection } from '../annotation-table-intersection-ev
     selector: 'app-annotation-table',
     templateUrl: './annotation-table.component.html',
     styleUrls: ['./annotation-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableComponent implements OnInit, OnChanges {

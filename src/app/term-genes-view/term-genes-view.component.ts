@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { Util } from '../shared/util';
@@ -14,7 +14,6 @@ import { getAnnotationTableConfig, AnnotationType, AppConfig, getAppConfig } fro
     selector: 'app-term-genes-view',
     templateUrl: './term-genes-view.component.html',
     styleUrls: ['./term-genes-view.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermGenesViewComponent implements OnInit {
@@ -30,6 +29,7 @@ export class TermGenesViewComponent implements OnInit {
   appConfig: AppConfig = getAppConfig();
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               private route: ActivatedRoute,
               private titleService: Title,
               private meta: Meta) { }
@@ -76,9 +76,11 @@ export class TermGenesViewComponent implements OnInit {
 
     this.route.params.forEach((params: Params) => {
       if (params['termid'] !== undefined) {
+        this.changeDetector.markForCheck();
         let termid = params['termid'];
         this.pombaseApiService.getTerm(termid)
               .then(termDetails => {
+                this.changeDetector.markForCheck();
                 this.termDetails = termDetails;
                 this.typeConfig =
                   getAnnotationTableConfig().getAnnotationType(termDetails.cv_name);

@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -13,7 +13,6 @@ import { QueryRouterService } from '../query-router.service';
   selector: 'app-gocam-connections',
   templateUrl: './gocam-connections.component.html',
   styleUrl: './gocam-connections.component.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GocamConnectionsComponent {
@@ -37,6 +36,7 @@ export class GocamConnectionsComponent {
   queryCountCache: { [key: string]: Promise<number> } = {};
 
   constructor(private titleService: Title,
+              private changeDetector: ChangeDetectorRef,
               private sanitizer: DomSanitizer,
               private route: ActivatedRoute,
               private readonly meta: Meta,
@@ -46,6 +46,7 @@ export class GocamConnectionsComponent {
               private router: Router) {
     pombaseApi.getAllGoCamDetailsMap()
       .then(results => {
+        this.changeDetector.markForCheck();
         this.modelCount = Object.keys(results).length;
       })
   }
@@ -144,6 +145,7 @@ export class GocamConnectionsComponent {
 
   ngOnInit(): void {
     this.route.params.forEach((params: Params) => {
+      this.changeDetector.markForCheck();
       const pageType = params['pageType'] || 'front';
       this.pageType = pageType;
       this.pageSubType = params['pageSubType'];

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
 import { AppConfig, getAppConfig } from '../config';
@@ -14,7 +14,6 @@ interface DisplayGenotype {
     selector: 'app-allele-details',
     templateUrl: './allele-details.component.html',
     styleUrls: ['./allele-details.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AlleleDetailsComponent implements OnInit {
@@ -31,6 +30,7 @@ export class AlleleDetailsComponent implements OnInit {
   siteName = getAppConfig().site_name;
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               private route: ActivatedRoute,
               private titleService: Title,
               private readonly meta: Meta) { }
@@ -80,11 +80,14 @@ export class AlleleDetailsComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['uniquename'] !== undefined) {
+        this.changeDetector.markForCheck();
         let uniquename = params['uniquename'];
         this.pombaseApiService.getAllele(uniquename)
           .then(alleleDetails => {
+            this.changeDetector.markForCheck();
             this.alleleDetails = alleleDetails;
             this.setDisplayName();
             this.setPageTitle();

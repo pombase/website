@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Inject, ChangeDetectorRef, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -16,7 +16,6 @@ import { MenuItem } from '../types';
     selector: 'app-reference-details',
     templateUrl: './reference-details.component.html',
     styleUrls: ['./reference-details.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReferenceDetailsComponent implements OnInit {
@@ -59,6 +58,7 @@ export class ReferenceDetailsComponent implements OnInit {
               private titleService: Title,
               public deployConfigService: DeployConfigService,
               private readonly meta: Meta,
+              private changeDetector: ChangeDetectorRef,
               private pageScrollService: PageScrollService,
               @Inject(DOCUMENT) private document: any
              ) {
@@ -325,11 +325,14 @@ export class ReferenceDetailsComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['uniquename'] !== undefined) {
+        this.changeDetector.markForCheck();
         let uniquename = params['uniquename'];
         this.pombaseApiService.getReference(uniquename)
           .then(refDetails => {
+            this.changeDetector.markForCheck();
             this.apiError = undefined;
             this.refDetails = refDetails;
             this.externalLinks = this.appConfig.refPageExtraLinks[this.refDetails.uniquename];

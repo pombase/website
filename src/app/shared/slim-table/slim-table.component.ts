@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 
 import { PombaseAPIService, TermSubsetDetails, GeneSubsetDetails, APIError, TermSubsets } from '../../pombase-api.service';
 import { getAppConfig, SlimConfig, getAnnotationTableConfig, AnnotationType } from '../../config';
@@ -16,7 +16,6 @@ type SortableColumnNames = 'name' | 'gene_count';
     selector: 'app-slim-table',
     templateUrl: './slim-table.component.html',
     styleUrls: ['./slim-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SlimTableComponent implements OnInit {
@@ -38,7 +37,8 @@ export class SlimTableComponent implements OnInit {
 
   cvConfig: AnnotationType;
   subsets: TermSubsets;
-  constructor(private pombaseApiService: PombaseAPIService) { }
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) { }
 
   setSortColumn(col: SortableColumnNames): void {
     this.sortColumnName = col;
@@ -46,6 +46,7 @@ export class SlimTableComponent implements OnInit {
   }
 
   sortRows() {
+    this.changeDetector.markForCheck();
     if (this.sortColumnName == 'name') {
       this.slimSubsetElements.sort((a, b) => a.name.localeCompare(b.name));
     } else {
@@ -54,11 +55,13 @@ export class SlimTableComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.changeDetector.markForCheck();
     this.slimConfig = this.appConfig.slims[this.slimName];
     this.cvConfig = getAnnotationTableConfig().getAnnotationType(this.slimConfig.cv_name);
 
     this.pombaseApiService.getTermSubsets()
       .then(subsets => {
+        this.changeDetector.markForCheck();
         this.subsets = subsets;
         this.slimSubset = Object.assign({}, this.subsets[this.slimName]);
         this.slimSubsetElements = [];
@@ -75,6 +78,7 @@ export class SlimTableComponent implements OnInit {
       });
     this.pombaseApiService.getGeneSubsets()
       .then(subsets => {
+        this.changeDetector.markForCheck();
         this.nonSlimWithAnnotationName = `non_slim_with_${this.slimConfig.cv_name}_annotation`;
         this.nonSlimWithAnnotation = subsets[this.nonSlimWithAnnotationName];
         this.nonSlimWithoutAnnotationName = `non_slim_without_${this.slimConfig.cv_name}_annotation`;

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { GeneQuery, TermNode, SubsetNode, Ploidiness, NodeEventDetails, RefGenesNode } from '../pombase-query';
 import { QueryService } from '../query.service';
@@ -12,7 +12,6 @@ import { QueryRouterService } from '../query-router.service';
     selector: 'app-query-builder',
     templateUrl: './query-builder.component.html',
     styleUrls: ['./query-builder.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryBuilderComponent implements OnInit {
@@ -20,6 +19,7 @@ export class QueryBuilderComponent implements OnInit {
   appConfig = getAppConfig();
 
   constructor(private queryService: QueryService,
+              private changeDetector: ChangeDetectorRef,
               private route: ActivatedRoute,
               private queryRouterService: QueryRouterService,
               private titleService: Title,
@@ -31,7 +31,9 @@ export class QueryBuilderComponent implements OnInit {
 
   ngOnInit() {
     this.titleService.setTitle(this.appConfig.site_name + ' - Advanced search');
+
     this.route.params.forEach((params: Params) => {
+      this.changeDetector.markForCheck();
       this.startNodeType = undefined;
 
       let fromType = params['type'];

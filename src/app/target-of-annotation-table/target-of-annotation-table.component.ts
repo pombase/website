@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, OnChanges } from '@angular/core';
 
 import { TargetOfAnnotation, GeneShort, GenotypeShort, ReferenceShort, GeneDetails } from '../pombase-api.service';
 import { getAppConfig } from '../config';
@@ -29,7 +29,6 @@ interface SummaryRow {
     selector: 'app-target-of-annotation-table',
     templateUrl: './target-of-annotation-table.component.html',
     styleUrls: ['./target-of-annotation-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TargetOfAnnotationTableComponent implements OnInit, OnChanges {

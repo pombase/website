@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnChanges, Input } from '@angular/core';
 
 import { Metadata, PombaseAPIService } from '../../pombase-api.service';
 
@@ -6,7 +6,6 @@ import { Metadata, PombaseAPIService } from '../../pombase-api.service';
     selector: 'app-cv-version',
     templateUrl: './cv-version.component.html',
     styleUrls: ['./cv-version.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CvVersionComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, Output, EventEmitter } from '@angular/core';
 
 import { TermAnnotation, AnnotationTable, GeneDetails } from '../pombase-api.service';
 import { TableViewState } from '../pombase-types';
@@ -9,7 +9,6 @@ import { Filter } from '../filtering';
     selector: 'app-quant-gene-ex-table',
     templateUrl: './quant-gene-ex-table.component.html',
     styleUrls: ['./quant-gene-ex-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QuantGeneExTableComponent implements OnInit, OnChanges {

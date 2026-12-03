@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 import { GeneDetails } from '../pombase-api.service';
 
@@ -6,7 +6,6 @@ import { GeneDetails } from '../pombase-api.service';
     selector: 'app-deletion-viability-summary',
     templateUrl: './deletion-viability-summary.component.html',
     styleUrls: ['./deletion-viability-summary.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DeletionViabilitySummaryComponent implements OnInit {

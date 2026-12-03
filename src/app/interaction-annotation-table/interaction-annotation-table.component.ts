@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { InteractionAnnotation, GeneShort, GeneDetails, ReferenceShort } from '../pombase-api.service';
 import { getAnnotationTableConfig, AnnotationTableConfig, AppConfig, getAppConfig, FilterConfig } from '../config';
 import { Util } from '../shared/util';
@@ -21,7 +21,6 @@ interface DisplayAnnotation {
     selector: 'app-interaction-annotation-table',
     templateUrl: './interaction-annotation-table.component.html',
     styleUrls: ['./interaction-annotation-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InteractionAnnotationTableComponent implements OnInit, OnChanges {

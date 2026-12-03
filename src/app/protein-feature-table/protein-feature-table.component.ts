@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, ChangeDetectorRef } from '@angular/core';
 
 import { GeneDetails, ProteinViewTrack } from '../pombase-api.service';
 import { PombaseAPIService, ProteinViewData } from '../pombase-api.service';
@@ -18,7 +18,6 @@ interface DisplayTrack {
     selector: 'app-protein-feature-table',
     templateUrl: './protein-feature-table.component.html',
     styleUrls: ['./protein-feature-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProteinFeatureTableComponent {
@@ -27,7 +26,8 @@ export class ProteinFeatureTableComponent {
   proteinViewData?: ProteinViewData;
   displayTracks: Array<DisplayTrack> = [];
 
-  constructor(private pombaseApiService: PombaseAPIService) {
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) {
   }
 
   makeDisplayTracks(data: ProteinViewData): Array<DisplayTrack> {
@@ -77,6 +77,7 @@ export class ProteinFeatureTableComponent {
     const promise =
       this.pombaseApiService.getProteinViewData(this.geneDetails.uniquename, 'full');
     promise.then(data => {
+      this.changeDetector.markForCheck();
       this.proteinViewData = data;
       this.displayTracks = this.makeDisplayTracks(data);
     });

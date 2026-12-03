@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { ChromosomeConfig, getAppConfig } from '../../config';
 import { FeatureTypeSummary, PombaseAPIService } from '../../pombase-api.service';
@@ -7,11 +7,12 @@ import { FeatureTypeSummary, PombaseAPIService } from '../../pombase-api.service
   selector: 'app-feature-stats',
   templateUrl: './feature-stats.component.html',
   styleUrl: './feature-stats.component.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FeatureStatsComponent implements OnInit {
-  constructor(private pombaseApiService: PombaseAPIService) {}
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) {}
+
   appConfig = getAppConfig();
 
   chrDetailMap: { [name: string]: ChromosomeConfig } = {};
@@ -50,6 +51,8 @@ export class FeatureStatsComponent implements OnInit {
     const featureTypesTableConf = this.appConfig.stats.feature_types_table;
 
     featureTypeSummPromise.then(summaries => {
+      this.changeDetector.markForCheck();
+
       const summByType: { [typeName: string]: FeatureTypeSummary} = {};
 
       const geneSummaries: Array<FeatureTypeSummary> = [];

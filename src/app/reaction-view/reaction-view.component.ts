@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { TermIdRefs } from '../pombase-api.service';
 import { AppConfig, getAppConfig } from '../config';
@@ -14,7 +14,6 @@ interface RheaItem {
     selector: 'app-reaction-view',
     templateUrl: './reaction-view.component.html',
     styleUrls: ['./reaction-view.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReactionViewComponent implements OnChanges {

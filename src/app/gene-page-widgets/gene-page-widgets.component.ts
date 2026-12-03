@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, Input, OnChanges, OnInit } from '@angular/core';
 import { faCaretDown, faCaretRight } from '@fortawesome/free-solid-svg-icons';
 import { AppConfig, getAppConfig } from '../config';
 import { GeneDetails, PombaseAPIService } from '../pombase-api.service';
@@ -8,7 +8,6 @@ import { GenePageWidget, SettingsService } from '../settings.service';
     selector: 'app-gene-page-widgets',
     templateUrl: './gene-page-widgets.component.html',
     styleUrls: ['./gene-page-widgets.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenePageWidgetsComponent implements OnInit, OnChanges {
@@ -24,6 +23,7 @@ export class GenePageWidgetsComponent implements OnInit, OnChanges {
   jbrowse2GeneUrl?: string;
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               public settingsService: SettingsService) { }
 
   setJBrowseLink(): void {
@@ -31,6 +31,7 @@ export class GenePageWidgetsComponent implements OnInit, OnChanges {
     if (this.geneDetails && this.geneDetails.location) {
       this.pombaseApiService.getChromosomeSummaryMapPromise()
         .then(chromosomeSummaryMap => {
+          this.changeDetector.markForCheck();
           const loc = this.geneDetails.location;
           const chrName = loc.chromosome_name;
           const chr = chromosomeSummaryMap[chrName];

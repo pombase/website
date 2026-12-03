@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectorRef } from '@angular/core';
 
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
@@ -10,7 +10,6 @@ import { AppConfig, getAppConfig } from '../config';
     selector: 'app-term-single-gene-genotypes-view',
     templateUrl: './term-single-gene-genotypes-view.component.html',
     styleUrls: ['./term-single-gene-genotypes-view.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermSingleGeneGenotypesViewComponent implements OnInit {
@@ -21,6 +20,7 @@ export class TermSingleGeneGenotypesViewComponent implements OnInit {
   singleLocusGenotypeGenes: Array<GeneShort> = [];
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
               private route: ActivatedRoute,
               private titleService: Title,
               private meta: Meta) { }
@@ -60,11 +60,14 @@ export class TermSingleGeneGenotypesViewComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['termid'] !== undefined) {
+        this.changeDetector.markForCheck();
         let termid = params['termid'];
         this.pombaseApiService.getTerm(termid)
               .then(termDetails => {
+                this.changeDetector.markForCheck();
                 this.termDetails = termDetails;
                 this.setPageTitle();
                 this.setGenes();

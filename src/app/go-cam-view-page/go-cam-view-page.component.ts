@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { DomSanitizer, Meta, SafeResourceUrl, Title } from '@angular/platform-browser';
@@ -15,7 +15,6 @@ import { QueryRouterService } from '../query-router.service';
     selector: 'app-go-cam-view-page',
     templateUrl: './go-cam-view-page.component.html',
     styleUrls: ['./go-cam-view-page.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GoCamViewPageComponent implements OnInit {
@@ -53,6 +52,7 @@ export class GoCamViewPageComponent implements OnInit {
   showTargetsEnabled = true;
 
   constructor(private titleService: Title,
+              private changeDetector: ChangeDetectorRef,
               private sanitizer: DomSanitizer,
               private readonly meta: Meta,
               private deployConfig: DeployConfigService,
@@ -306,6 +306,7 @@ export class GoCamViewPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.params.forEach((params: Params) => {
+      this.changeDetector.markForCheck();
       this.gocamIds = [];
       this.gocamDetailsList = [];
       this.overlappingGene = undefined;
@@ -387,6 +388,7 @@ export class GoCamViewPageComponent implements OnInit {
 
         Promise.all([summPromise, gocamDetailPromise])
            .then(([geneSummMap, gocamDetailsList]) => {
+            this.changeDetector.markForCheck();
             this.gocamDetailsList = gocamDetailsList;
             const seenGenes = new Set();
             for (const detail of gocamDetailsList) {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, OnChanges } from '@angular/core';
 
 import { ReferenceShort, GeneDetails } from '../pombase-api.service';
 import { getAppConfig } from '../config';
@@ -7,7 +7,6 @@ import { getAppConfig } from '../config';
     selector: 'app-gene-references-table',
     templateUrl: './gene-references-table.component.html',
     styleUrls: ['./gene-references-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneReferencesTableComponent implements OnInit, OnChanges {

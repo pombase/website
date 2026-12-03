@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectorRef } from '@angular/core';
 import { TermAnnotation, ReferenceShort, Annotation } from '../pombase-api.service';
 
 import { getAnnotationTableConfig, AnnotationTableConfig, AnnotationType,
@@ -31,7 +31,6 @@ function summaryRowFeatureCount(summaryRow: TermSummaryRow): number {
     selector: 'app-annotation-sub-table',
     templateUrl: './annotation-sub-table.component.html',
     styleUrls: ['./annotation-sub-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationSubTableComponent implements OnInit, OnChanges {
@@ -111,7 +110,8 @@ export class AnnotationSubTableComponent implements OnInit, OnChanges {
     this.updateCurrentFilter(undefined);
   }
 
-  constructor(public deployConfigService: DeployConfigService) { }
+  constructor(public deployConfigService: DeployConfigService,
+              private changeDetector: ChangeDetectorRef) { }
 
   getCountPopoverContext(term: TermShort): { [key: string]: number|string } {
     let termId: string;
@@ -513,12 +513,14 @@ export class AnnotationSubTableComponent implements OnInit, OnChanges {
   }
 
   ngOnInit() {
+    this.changeDetector.markForCheck();
     this.typeConfig = this.config.getAnnotationType(this.annotationTypeName);
     this.filterConfig = this.typeConfig.filters;
     this.externalLinksConfig = this.typeConfig.external_link_config || [];
   }
 
   ngOnChanges() {
+    this.changeDetector.markForCheck();
     // reset when gene changes
     this.init();
   }

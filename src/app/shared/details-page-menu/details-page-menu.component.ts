@@ -1,7 +1,6 @@
 import {
   Component, OnInit, Input, OnChanges,
-  Inject, HostListener,
-  ChangeDetectionStrategy
+  Inject, HostListener
 } from '@angular/core';
 
 import { getAnnotationTableConfig, AnnotationTableConfig, getAppConfig, AppConfig} from '../../config';
@@ -16,7 +15,6 @@ interface DisplayMenuItem extends MenuItem {
     selector: 'app-details-page-menu',
     templateUrl: './details-page-menu.component.html',
     styleUrls: ['./details-page-menu.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DetailsPageMenuComponent implements OnInit, OnChanges {

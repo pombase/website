@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { GoCamActivity, GoCamComponent, GoCamNodeType,
          GoCamProcess, PombaseAPIService } from '../../pombase-api.service';
 
@@ -18,16 +18,17 @@ interface DisplayNode {
   selector: 'app-gocam-holes-table',
   templateUrl: './gocam-holes-table.component.html',
   styleUrl: './gocam-holes-table.component.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GoCamHolesTableComponent {
   displayNodes: Array<DisplayNode> = [];
 
-  constructor(pombaseApi: PombaseAPIService) {
+  constructor(pombaseApi: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) {
     pombaseApi.getGoCamHoles()
       .then(holes => {
         holes.map(node => {
+          this.changeDetector.markForCheck();
           let [modelId, modelTitle] = node.models[0];
           modelId = modelId.replace('gomodel:', '');
 

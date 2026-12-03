@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, Output, EventEmitter } from '@angular/core';
 
 import { TermShort, TermNode, TermAndName, Ploidiness } from '../pombase-query';
 import { QueryNodeConfig } from '../config';
@@ -7,7 +7,6 @@ import { QueryNodeConfig } from '../config';
     selector: 'app-query-term-node',
     templateUrl: './query-term-node.component.html',
     styleUrls: ['./query-term-node.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryTermNodeComponent implements OnInit, OnChanges {

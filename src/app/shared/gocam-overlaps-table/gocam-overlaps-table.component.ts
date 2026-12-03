@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 
 import { PombaseAPIService, GoCamGene, GeneSummary, GoCamComponent, GoCamProcess, GoCamChemical, GoCamComplex, GoCamModelId, GoCamModelTitle, GoCamDirection, GoCamActivity } from '../../pombase-api.service';
 
@@ -22,18 +22,19 @@ interface DisplayOverlap {
   selector: 'app-gocam-overlaps-table',
   templateUrl: './gocam-overlaps-table.component.html',
   styleUrl: './gocam-overlaps-table.component.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GocamOverlapsTableComponent implements OnInit {
   displayOverlaps: Array<DisplayOverlap> = [];
 
-  constructor(pombaseApi: PombaseAPIService) {
+  constructor(pombaseApi: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) {
     const summPromise = pombaseApi.getGeneSummaryMapPromise();
     const overlapsPromise = pombaseApi.getGoCamOverlaps();
 
     Promise.all([summPromise, overlapsPromise])
       .then(([geneSummMap, overlaps]) => {
+        this.changeDetector.markForCheck();
         this.displayOverlaps = overlaps.flatMap(overlap => {
           const nodeTypeAny = overlap.node_type as any;
           let enabledByGene;

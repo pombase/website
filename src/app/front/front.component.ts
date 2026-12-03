@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 
 import { Metadata, PombaseAPIService, TestimonialConfig } from '../pombase-api.service';
 
@@ -13,7 +13,6 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
     selector: 'app-front',
     templateUrl: './front.component.html',
     styleUrls: ['./front.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FrontComponent implements OnInit {

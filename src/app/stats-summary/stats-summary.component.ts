@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { Metadata, DatabaseStatistics, PombaseAPIService} from '../pombase-api.service';
 import { getAppConfig, ConfigOrganism } from '../config';
 
@@ -6,7 +6,6 @@ import { getAppConfig, ConfigOrganism } from '../config';
     selector: 'app-stats-summary',
     templateUrl: './stats-summary.component.html',
     styleUrls: ['./stats-summary.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StatsSummaryComponent {

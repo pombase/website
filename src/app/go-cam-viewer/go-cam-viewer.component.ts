@@ -1,4 +1,4 @@
-import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { GeneDetails, GoCamIdAndTitle, TermDetails } from '../pombase-api.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DeployConfigService } from '../deploy-config.service';
@@ -7,7 +7,6 @@ import { DeployConfigService } from '../deploy-config.service';
     selector: 'app-go-cam-viewer',
     templateUrl: './go-cam-viewer.component.html',
     styleUrls: ['./go-cam-viewer.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GoCamViewerComponent {

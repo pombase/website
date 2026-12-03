@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, OnChanges } from '@angular/core';
 
 import { getAppConfig } from '../../config';
 
@@ -6,7 +6,6 @@ import { getAppConfig } from '../../config';
     selector: 'app-external-link',
     templateUrl: './external-link.component.html',
     styleUrls: ['./external-link.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ExternalLinkComponent implements OnInit, OnChanges {

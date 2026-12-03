@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Subject } from "rxjs";
 
 import { BsModalRef } from 'ngx-bootstrap/modal';
@@ -10,7 +10,6 @@ type Direction = 'forward'|'reverse'|'cancel';
     selector: 'app-not-direction-select-dialog',
     templateUrl: './not-direction-select-dialog.component.html',
     styleUrls: ['./not-direction-select-dialog.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NotDirectionSelectDialogComponent implements OnInit {

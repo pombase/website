@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, Inject, ChangeDetectorRef } from '@angular/core';
 
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
@@ -16,7 +16,6 @@ import { MenuItem } from '../types';
   selector: 'app-chemical-details',
   templateUrl: './chemical-details.component.html',
   styleUrl: './chemical-details.component.css',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ChemicalDetailsComponent implements OnInit {
@@ -29,6 +28,7 @@ export class ChemicalDetailsComponent implements OnInit {
   appConfig: AppConfig = getAppConfig();
 
   constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef,
     private route: ActivatedRoute,
     private titleService: Title,
     private readonly meta: Meta,
@@ -60,11 +60,14 @@ export class ChemicalDetailsComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['termid'] !== undefined) {
+        this.changeDetector.markForCheck();
         let termid = params['termid'];
         this.pombaseApiService.getTerm(termid)
           .then(termDetails => {
+            this.changeDetector.markForCheck();
             this.termDetails = termDetails;
             this.setPageTitle();
 

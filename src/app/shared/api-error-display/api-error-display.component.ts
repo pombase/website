@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { APIError } from '../../pombase-api.service';
 import { Router } from '@angular/router';
 
@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
     selector: 'app-api-error-display',
     templateUrl: './api-error-display.component.html',
     styleUrls: ['./api-error-display.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ApiErrorDisplayComponent implements OnInit {

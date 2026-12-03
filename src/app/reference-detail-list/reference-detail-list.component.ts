@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectorRef } from '@angular/core';
 
 import { PombaseAPIService, ReferenceShort } from '../pombase-api.service';
 
@@ -13,7 +13,6 @@ class RefGroup {
     selector: 'app-reference-detail-list',
     templateUrl: './reference-detail-list.component.html',
     styleUrls: ['./reference-detail-list.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReferenceDetailListComponent implements OnInit, OnChanges {
@@ -25,7 +24,8 @@ export class ReferenceDetailListComponent implements OnInit, OnChanges {
   siteName = getAppConfig().site_name;
   hasAdminCuration = getAppConfig().has_admin_curation;
 
-  constructor(private pombaseApiService: PombaseAPIService) { }
+  constructor(private pombaseApiService: PombaseAPIService,
+              private changeDetector: ChangeDetectorRef) { }
 
   ngOnInit() {
   }
@@ -71,10 +71,14 @@ export class ReferenceDetailListComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
+    this.changeDetector.markForCheck();
     this.groups = [];
 
     this.pombaseApiService.getReferencesPromise(this.constraint)
-      .then(references => this.makeGroups(references));
+      .then(references => {
+        this.changeDetector.markForCheck();
+        this.makeGroups(references);
+      });
 
     if (this.constraint === 'community') {
       this.pageTitle = 'Community curated publications';

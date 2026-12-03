@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { OrthologAnnotation, GeneShort, ReferenceShort, GeneDetails } from '../pombase-api.service';
 import { getAnnotationTableConfig, AnnotationTableConfig,
          getOrganismExternalLink, ConfigOrganism, getAppConfig, ExternalGeneReference, AppConfig,
@@ -10,7 +10,6 @@ import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
     selector: 'app-ortholog-annotation-table',
     templateUrl: './ortholog-annotation-table.component.html',
     styleUrls: ['./ortholog-annotation-table.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OrthologAnnotationTableComponent implements OnInit, OnChanges {

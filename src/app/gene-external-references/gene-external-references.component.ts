@@ -1,4 +1,4 @@
-import { Component, OnChanges, Input, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnChanges, Input } from '@angular/core';
 
 import { GeneDetails } from '../pombase-api.service';
 
@@ -6,7 +6,6 @@ import { GeneDetails } from '../pombase-api.service';
     selector: 'app-gene-external-references',
     templateUrl: './gene-external-references.component.html',
     styleUrls: ['./gene-external-references.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneExternalReferencesComponent implements OnChanges {

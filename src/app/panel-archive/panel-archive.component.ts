@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 
 import { getAppConfig, PanelConfig, AppConfig } from '../config';
@@ -9,7 +9,6 @@ import { PombaseAPIService } from '../pombase-api.service';
     selector: 'app-panel-archive',
     templateUrl: './panel-archive.component.html',
     styleUrls: ['./panel-archive.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PanelArchiveComponent implements OnInit {
@@ -19,6 +18,7 @@ export class PanelArchiveComponent implements OnInit {
   longTitle: string;
 
   constructor(private route: ActivatedRoute,
+              private changeDetector: ChangeDetectorRef,
               private readonly meta: Meta,
               private titleService: Title,
               private pombaseApiService: PombaseAPIService) { }
@@ -32,8 +32,10 @@ export class PanelArchiveComponent implements OnInit {
   }
 
   ngOnInit() {
+
     this.route.params.forEach((params: Params) => {
       if (params['archiveType'] !== undefined) {
+        this.changeDetector.markForCheck();
         this.panelType = params['archiveType'];
 
         this.panelConfigs = [];
@@ -54,6 +56,7 @@ export class PanelArchiveComponent implements OnInit {
 
         const panelsPromise = this.pombaseApiService.getPanelConfig(this.panelType, 'full');
         panelsPromise.then(res => {
+          this.changeDetector.markForCheck();
           this.panelConfigs = res;
           this.panelConfigs.sort((conf1: PanelConfig, conf2: PanelConfig) => {
             // reverse compare
