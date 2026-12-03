@@ -103,7 +103,7 @@
 @media (min-width: 800px) {
   .quick-links {
     font-size: 125%;
-    padding-bottom: 1em;
+    padding-bottom: 1.5em;
   }
 }
 
@@ -180,7 +180,7 @@
   .front-news-feed {
     grid-column: 2 / 4;
     grid-row: 4 / 12;
-    padding: 2.5em;
+    padding: 1em 3.5em;
   }
   .explore, .pombetalks {
     margin-left: auto;
