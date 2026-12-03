@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { getAppConfig, AppConfig } from '../config';
 import { DeployConfigService } from '../deploy-config.service';
 
@@ -6,6 +6,7 @@ import { DeployConfigService } from '../deploy-config.service';
     selector: 'app-evidence-link',
     templateUrl: './evidence-link.component.html',
     styleUrls: ['./evidence-link.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EvidenceLinkComponent implements OnInit {

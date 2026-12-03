@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { PombaseAPIService, GoCamGene, GeneSummary, GoCamComponent, GoCamProcess, GoCamChemical, GoCamComplex, GoCamModelId, GoCamModelTitle, GoCamDirection, GoCamActivity } from '../../pombase-api.service';
 
@@ -22,6 +22,7 @@ interface DisplayOverlap {
   selector: 'app-gocam-overlaps-table',
   templateUrl: './gocam-overlaps-table.component.html',
   styleUrl: './gocam-overlaps-table.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GocamOverlapsTableComponent implements OnInit {

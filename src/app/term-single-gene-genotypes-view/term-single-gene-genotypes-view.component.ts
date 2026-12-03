@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
@@ -10,6 +10,7 @@ import { AppConfig, getAppConfig } from '../config';
     selector: 'app-term-single-gene-genotypes-view',
     templateUrl: './term-single-gene-genotypes-view.component.html',
     styleUrls: ['./term-single-gene-genotypes-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermSingleGeneGenotypesViewComponent implements OnInit {

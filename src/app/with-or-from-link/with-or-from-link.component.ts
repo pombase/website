@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { PopoverDirective } from 'ngx-bootstrap/popover';
 import { getAppConfig, getXrf } from '../config';
 import { GeneShort, TranscriptDetails, WithFromValue } from '../pombase-api.service';
@@ -8,6 +8,7 @@ import { TermShort } from '../pombase-query';
     selector: 'app-with-or-from-link',
     templateUrl: './with-or-from-link.component.html',
     styleUrls: ['./with-or-from-link.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class WithOrFromLinkComponent implements OnInit {

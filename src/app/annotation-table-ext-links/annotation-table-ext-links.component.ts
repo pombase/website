@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import { AnnotationExternalLinkConfig } from '../config';
 
@@ -6,6 +6,7 @@ import { AnnotationExternalLinkConfig } from '../config';
     selector: 'app-annotation-table-ext-links',
     templateUrl: './annotation-table-ext-links.component.html',
     styleUrls: ['./annotation-table-ext-links.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableExtLinksComponent implements OnInit, OnChanges {

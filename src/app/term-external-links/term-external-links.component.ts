@@ -1,10 +1,11 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { AnnotationType } from '../config';
 
 @Component({
     selector: 'app-term-external-links',
     templateUrl: './term-external-links.component.html',
     styleUrls: ['./term-external-links.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermExternalLinksComponent implements OnInit, OnChanges {

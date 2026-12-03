@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { ChromosomeConfig, getAppConfig } from '../../config';
 import { FeatureTypeSummary, PombaseAPIService } from '../../pombase-api.service';
@@ -7,6 +7,7 @@ import { FeatureTypeSummary, PombaseAPIService } from '../../pombase-api.service
   selector: 'app-feature-stats',
   templateUrl: './feature-stats.component.html',
   styleUrl: './feature-stats.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FeatureStatsComponent implements OnInit {

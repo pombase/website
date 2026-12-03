@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -23,6 +23,7 @@ import { AnnotationTableIntersection } from '../annotation-table-intersection-ev
     selector: 'app-gene-details',
     templateUrl: './gene-details.component.html',
     styleUrls: ['./gene-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneDetailsComponent implements OnInit {

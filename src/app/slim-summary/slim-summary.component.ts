@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import { TermSubsets, PombaseAPIService, GeneDetails } from '../pombase-api.service';
 import { AnnotationType, getAnnotationTableConfig } from '../config';
@@ -18,6 +18,7 @@ class SlimSubsetElement implements TermShort {
     selector: 'app-slim-summary',
     templateUrl: './slim-summary.component.html',
     styleUrls: ['./slim-summary.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SlimSummaryComponent implements OnInit, OnChanges {

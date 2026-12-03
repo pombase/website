@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { getAppConfig, NavBarEntry } from '../config';
 
@@ -6,6 +6,7 @@ import { getAppConfig, NavBarEntry } from '../config';
     selector: 'app-main-nav-bar',
     templateUrl: './main-nav-bar.component.html',
     styleUrls: ['./main-nav-bar.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MainNavBarComponent implements OnInit {

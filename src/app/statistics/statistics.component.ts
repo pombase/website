@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PombaseAPIService, DatabaseStatistics } from '../pombase-api.service';
 import { getAppConfig, ConfigOrganism } from '../config';
 
@@ -6,6 +6,7 @@ import { getAppConfig, ConfigOrganism } from '../config';
     selector: 'app-statistics',
     templateUrl: './statistics.component.html',
     styleUrls: ['./statistics.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StatisticsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import { Util } from '../shared/util';
 import { GenotypeDetails, GenotypeShort, AlleleShort, ReferenceShort } from '../pombase-api.service';
@@ -7,6 +7,7 @@ import { GenotypeDetails, GenotypeShort, AlleleShort, ReferenceShort } from '../
     selector: 'app-genotype-allele-summary',
     templateUrl: './genotype-allele-summary.component.html',
     styleUrls: ['./genotype-allele-summary.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenotypeAlleleSummaryComponent implements OnInit, OnChanges {

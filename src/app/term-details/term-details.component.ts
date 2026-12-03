@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Inject } from '@angular/core';
+import { Component, OnInit, Input, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -14,6 +14,7 @@ import { Util } from '../shared/util';
     selector: 'app-term-details',
     templateUrl: './term-details.component.html',
     styleUrls: ['./term-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermDetailsComponent implements OnInit {

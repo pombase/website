@@ -53,9 +53,9 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
     FormsModule,
     NgxPageScrollCoreModule.forRoot({duration: 0}),
     NgxPageScrollModule,
-    TabsModule.forRoot(),
-    PopoverModule.forRoot(),
-    BsDropdownModule.forRoot(),
+    TabsModule,
+    PopoverModule,
+    BsDropdownModule,
     FontAwesomeModule,
   ],
   exports: [

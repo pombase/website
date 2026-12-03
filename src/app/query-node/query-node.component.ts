@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, Output, EventEmitter } from "@angular/core";
+import { Component, OnInit, OnChanges, Input, Output, EventEmitter, ChangeDetectionStrategy } from "@angular/core";
 
 import { getAppConfig, QueryNodeConfig } from "../config";
 import { DeployConfigService } from "../deploy-config.service";
@@ -8,6 +8,7 @@ import { NodeEventDetails } from "../pombase-query";
     selector: 'app-query-node',
     templateUrl: './query-node.component.html',
     styleUrls: ['./query-node.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryNodeComponent implements OnInit, OnChanges {

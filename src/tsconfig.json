@@ -28,6 +28,12 @@
   "angularCompilerOptions": {
     "preserveWhitespaces": true,
     "enableIvy": true,
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    },
     "strict": true,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,

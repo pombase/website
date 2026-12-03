@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { GeneDetails, GeneHistoryEntry } from '../pombase-api.service';
 import { Util } from '../shared/util';
 
@@ -19,6 +19,7 @@ interface ProcessedHistoryEntry extends GeneHistoryEntry {
     selector: 'app-gene-history-table',
     templateUrl: './gene-history-table.component.html',
     styleUrls: ['./gene-history-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneHistoryTableComponent implements OnInit, OnChanges {

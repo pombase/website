@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { GeneDetails } from '../pombase-api.service';
 import { AppConfig, getAppConfig } from '../config';
 
@@ -6,6 +6,7 @@ import { AppConfig, getAppConfig } from '../config';
     selector: 'app-alphafold-viewer',
     templateUrl: './alphafold-viewer.component.html',
     styleUrls: ['./alphafold-viewer.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AlphafoldViewerComponent implements OnInit {

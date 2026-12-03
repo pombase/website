@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { SettingsService } from '../settings.service';
 import { getAppConfig, GeneResultsFieldConfig } from '../config';
@@ -7,6 +7,7 @@ import { getAppConfig, GeneResultsFieldConfig } from '../config';
     selector: 'app-genes-table-config',
     templateUrl: './genes-table-config.component.html',
     styleUrls: ['./genes-table-config.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenesTableConfigComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { GeneQuery, TermNode, SubsetNode, Ploidiness, NodeEventDetails, RefGenesNode } from '../pombase-query';
 import { QueryService } from '../query.service';
@@ -12,6 +12,7 @@ import { QueryRouterService } from '../query-router.service';
     selector: 'app-query-builder',
     templateUrl: './query-builder.component.html',
     styleUrls: ['./query-builder.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryBuilderComponent implements OnInit {

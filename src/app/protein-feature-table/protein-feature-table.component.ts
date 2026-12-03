@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { GeneDetails, ProteinViewTrack } from '../pombase-api.service';
 import { PombaseAPIService, ProteinViewData } from '../pombase-api.service';
@@ -18,6 +18,7 @@ interface DisplayTrack {
     selector: 'app-protein-feature-table',
     templateUrl: './protein-feature-table.component.html',
     styleUrls: ['./protein-feature-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProteinFeatureTableComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { PombaseAPIService, ReferenceShort } from '../pombase-api.service';
 
@@ -7,6 +7,7 @@ import { PombaseAPIService, ReferenceShort } from '../pombase-api.service';
     selector: 'app-recent-community-pubs',
     templateUrl: './recent-community-pubs.component.html',
     styleUrls: ['./recent-community-pubs.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RecentCommunityPubsComponent implements OnInit {

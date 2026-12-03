@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { CUSTOM_ELEMENTS_SCHEMA, Injectable, NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -339,13 +339,13 @@ export class PomBaseUrlSerializer extends DefaultUrlSerializer {
         FormsModule,
         ReactiveFormsModule,
         AppRoutingModule,
-        TypeaheadModule.forRoot(),
-        PaginationModule.forRoot(),
-        ButtonsModule.forRoot(),
-        BsDropdownModule.forRoot(),
-        TabsModule.forRoot(),
-        PopoverModule.forRoot(),
-        ModalModule.forRoot(),
+        TypeaheadModule,
+        PaginationModule,
+        ButtonsModule,
+        BsDropdownModule,
+        TabsModule,
+        PopoverModule,
+        ModalModule,
         ToastrModule.forRoot({
             timeOut: 7500,
             extendedTimeOut: 5000,
@@ -366,7 +366,7 @@ export class PomBaseUrlSerializer extends DefaultUrlSerializer {
         },
         QueryService,
         CompleteService,
-        DeployConfigService, provideHttpClient(withInterceptorsFromDi()),] })
+        DeployConfigService, provideHttpClient(withXhr(), withInterceptorsFromDi()),] })
 export class AppModule {
   constructor(angulartics2GoogleAnalytics: Angulartics2GoogleAnalytics) {
     angulartics2GoogleAnalytics.startTracking();

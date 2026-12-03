@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PombaseAPIService, GoCamTotalStats, StatCountsByTaxon, StatsIntegerTable } from '../pombase-api.service';
 import { ConfigOrganism, getAppConfig } from '../config';
 
@@ -6,6 +6,7 @@ import { ConfigOrganism, getAppConfig } from '../config';
     selector: 'app-curation-stats',
     templateUrl: './curation-stats.component.html',
     styleUrls: ['./curation-stats.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CurationStatsComponent implements OnInit {

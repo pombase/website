@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { PombaseAPIService, FeatureShort } from '../../pombase-api.service';
 import { getAppConfig, AppConfig } from '../../config';
@@ -12,6 +12,7 @@ interface DisplayFeatureShort extends FeatureShort {
     selector: 'app-seq-feature-table',
     templateUrl: './seq-feature-table.component.html',
     styleUrls: ['./seq-feature-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SeqFeatureTableComponent implements OnInit {

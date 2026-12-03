@@ -1,5 +1,8 @@
-import { Component, OnInit, Input, Output, OnChanges,
-         EventEmitter } from '@angular/core';
+import {
+  Component, OnInit, Input, Output, OnChanges,
+  EventEmitter,
+  ChangeDetectionStrategy
+} from '@angular/core';
 
 import { TermAnnotation, AnnotationTable } from '../pombase-api.service';
 import { FilterConfig } from '../config';
@@ -10,6 +13,7 @@ import { TableViewState } from '../pombase-types';
     selector: 'app-annotation-table-filters',
     templateUrl: './annotation-table-filters.component.html',
     styleUrls: ['./annotation-table-filters.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableFiltersComponent implements OnInit, OnChanges {

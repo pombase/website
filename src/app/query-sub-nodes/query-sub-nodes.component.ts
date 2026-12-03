@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ViewEncapsulation, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { QueryNodeConfig } from '../config';
 import { NodeEventDetails } from '../pombase-query';
 import { Util } from '../shared/util';
@@ -8,6 +8,7 @@ import { Util } from '../shared/util';
     templateUrl: './query-sub-nodes.component.html',
     styleUrls: ['./query-sub-nodes.component.css'],
     encapsulation: ViewEncapsulation.None,
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QuerySubNodesComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { DomSanitizer, Meta, SafeResourceUrl, Title } from '@angular/platform-browser';
@@ -15,6 +15,7 @@ import { QueryRouterService } from '../query-router.service';
     selector: 'app-go-cam-view-page',
     templateUrl: './go-cam-view-page.component.html',
     styleUrls: ['./go-cam-view-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GoCamViewPageComponent implements OnInit {

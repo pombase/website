@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import { InteractionTable, ThroughputType } from '../pombase-api.service';
 import { FilterConfig } from '../config';
@@ -18,6 +18,7 @@ class SelectData {
     selector: 'app-interaction-table-throughput-filter',
     templateUrl: './interaction-table-throughput-filter.component.html',
     styleUrls: ['./interaction-table-throughput-filter.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InteractionTableThroughputFilterComponent implements OnInit, OnChanges {

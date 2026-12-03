@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 
 import { PombaseAPIService, ReferenceShort } from '../pombase-api.service';
 
@@ -13,6 +13,7 @@ class RefGroup {
     selector: 'app-reference-detail-list',
     templateUrl: './reference-detail-list.component.html',
     styleUrls: ['./reference-detail-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReferenceDetailListComponent implements OnInit, OnChanges {

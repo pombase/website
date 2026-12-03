@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PombaseAPIService, Metadata } from '../pombase-api.service';
 
 @Component({
     selector: 'app-internal-details',
     templateUrl: './internal-details.component.html',
     styleUrls: ['./internal-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InternalDetailsComponent implements OnInit {

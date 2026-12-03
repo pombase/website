@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { TranscriptDetails, GeneDetails, FeatureShort, ChromosomeLocation } from '../pombase-api.service';
 import { AppConfig, getAppConfig } from '../config';
@@ -271,6 +271,7 @@ class DisplayPart {
     selector: 'app-transcript-view',
     templateUrl: './transcript-view.component.html',
     styleUrls: ['./transcript-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TranscriptViewComponent implements OnInit, OnChanges {

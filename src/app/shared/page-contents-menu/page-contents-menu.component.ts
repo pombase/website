@@ -1,11 +1,15 @@
-import { Component, OnInit, Input,
-         Inject, HostListener } from '@angular/core';
+import {
+  Component, OnInit, Input,
+  Inject, HostListener,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { getAppConfig, AppConfig } from '../../config';
 
 @Component({
     selector: 'app-page-contents-menu',
     templateUrl: './page-contents-menu.component.html',
     styleUrls: ['./page-contents-menu.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PageContentsMenuComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { QueryResult, TermAndName } from '../../pombase-query';
 import { Util, TextOrTermId } from '../util';
 
@@ -6,6 +6,7 @@ import { Util, TextOrTermId } from '../util';
     selector: 'app-gene-results',
     templateUrl: './gene-results.component.html',
     styleUrls: ['./gene-results.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneResultsComponent implements OnInit, OnChanges {

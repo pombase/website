@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { GeneShort, GoCamModelId, GoCamMap, PombaseAPIService } from '../../pombase-api.service';
 import { HistoryEntry, QueryOutputOptions, QueryService } from '../../query.service';
 import { GeneListNode, GeneQuery, GeneUniquename, QueryResult } from '../../pombase-query';
@@ -15,6 +15,7 @@ class ProcessedRow {
   selector: 'app-gene-results-subset-count',
   templateUrl: './gene-results-subset-count.component.html',
   styleUrl: './gene-results-subset-count.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GeneResultsSubsetCountComponent implements OnInit {

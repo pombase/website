@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 import { BsModalService, BsModalRef } from 'ngx-bootstrap/modal';
 
@@ -17,6 +17,7 @@ import { NotDirectionSelectDialogComponent } from '../not-direction-select-dialo
     selector: 'app-query-history',
     templateUrl: './query-history.component.html',
     styleUrls: ['./query-history.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryHistoryComponent implements OnInit, OnDestroy {

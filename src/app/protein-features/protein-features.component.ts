@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, HostListener, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, HostListener, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { GeneDetails, TranscriptDetails, TermAnnotation } from '../pombase-api.service';
 
@@ -11,6 +11,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
     selector: 'app-protein-features',
     templateUrl: './protein-features.component.html',
     styleUrls: ['./protein-features.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProteinFeaturesComponent implements OnInit, OnChanges {

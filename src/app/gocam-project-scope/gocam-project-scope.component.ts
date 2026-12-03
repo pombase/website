@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { PombaseAPIService } from '../pombase-api.service';
 
 @Component({
   selector: 'app-gocam-project-scope',
   templateUrl: './gocam-project-scope.component.html',
   styleUrl: './gocam-project-scope.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GocamProjectScopeComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, EventEmitter, Output } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { PombaseAPIService, InterProMatch, APIError, InterProMatchLocation, GeneSubsets } from '../pombase-api.service';
 import { AppConfig, getAppConfig, getXrfWithPrefix, XrfDetails } from '../config';
@@ -13,6 +13,7 @@ interface DisplayMatch extends InterProMatch {
     selector: 'app-interpro-matches',
     templateUrl: './interpro-matches.component.html',
     styleUrls: ['./interpro-matches.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InterproMatchesComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { Metadata, DatabaseStatistics, StatCountsByTaxon,
          PombaseAPIService } from '../pombase-api.service';
@@ -8,6 +8,7 @@ import { getAppConfig, ConfigOrganism } from '../config';
     selector: 'app-stats-ribbon',
     templateUrl: './stats-ribbon.component.html',
     styleUrls: ['./stats-ribbon.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StatsRibbonComponent implements OnInit {

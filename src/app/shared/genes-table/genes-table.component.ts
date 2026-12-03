@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
@@ -21,6 +21,7 @@ import { TextOrTermId, Util } from '../util';
     selector: 'app-genes-table',
     templateUrl: './genes-table.component.html',
     styleUrls: ['./genes-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenesTableComponent implements OnInit {

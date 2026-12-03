@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { GeneQuery } from '../pombase-query';
@@ -8,6 +8,7 @@ import { QueryRouterService } from '../query-router.service';
     selector: 'app-query-details-dialog',
     templateUrl: './query-details-dialog.component.html',
     styleUrls: ['./query-details-dialog.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class QueryDetailsDialogComponent implements OnInit {

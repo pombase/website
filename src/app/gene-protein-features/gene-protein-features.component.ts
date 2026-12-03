@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Params } from '@angular/router';
 import { GeneDetails, PombaseAPIService } from '../pombase-api.service';
@@ -9,6 +9,7 @@ import { DeployConfigService } from '../deploy-config.service';
     selector: 'app-gene-protein-features',
     templateUrl: './gene-protein-features.component.html',
     styleUrls: ['./gene-protein-features.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneProteinFeaturesComponent implements OnInit {

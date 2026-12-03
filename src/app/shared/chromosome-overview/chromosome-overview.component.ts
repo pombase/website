@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { ChromosomeConfig, getXrfWithPrefix, getAppConfig } from '../../config';
 import { PombaseAPIService } from '../../pombase-api.service';
@@ -16,6 +16,7 @@ interface DisplayChromosome extends ChromosomeConfig {
     selector: 'app-chromosome-overview',
     templateUrl: './chromosome-overview.component.html',
     styleUrls: ['./chromosome-overview.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ChromosomeOverviewComponent implements OnInit {

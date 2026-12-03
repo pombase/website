@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
@@ -13,6 +13,7 @@ import { QueryRouterService } from '../query-router.service';
   selector: 'app-gocam-connections',
   templateUrl: './gocam-connections.component.html',
   styleUrl: './gocam-connections.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GocamConnectionsComponent {

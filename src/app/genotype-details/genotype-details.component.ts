@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 
@@ -14,6 +14,7 @@ import { MenuItem } from '../types';
     selector: 'app-genotype-details',
     templateUrl: './genotype-details.component.html',
     styleUrls: ['./genotype-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenotypeDetailsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 import { InteractionAnnotation, InteractionTable } from '../pombase-api.service';
 import { FilterConfig } from '../config';
@@ -8,6 +8,7 @@ import { InteractionFilter, FilterCombiner } from '../filtering';
     selector: 'app-interaction-table-filters',
     templateUrl: './interaction-table-filters.component.html',
     styleUrls: ['./interaction-table-filters.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class InteractionTableFiltersComponent implements OnInit {

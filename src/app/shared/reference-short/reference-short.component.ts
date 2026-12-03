@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { ReferenceShort } from '../../pombase-api.service';
 import { getXrf, getAppConfig } from '../../config';
@@ -8,6 +8,7 @@ import { PopoverDirective } from 'ngx-bootstrap/popover';
     selector: 'app-reference-short',
     templateUrl: './reference-short.component.html',
     styleUrls: ['./reference-short.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReferenceShortComponent implements OnInit, OnChanges {

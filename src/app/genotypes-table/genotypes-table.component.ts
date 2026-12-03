@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { GenotypeShort } from '../pombase-api.service';
 
 type OrderBy = 'genotype'|'gene'|'product';
@@ -7,6 +7,7 @@ type OrderBy = 'genotype'|'gene'|'product';
     selector: 'app-genotypes-table',
     templateUrl: './genotypes-table.component.html',
     styleUrls: ['./genotypes-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenotypesTableComponent implements OnInit {

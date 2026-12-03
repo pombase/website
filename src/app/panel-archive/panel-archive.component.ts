@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 
 import { getAppConfig, PanelConfig, AppConfig } from '../config';
@@ -9,6 +9,7 @@ import { PombaseAPIService } from '../pombase-api.service';
     selector: 'app-panel-archive',
     templateUrl: './panel-archive.component.html',
     styleUrls: ['./panel-archive.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PanelArchiveComponent implements OnInit {

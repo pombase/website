@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, OnChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { GeneticInteractionGroup, GeneShort, GeneDetails, ReferenceShort, GenotypeShort, ThroughputType, ExtPart } from '../pombase-api.service';
 import { getAnnotationTableConfig, AnnotationTableConfig, AppConfig, getAppConfig, FilterConfig } from '../config';
 import { Util } from '../shared/util';
@@ -35,6 +35,7 @@ interface DisplayAnnotation {
     selector: 'app-genetic-interaction-annotation-table',
     templateUrl: './genetic-interaction-annotation-table.component.html',
     styleUrls: ['./genetic-interaction-annotation-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneticInteractionAnnotationTableComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, ChangeDetectionStrategy } from '@angular/core';
 import { TermAnnotation, ReferenceShort, Annotation } from '../pombase-api.service';
 
 import { getAnnotationTableConfig, AnnotationTableConfig, AnnotationType,
@@ -31,6 +31,7 @@ function summaryRowFeatureCount(summaryRow: TermSummaryRow): number {
     selector: 'app-annotation-sub-table',
     templateUrl: './annotation-sub-table.component.html',
     styleUrls: ['./annotation-sub-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationSubTableComponent implements OnInit, OnChanges {

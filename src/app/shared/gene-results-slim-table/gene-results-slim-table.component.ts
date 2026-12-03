@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { GeneShort, PombaseAPIService, TermSubsetDetails, GeneSummaryMap } from '../../pombase-api.service';
 import { GeneListNode, GeneQuery, QueryResult, TermId, GeneUniquename } from '../../pombase-query';
 import { QueryService, HistoryEntry, QueryOutputOptions } from '../../query.service';
@@ -17,6 +17,7 @@ type SortableColumnNames = 'name' | 'gene_count';
     selector: 'app-gene-results-slim-table',
     templateUrl: './gene-results-slim-table.component.html',
     styleUrls: ['./gene-results-slim-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneResultsSlimTableComponent implements OnInit {

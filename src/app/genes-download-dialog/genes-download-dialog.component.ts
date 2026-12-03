@@ -1,8 +1,8 @@
-import { Component, ViewChild, OnInit } from '@angular/core';
+import { Component, ViewChild, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { saveAs } from 'file-saver';
 import { BsModalRef } from 'ngx-bootstrap/modal';
-import { TabsetComponent, TabDirective } from 'ngx-bootstrap/tabs';
+import { TabsetComponent } from 'ngx-bootstrap/tabs';
 
 import { FormatUtils, FormatTypes, GeneQuery, GeneUniquename} from '../pombase-query';
 import { QueryService, QueryOutputOptions, GAFOptions } from '../query.service';
@@ -14,6 +14,7 @@ import { SettingsService } from '../settings.service';
     selector: 'app-genes-download-dialog',
     templateUrl: './genes-download-dialog.component.html',
     styleUrls: ['./genes-download-dialog.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GenesDownloadDialogComponent implements OnInit {
@@ -98,9 +99,8 @@ export class GenesDownloadDialogComponent implements OnInit {
     }
   }
 
-  tabSelected(tab: any): void {
-    const tabDirective = tab as TabDirective;
-    if (tabDirective.heading === 'FASTA sequence') {
+  tabSelected(tab: 'fasta'): void {
+    if (tab === 'fasta') {
       this.selectedFields['uniquename'] = true;
     }
   }

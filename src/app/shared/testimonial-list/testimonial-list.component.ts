@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { PombaseAPIService, TestimonialConfig } from '../../pombase-api.service';
 
@@ -6,6 +6,7 @@ import { PombaseAPIService, TestimonialConfig } from '../../pombase-api.service'
   selector: 'app-testimonial-list',
   templateUrl: './testimonial-list.component.html',
   styleUrl: './testimonial-list.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TestimonialListComponent {

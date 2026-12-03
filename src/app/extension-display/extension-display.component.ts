@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { ExtPart, ExtRange, GeneShort } from '../pombase-api.service';
 import { TermShort } from '../pombase-query';
@@ -16,6 +16,7 @@ interface DisplayExtension {
     selector: 'app-extension-display',
     templateUrl: './extension-display.component.html',
     styleUrls: ['./extension-display.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ExtensionDisplayComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
 import { AppConfig, getAppConfig } from '../config';
@@ -8,6 +8,7 @@ import { ReferenceDetails, APIError, PombaseAPIService, GeneShort } from '../pom
     selector: 'app-ref-genes-view',
     templateUrl: './ref-genes-view.component.html',
     styleUrls: ['./ref-genes-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RefGenesViewComponent implements OnInit {

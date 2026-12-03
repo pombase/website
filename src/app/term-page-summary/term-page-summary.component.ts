@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { TermDetails, TermAndRelation, PombaseAPIService,
          TermSubsets, ReferenceShort} from '../pombase-api.service';
@@ -16,6 +16,7 @@ interface XrefDetails {
     selector: 'app-term-page-summary',
     templateUrl: './term-page-summary.component.html',
     styleUrls: ['./term-page-summary.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermPageSummaryComponent implements OnInit, OnChanges {

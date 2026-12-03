@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, UrlSegment } from '@angular/router';
 import { PopoverDirective } from 'ngx-bootstrap/popover';
 import { getAppConfig } from '../../config';
@@ -8,6 +8,7 @@ import { GeneShort } from '../../pombase-api.service';
     selector: 'app-gene-link',
     templateUrl: './gene-link.component.html',
     styleUrls: ['./gene-link.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneLinkComponent implements OnInit {

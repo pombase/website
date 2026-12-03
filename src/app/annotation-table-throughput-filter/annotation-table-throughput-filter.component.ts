@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { ThroughputType, TermAnnotation, AnnotationTable } from '../pombase-api.service';
 import { FilterConfig } from '../config';
 import { AnnotationThroughputFilter } from '../filtering/annotation-throughput-filter';
@@ -16,6 +16,7 @@ class SelectData {
     selector: 'app-annotation-table-throughput-filter',
     templateUrl: './annotation-table-throughput-filter.component.html',
     styleUrls: ['./annotation-table-throughput-filter.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableThroughputFilterComponent implements OnInit, OnChanges {

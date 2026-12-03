@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Inject, DOCUMENT } from '@angular/core';
+import { Component, OnInit, Input, Inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -16,6 +16,7 @@ import { MenuItem } from '../types';
     selector: 'app-reference-details',
     templateUrl: './reference-details.component.html',
     styleUrls: ['./reference-details.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReferenceDetailsComponent implements OnInit {

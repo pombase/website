@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Inject } from '@angular/core';
+import { Component, OnInit, Input, Inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRoute, Params } from '@angular/router';
@@ -16,6 +16,7 @@ import { MenuItem } from '../types';
   selector: 'app-chemical-details',
   templateUrl: './chemical-details.component.html',
   styleUrl: './chemical-details.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ChemicalDetailsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { firstValueFrom, Subject } from 'rxjs';
 import { Subscription } from 'rxjs';
@@ -22,6 +22,7 @@ enum SearchState {
     selector: 'app-motif-search',
     templateUrl: './motif-search.component.html',
     styleUrls: ['./motif-search.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class MotifSearchComponent implements OnInit {

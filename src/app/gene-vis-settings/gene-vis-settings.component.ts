@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { getAnnotationTableConfig, getAppConfig } from '../config';
 import { TermShort } from '../pombase-query';
@@ -8,6 +8,7 @@ import { SettingsService } from '../settings.service';
     selector: 'app-gene-vis-settings',
     templateUrl: './gene-vis-settings.component.html',
     styleUrls: ['./gene-vis-settings.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneVisSettingsComponent implements OnInit {

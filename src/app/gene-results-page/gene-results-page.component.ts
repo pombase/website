@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Subscription, timer } from 'rxjs';
 import { QueryService } from '../query.service';
@@ -9,6 +9,7 @@ import { getAppConfig } from '../config';
     selector: 'app-gene-results-page',
     templateUrl: './gene-results-page.component.html',
     styleUrls: ['./gene-results-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneResultsPageComponent implements OnInit, OnDestroy {

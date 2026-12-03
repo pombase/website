@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, ChangeDetectionStrategy } from '@angular/core';
 import { GeneDetails } from '../pombase-api.service';
 
 interface ProteinDisplayDetails {
@@ -12,6 +12,7 @@ interface ProteinDisplayDetails {
     selector: 'app-protein-properties',
     templateUrl: './protein-properties.component.html',
     styleUrls: ['./protein-properties.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProteinPropertiesComponent implements OnInit, OnChanges {

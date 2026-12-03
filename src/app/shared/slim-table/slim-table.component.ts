@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { PombaseAPIService, TermSubsetDetails, GeneSubsetDetails, APIError, TermSubsets } from '../../pombase-api.service';
 import { getAppConfig, SlimConfig, getAnnotationTableConfig, AnnotationType } from '../../config';
@@ -16,6 +16,7 @@ type SortableColumnNames = 'name' | 'gene_count';
     selector: 'app-slim-table',
     templateUrl: './slim-table.component.html',
     styleUrls: ['./slim-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SlimTableComponent implements OnInit {

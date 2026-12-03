@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Input, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 
 import { SolrSearchService, SolrSearchResults } from '../../solr-search.service';
 import { PombaseAPIService, GeneSummaryMap } from '../../pombase-api.service';
@@ -19,6 +19,7 @@ enum SearchState {
     selector: 'app-faceted-search',
     templateUrl: './faceted-search.component.html',
     styleUrls: ['./faceted-search.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class FacetedSearchComponent implements OnInit {

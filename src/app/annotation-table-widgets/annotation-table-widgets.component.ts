@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AnnotationTable, GeneDetails, PombaseAPIService } from '../pombase-api.service';
 import { AnnotationType } from '../config';
 import { FilterCombiner } from '../filtering';
@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
     selector: 'app-annotation-table-widgets',
     templateUrl: './annotation-table-widgets.component.html',
     styleUrls: ['./annotation-table-widgets.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AnnotationTableWidgetsComponent implements OnInit, OnChanges {

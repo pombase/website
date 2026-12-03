@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title, Meta } from '@angular/platform-browser';
 import { Util } from '../shared/util';
@@ -14,6 +14,7 @@ import { getAnnotationTableConfig, AnnotationType, AppConfig, getAppConfig } fro
     selector: 'app-term-genes-view',
     templateUrl: './term-genes-view.component.html',
     styleUrls: ['./term-genes-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermGenesViewComponent implements OnInit {

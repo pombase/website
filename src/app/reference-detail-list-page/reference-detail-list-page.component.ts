@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 
 @Component({
     selector: 'app-reference-detail-list-page',
     templateUrl: './reference-detail-list-page.component.html',
     styleUrls: ['./reference-detail-list-page.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ReferenceDetailListPageComponent implements OnInit {

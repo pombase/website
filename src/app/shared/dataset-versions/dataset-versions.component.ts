@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { PombaseAPIService, Metadata } from '../../pombase-api.service';
 import { getAppConfig } from '../../config';
 
@@ -13,6 +13,7 @@ class OntologyDetail {
   selector: 'app-dataset-versions',
   templateUrl: './dataset-versions.component.html',
   styleUrl: './dataset-versions.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DatasetVersionsComponent implements OnInit {

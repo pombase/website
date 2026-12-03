@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, Input } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, Input, ChangeDetectionStrategy } from '@angular/core';
 import { getAppConfig } from '../config';
 
 import { GeneSummaryMap, PombaseAPIService, GeneSummary } from '../pombase-api.service';
@@ -10,6 +10,7 @@ import { ToastrService } from 'ngx-toastr';
     selector: 'app-gene-list-lookup',
     templateUrl: './gene-list-lookup.component.html',
     styleUrls: ['./gene-list-lookup.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneListLookupComponent implements OnInit {

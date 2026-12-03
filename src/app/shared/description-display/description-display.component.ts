@@ -1,10 +1,11 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TextOrTermId } from '../util';
 
 @Component({
     selector: 'app-description-display',
     templateUrl: './description-display.component.html',
     styleUrls: ['./description-display.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class DescriptionDisplayComponent implements OnInit {

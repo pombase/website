@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { SolrTermSummary } from '../complete.service';
 import { getAnnotationTableConfig, getXrf } from '../config';
 import { PombaseAPIService } from '../pombase-api.service';
@@ -10,6 +10,7 @@ import { PopoverDirective } from 'ngx-bootstrap/popover';
     selector: 'app-term-link',
     templateUrl: './term-link.component.html',
     styleUrls: ['./term-link.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermLinkComponent implements OnInit {

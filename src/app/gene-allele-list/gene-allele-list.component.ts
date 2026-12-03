@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { ActivatedRoute, Params } from '@angular/router';
 import { GeneDetails, PombaseAPIService, GenotypeShort,
@@ -72,6 +72,7 @@ function genotypeSorter(g1: GenotypeShort, g2: GenotypeShort) {
     selector: 'app-gene-allele-list',
     templateUrl: './gene-allele-list.component.html',
     styleUrls: ['./gene-allele-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneAlleleListComponent implements OnInit {

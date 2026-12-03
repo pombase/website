@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 
@@ -9,6 +9,7 @@ import { AppConfig, getAppConfig } from '../config';
     selector: 'app-gene-subset-view',
     templateUrl: './gene-subset-view.component.html',
     styleUrls: ['./gene-subset-view.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class GeneSubsetViewComponent implements OnInit {

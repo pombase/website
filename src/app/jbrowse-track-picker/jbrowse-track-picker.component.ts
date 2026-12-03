@@ -1,4 +1,4 @@
-import { Component, OnInit, OnChanges, Input, Inject, DOCUMENT } from '@angular/core';
+import { Component, OnInit, OnChanges, Input, Inject, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 
 
 import { ToastrService } from 'ngx-toastr';
@@ -11,6 +11,7 @@ const JBROWSE_URL_LIMIT = 1500;
     selector: 'app-jbrowse-track-picker',
     templateUrl: './jbrowse-track-picker.component.html',
     styleUrls: ['./jbrowse-track-picker.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class JbrowseTrackPickerComponent implements OnInit, OnChanges {

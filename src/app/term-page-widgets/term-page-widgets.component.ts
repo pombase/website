@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { faCaretDown, faCaretRight } from '@fortawesome/free-solid-svg-icons';
 import { TermDetails } from '../pombase-api.service';
 import { SettingsService, TermPageWidget } from '../settings.service';
@@ -7,6 +7,7 @@ import { SettingsService, TermPageWidget } from '../settings.service';
     selector: 'app-term-page-widgets',
     templateUrl: './term-page-widgets.component.html',
     styleUrls: ['./term-page-widgets.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class TermPageWidgetsComponent {

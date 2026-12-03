@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { GoCamActivity, GoCamComponent, GoCamNodeType,
          GoCamProcess, PombaseAPIService } from '../../pombase-api.service';
 
@@ -18,6 +18,7 @@ interface DisplayNode {
   selector: 'app-gocam-holes-table',
   templateUrl: './gocam-holes-table.component.html',
   styleUrl: './gocam-holes-table.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GoCamHolesTableComponent {
