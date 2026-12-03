@@ -4,11 +4,6 @@
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "esModuleInterop": true,
-    "lib": [
-      "es2018",
-      "dom",
-      "ES2021.String"
-    ],
     "mapRoot": "./",
     "module": "es2020",
     "moduleResolution": "bundler",
