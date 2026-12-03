@@ -3,64 +3,81 @@
     Protein domains and features
 
     <app-help-link [route]="'/documentation/gene-page-protein-features'"
-                   [title]="'Click to view documentation for the Protein domains and properties section'">
+      [title]="'Click to view documentation for the Protein domains and properties section'">
     </app-help-link>
   </legend>
 
-<div class="annotation-table-container">
-  <div *ngIf="geneDetails.transcripts && geneDetails.transcripts.length > 0 && geneDetails.transcripts[0].protein">
-    <div class="protein-feature-title">
-      Graphical view
+  <div class="annotation-table-container">
+    @if (geneDetails.transcripts && geneDetails.transcripts.length > 0 && geneDetails.transcripts[0].protein) {
+      <div>
+        <div class="protein-feature-title">
+          Graphical view
+        </div>
+        <div class="view-all-link">
+          <span class="help-icon">
+            <app-help-link [route]="'/documentation/gene-page-protein-features'"
+              [title]="'Click to view documentation for the Protein domains and properties section'">
+            </app-help-link>
+          </span>
+          <a routerLink="/gene_protein_features/{{geneDetails.uniquename}}">View all protein features ...</a>
+        </div>
+        @for (gene of [geneDetails]; track gene) {
+          <div>
+            <iframe [src]="getIFrameURL()"
+              #proteinFeatureViewerInterpro
+              id="protein-feature-viewer-interpro"
+              frameborder="0" scrolling="no" onload="resizeIframe(this, 240)"
+              class="embedded-protein-viewer" #proteinfeaturesiframe>
+            </iframe>
+          </div>
+        }
+      </div>
+    }
+
+    @if (geneDetails.interpro_matches.length > 0 && geneDetails.uniprot_identifier) {
+      <app-interpro-matches
+        [geneDisplayName]="geneDetails.name || geneDetails.uniquename"
+        [uniprotIdentifier]="geneDetails.uniprot_identifier"
+        [matches]="geneDetails.interpro_matches"
+        [highlightedId]="highlightedId"
+        (highlightedIdChange)="highlightedIdChange($event)">
+      </app-interpro-matches>
+    }
+
+    <div>
+      @if (geneDetails.tm_domain_coords.length == 0 && geneDetails.deeptmhmm_domain_coords.length == 0) {
+        <div class="protein-feature-title">
+          No predicted trans-membrane domains
+        </div>
+      }
+      @if (geneDetails.tm_domain_coords.length > 0) {
+        <div class="tm-domains">
+          <div class="protein-feature-title">Coordinates of predicted trans-membrane domains <span style="white-space: nowrap">(from <a href="https://services.healthtech.dtu.dk/services/TMHMM-2.0/">TMHMM</a>)</span>: </div>
+          @for (coord of geneDetails.tm_domain_coords; track coord; let lastPair = $last) {
+            <span>
+              {{coord.range.start}}..{{coord.range.end}}@if (!lastPair) {
+              <span>,</span>
+            }
+          </span>
+        }
+      </div>
+    }
+    @if (geneDetails.deeptmhmm_domain_coords.length > 0) {
+      <div class="tm-domains">
+        <div class="protein-feature-title">Coordinates of predicted trans-membrane domains <span style="white-space: nowrap">(from <a href="https://dtu.biolib.com/DeepTMHMM/">DeepTMHMM</a>)</span>: </div>
+        @for (coord of geneDetails.deeptmhmm_domain_coords; track coord; let lastPair = $last) {
+          <span>
+            {{coord.range.start}}..{{coord.range.end}}@if (!lastPair) {
+            <span>,</span>
+          }
+        </span>
+      }
     </div>
+  }
+</div>
 
-    <div class="view-all-link">
-      <span class="help-icon">
-        <app-help-link [route]="'/documentation/gene-page-protein-features'"
-          [title]="'Click to view documentation for the Protein domains and properties section'">
-        </app-help-link>
-      </span>
-
-      <a routerLink="/gene_protein_features/{{geneDetails.uniquename}}">View all protein features ...</a>
-    </div>
-
-    <div *ngFor="let gene of [geneDetails]">
-    <iframe [src]="getIFrameURL()"
-            #proteinFeatureViewerInterpro
-            id="protein-feature-viewer-interpro"
-            frameborder="0" scrolling="no" onload="resizeIframe(this, 240)"
-            class="embedded-protein-viewer" #proteinfeaturesiframe>
-    </iframe>
-    </div>
-
-  </div>
-
-  <app-interpro-matches *ngIf="geneDetails.interpro_matches.length > 0 && geneDetails.uniprot_identifier"
-                        [geneDisplayName]="geneDetails.name || geneDetails.uniquename"
-                        [uniprotIdentifier]="geneDetails.uniprot_identifier"
-                        [matches]="geneDetails.interpro_matches"
-                        [highlightedId]="highlightedId"
-                        (highlightedIdChange)="highlightedIdChange($event)">
-  </app-interpro-matches>
-
-  <div>
-    <div *ngIf="geneDetails.tm_domain_coords.length == 0 && geneDetails.deeptmhmm_domain_coords.length == 0" class="protein-feature-title">
-      No predicted trans-membrane domains
-    </div>
-    <div class="tm-domains" *ngIf="geneDetails.tm_domain_coords.length > 0">
-      <div class="protein-feature-title">Coordinates of predicted trans-membrane domains <span style="white-space: nowrap">(from <a href="https://services.healthtech.dtu.dk/services/TMHMM-2.0/">TMHMM</a>)</span>: </div>
-      <span *ngFor="let coord of geneDetails.tm_domain_coords; let lastPair = last">
-        {{coord.range.start}}..{{coord.range.end}}<span *ngIf="!lastPair">,</span>
-      </span>
-    </div>
-    <div class="tm-domains" *ngIf="geneDetails.deeptmhmm_domain_coords.length > 0">
-      <div class="protein-feature-title">Coordinates of predicted trans-membrane domains <span style="white-space: nowrap">(from <a href="https://dtu.biolib.com/DeepTMHMM/">DeepTMHMM</a>)</span>: </div>
-      <span *ngFor="let coord of geneDetails.deeptmhmm_domain_coords; let lastPair = last">
-        {{coord.range.start}}..{{coord.range.end}}<span *ngIf="!lastPair">,</span>
-      </span>
-    </div>
-  </div>
-
-  <div *ngIf="proteinFeaturesTable && proteinFeaturesTable.length > 0" class="pombase-annotation">
+@if (proteinFeaturesTable && proteinFeaturesTable.length > 0) {
+  <div class="pombase-annotation">
     <div class="protein-feature-title">
       Families and domains annotated by {{siteName}}
     </div>
@@ -70,8 +87,10 @@
       [hideColumns]="['gene', 'desc-rel']">
     </app-annotation-sub-table>
   </div>
+}
 
-  <div *ngIf="soAnnotationTable && soAnnotationTable.length > 0" class="pombase-annotation">
+@if (soAnnotationTable && soAnnotationTable.length > 0) {
+  <div class="pombase-annotation">
     <div class="protein-feature-title">
       Protein sequence features
     </div>
@@ -82,16 +101,19 @@
       [hideColumns]="['gene', 'desc-rel']">
     </app-annotation-sub-table>
   </div>
+}
 
+@if (geneDetails.transcripts && geneDetails.transcripts.length > 0 && geneDetails.transcripts[0].protein) {
   <div class="protein-properties"
-       *ngIf="geneDetails.transcripts && geneDetails.transcripts.length > 0 && geneDetails.transcripts[0].protein">
+    >
     <div class="protein-feature-title">
       Protein properties
     </div>
     <div class="properties-table">
-    <app-protein-properties [geneDetails]="geneDetails">
-    </app-protein-properties>
+      <app-protein-properties [geneDetails]="geneDetails">
+      </app-protein-properties>
     </div>
   </div>
+}
 </div>
 </fieldset>

@@ -3,9 +3,11 @@
 
   <select [(ngModel)]="selectedCategory" (ngModelChange)="setCategory($event)">
     <option [ngValue]="null">No filter</option>
-    <option *ngFor = "let category of choiceData"
-            [disabled]="!category.active" [ngValue]="category">
-      {{category.displayName}}
-    </option>
+    @for (category of choiceData; track category) {
+      <option
+        [disabled]="!category.active" [ngValue]="category">
+        {{category.displayName}}
+      </option>
+    }
   </select>
 </span>

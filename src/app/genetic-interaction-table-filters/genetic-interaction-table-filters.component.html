@@ -1,17 +1,21 @@
 <div>
-   <span class="filters-header">Filters:</span>
-   <span class="filter-control" *ngFor="let config of filters">
-     <app-genetic-interaction-table-throughput-filter
-       *ngIf="config.filter_type == 'throughput'"
-       [config]="config"
-       [interactionTable]="interactionTable"
-       (filterChange)="filterChanged('throughput', $event)">
-     </app-genetic-interaction-table-throughput-filter>
-     <app-genetic-interaction-table-type-filter
-       *ngIf="config.filter_type == 'interaction_type'"
-       [config]="config"
-       [interactionTable]="interactionTable"
-       (filterChange)="filterChanged('interaction_type', $event)">
-     </app-genetic-interaction-table-type-filter>
-   </span>
- </div>
+  <span class="filters-header">Filters:</span>
+  @for (config of filters; track config) {
+    <span class="filter-control">
+      @if (config.filter_type == 'throughput') {
+        <app-genetic-interaction-table-throughput-filter
+          [config]="config"
+          [interactionTable]="interactionTable"
+          (filterChange)="filterChanged('throughput', $event)">
+        </app-genetic-interaction-table-throughput-filter>
+      }
+      @if (config.filter_type == 'interaction_type') {
+        <app-genetic-interaction-table-type-filter
+          [config]="config"
+          [interactionTable]="interactionTable"
+          (filterChange)="filterChanged('interaction_type', $event)">
+        </app-genetic-interaction-table-type-filter>
+      }
+    </span>
+  }
+</div>

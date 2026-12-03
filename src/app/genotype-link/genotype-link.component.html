@@ -1,7 +1,11 @@
 <span [class.diploid-genotype-name]="isDiploid()" [class.short-genotype-link]="isShortDisplayName">
   <ng-template #allelesPopover>
-    <div *ngIf="isDiploid()">Diploid genotype</div>
-    <div *ngIf="background">Background: <span class="genotype-background">{{background}}</span></div>
+    @if (isDiploid()) {
+      <div>Diploid genotype</div>
+    }
+    @if (background) {
+      <div>Background: <span class="genotype-background">{{background}}</span></div>
+    }
     <app-genotype-allele-summary class="link-allele-summary" [genotype]="genotype">
     </app-genotype-allele-summary>
 
@@ -10,11 +14,11 @@
     </div>
   </ng-template>
   <a [popover]="allelesPopover"
-     triggers="mouseenter:mouseleave"
-     placement="bottom"
-     container="body"
-     routerLink="/genotype/{{genotype.display_uniquename}}"
-     routerLinkActive="active">
+    triggers="mouseenter:mouseleave"
+    placement="bottom"
+    container="body"
+    routerLink="/genotype/{{genotype.display_uniquename}}"
+    routerLinkActive="active">
     <span [innerHTML]="abbrevDisplayName"></span>
   </a>
 </span>

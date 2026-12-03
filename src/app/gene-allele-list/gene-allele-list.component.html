@@ -1,92 +1,125 @@
-<div *ngIf="geneDetails" class="gene-alleles-page">
-
-  <div class="details-page-name-and-id">
-    <div class="gene-alleles-name-id">
-      <span class="details-page-name-and-id-prefix">Alleles of:</span>
-      <a routerLink="/gene/{{geneDetails.uniquename}}">
-        <span *ngIf="geneDetails.name">{{geneDetails.name}} ({{geneDetails.uniquename}})</span>
-        <span *ngIf="!geneDetails.name">{{geneDetails.uniquename}}</span>
-      </a>
+@if (geneDetails) {
+  <div class="gene-alleles-page">
+    <div class="details-page-name-and-id">
+      <div class="gene-alleles-name-id">
+        <span class="details-page-name-and-id-prefix">Alleles of:</span>
+        <a routerLink="/gene/{{geneDetails.uniquename}}">
+          @if (geneDetails.name) {
+            <span>{{geneDetails.name}} ({{geneDetails.uniquename}})</span>
+          }
+          @if (!geneDetails.name) {
+            <span>{{geneDetails.uniquename}}</span>
+          }
+        </a>
+      </div>
     </div>
-  </div>
-
-  <div class="gene-alleles-controls">
-    Show genotypes:
-    <a (click)="showAllGenotypes()">All</a>
-    <a (click)="hideAllGenotypes()">None</a>
-  </div>
-
-  <table class="gene-alleles-table">
-    <thead>
-      <tr>
-        <th>
-          <a *ngIf="sortByColumnName != 'name'" (click)="sortBy('name')" title="Click to sort by name" >
-            Name <img title="Click to sort by name" src="assets/sort_both.svg">
-          </a>
-          <span *ngIf="sortByColumnName == 'name'" title="Sorted by name">
-            Name <img title="Sorted by name" src="assets/sort_up.svg">
-          </span>
-        </th>
-
-        <th>
-          <a *ngIf="sortByColumnName != 'type'" (click)="sortBy('type')" title="Click to sort by type">
-            Type <img title="Click to sort by type" src="assets/sort_both.svg">
-          </a>
-          <span *ngIf="sortByColumnName == 'type'" title="Sorted by type">
-            Type <img title="Sorted by type" src="assets/sort_up.svg">
-          </span>
-        </th>
-
-        <th>
-          <a *ngIf="sortByColumnName != 'description'" (click)="sortBy('description')"title="Click to sort by description">
-            Description <img title="Click to sort by description" src="assets/sort_both.svg">
-          </a>
-          <span *ngIf="sortByColumnName == 'description'" title="Sorted by description">
-            Description <img title="Sorted by description" src="assets/sort_up.svg">
-          </span>
-        </th>
-
-        <th *ngIf="anyVisibleGenotypes()">Expression</th>
-        <th *ngIf="anyVisibleGenotypes()">Genotype</th>
-      </tr>
-    </thead>
-    <ng-container *ngFor="let allele of alleleTable">
-      <ng-container *ngFor="let expressedAllele of allele.expressedAlleles; let expressedAlleleIndex = index">
-        <tr *ngFor="let genotype of expressedAllele.genotypes; let genotypeIndex = index">
-          <ng-container *ngIf="expressedAlleleIndex == 0 && genotypeIndex == 0">
-            <td *ngIf="expressedAlleleIndex == 0 && genotypeIndex == 0" [attr.rowspan]="alleleRowspan(allele)">
-              <a *ngIf="!deployConfigService.productionMode()" routerLink="/allele/{{allele.alleleUniquename}}">
-                <span [innerHTML]="allele.alleleName"></span>
+    <div class="gene-alleles-controls">
+      Show genotypes:
+      <a (click)="showAllGenotypes()">All</a>
+      <a (click)="hideAllGenotypes()">None</a>
+    </div>
+    <table class="gene-alleles-table">
+      <thead>
+        <tr>
+          <th>
+            @if (sortByColumnName != 'name') {
+              <a (click)="sortBy('name')" title="Click to sort by name" >
+                Name <img title="Click to sort by name" src="assets/sort_both.svg">
               </a>
-              <span *ngIf="deployConfigService.productionMode()">
-                <span [innerHTML]="allele.alleleName"></span>
+            }
+            @if (sortByColumnName == 'name') {
+              <span title="Sorted by name">
+                Name <img title="Sorted by name" src="assets/sort_up.svg">
               </span>
-            </td>
-            <td *ngIf="expressedAlleleIndex == 0 && genotypeIndex == 0" [attr.rowspan]="alleleRowspan(allele)">
-              {{allele.alleleType}}
-            </td>
-            <td *ngIf="expressedAlleleIndex == 0 && genotypeIndex == 0" [attr.rowspan]="alleleRowspan(allele)">
-              <span [innerHTML]="allele.alleleDescription"></span>
-            </td>
-            <td *ngIf="!genotypesVisible(allele) && anyVisibleGenotypes()">
-
-            </td>
-            <td *ngIf="!genotypesVisible(allele)">
-              <a class="show-genotype-button" (click)="showGenotypes(allele)"
-                 title="Show genotypes of {{allele.alleleName}}">Show genotypes..</a>
-            </td>
-          </ng-container>
-
-          <td *ngIf="genotypesVisible(allele) && genotypeIndex == 0" [attr.rowspan]="expressedAllele.genotypes.length"
-              class="expression-cell">
-            <div class="expression">{{expressedAllele.expression}}</div>
-          </td>
-          <td class="genotype" *ngIf="genotypesVisible(allele)">
-            <app-genotype-link [genotype]="genotype"></app-genotype-link>
-          </td>
+            }
+          </th>
+          <th>
+            @if (sortByColumnName != 'type') {
+              <a (click)="sortBy('type')" title="Click to sort by type">
+                Type <img title="Click to sort by type" src="assets/sort_both.svg">
+              </a>
+            }
+            @if (sortByColumnName == 'type') {
+              <span title="Sorted by type">
+                Type <img title="Sorted by type" src="assets/sort_up.svg">
+              </span>
+            }
+          </th>
+          <th>
+            @if (sortByColumnName != 'description') {
+              <a (click)="sortBy('description')"title="Click to sort by description">
+                Description <img title="Click to sort by description" src="assets/sort_both.svg">
+              </a>
+            }
+            @if (sortByColumnName == 'description') {
+              <span title="Sorted by description">
+                Description <img title="Sorted by description" src="assets/sort_up.svg">
+              </span>
+            }
+          </th>
+          @if (anyVisibleGenotypes()) {
+            <th>Expression</th>
+          }
+          @if (anyVisibleGenotypes()) {
+            <th>Genotype</th>
+          }
         </tr>
-      </ng-container>
-    </ng-container>
-  </table>
-
-</div>
+      </thead>
+      @for (allele of alleleTable; track allele) {
+        @for (expressedAllele of allele.expressedAlleles; track expressedAllele; let expressedAlleleIndex = $index) {
+          @for (genotype of expressedAllele.genotypes; track genotype; let genotypeIndex = $index) {
+            <tr>
+              @if (expressedAlleleIndex == 0 && genotypeIndex == 0) {
+                @if (expressedAlleleIndex == 0 && genotypeIndex == 0) {
+                  <td [attr.rowspan]="alleleRowspan(allele)">
+                    @if (!deployConfigService.productionMode()) {
+                      <a routerLink="/allele/{{allele.alleleUniquename}}">
+                        <span [innerHTML]="allele.alleleName"></span>
+                      </a>
+                    }
+                    @if (deployConfigService.productionMode()) {
+                      <span>
+                        <span [innerHTML]="allele.alleleName"></span>
+                      </span>
+                    }
+                  </td>
+                }
+                @if (expressedAlleleIndex == 0 && genotypeIndex == 0) {
+                  <td [attr.rowspan]="alleleRowspan(allele)">
+                    {{allele.alleleType}}
+                  </td>
+                }
+                @if (expressedAlleleIndex == 0 && genotypeIndex == 0) {
+                  <td [attr.rowspan]="alleleRowspan(allele)">
+                    <span [innerHTML]="allele.alleleDescription"></span>
+                  </td>
+                }
+                @if (!genotypesVisible(allele) && anyVisibleGenotypes()) {
+                  <td>
+                  </td>
+                }
+                @if (!genotypesVisible(allele)) {
+                  <td>
+                    <a class="show-genotype-button" (click)="showGenotypes(allele)"
+                    title="Show genotypes of {{allele.alleleName}}">Show genotypes..</a>
+                  </td>
+                }
+              }
+              @if (genotypesVisible(allele) && genotypeIndex == 0) {
+                <td [attr.rowspan]="expressedAllele.genotypes.length"
+                  class="expression-cell">
+                  <div class="expression">{{expressedAllele.expression}}</div>
+                </td>
+              }
+              @if (genotypesVisible(allele)) {
+                <td class="genotype">
+                  <app-genotype-link [genotype]="genotype"></app-genotype-link>
+                </td>
+              }
+            </tr>
+          }
+        }
+      }
+    </table>
+  </div>
+}

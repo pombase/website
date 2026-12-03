@@ -3,48 +3,56 @@
 </div>
 
 <div>
-  <div class="loading" *ngIf="resultTable.length == 0">
-    Loading ...
-  </div>
-  <div *ngIf="resultTable.length != 0">
-
-    <div class="subset-table">
-
-      <table class="subset-table">
-        <thead>
-          <th>
-            GO-CAM pathway title
-          </th>
-
-          <th>
-           Genes from list
-          </th>
-        </thead>
-        <tbody>
-          <tr *ngFor="let row of resultTable">
-            <td class="gocam-title">
-              <a routerLink="/gocam/pombase-view/docs/{{row.gocamId}}"
-                 title="Click to view pathway {{row.gocamId}}">{{row.gocamTitle}}</a>
-            </td>
-
-            <td class="count">
-              <a *ngIf="row.geneUniquenames.length != 0"
-                (click)="gotoResultsInSubset(row.gocamTitle, row.gocamId)"
-                title="Number of genes from the results list in this pathway - click to view gene list">{{row.geneUniquenames.length}}</a>
-              <span *ngIf="row.geneUniquenames.length == 0"
-                    title="No genes from the results list are in this pathway">0</span> <b>/</b>
-              <a (click)="gotoGenesInSubset(row.gocamTitle, row.gocamId)"
-                 title="Total number of genes in the pathway - click to view gene list">{{row.subsetTotalGenesCount}}</a>
-              <span *ngIf="row.geneUniquenames.length != 0">
-                <b>-</b>
-                <a [routerLink]="highlighInPathwayLink(row.gocamId, row.geneUniquenames)">
-                  Highlight in pathway
-                </a>
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+  @if (resultTable.length == 0) {
+    <div class="loading">
+      Loading ...
     </div>
+  }
+  @if (resultTable.length != 0) {
+    <div>
+      <div class="subset-table">
+        <table class="subset-table">
+          <thead>
+            <th>
+              GO-CAM pathway title
+            </th>
+            <th>
+              Genes from list
+            </th>
+          </thead>
+          <tbody>
+            @for (row of resultTable; track row) {
+              <tr>
+                <td class="gocam-title">
+                  <a routerLink="/gocam/pombase-view/docs/{{row.gocamId}}"
+                  title="Click to view pathway {{row.gocamId}}">{{row.gocamTitle}}</a>
+                </td>
+                <td class="count">
+                  @if (row.geneUniquenames.length != 0) {
+                    <a
+                      (click)="gotoResultsInSubset(row.gocamTitle, row.gocamId)"
+                    title="Number of genes from the results list in this pathway - click to view gene list">{{row.geneUniquenames.length}}</a>
+                  }
+                  @if (row.geneUniquenames.length == 0) {
+                    <span
+                    title="No genes from the results list are in this pathway">0</span>
+                    } <b>/</b>
+                    <a (click)="gotoGenesInSubset(row.gocamTitle, row.gocamId)"
+                    title="Total number of genes in the pathway - click to view gene list">{{row.subsetTotalGenesCount}}</a>
+                    @if (row.geneUniquenames.length != 0) {
+                      <span>
+                        <b>-</b>
+                        <a [routerLink]="highlighInPathwayLink(row.gocamId, row.geneUniquenames)">
+                          Highlight in pathway
+                        </a>
+                      </span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
   </div>
-</div>

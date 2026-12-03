@@ -6,7 +6,14 @@ import docConfig from './config/doc-config.json';
 import pombaseConfig from '../../main_config.json';
 import jbrowseTracks from '../../minimal_jbrowse_track_list.json';
 import graphicalAbstractFileNames from './config/graphical_abstract_files.json';
+interface XrfFileConfig {
+  name: string;
+  description: string;
+  url_syntax: string;
+  website: string;
+}
 
+const goXrfConfigMapTyped = goXrfConfigMap as unknown as { [key: string]: XrfFileConfig };
 
 export interface TermPageConfig {
   ancestorRelNames: Array<string>;
@@ -349,7 +356,7 @@ export interface AppConfig {
     facebook?: string;
     linkedin?: string;
   };
-  twitter_account?: string;
+
   has_disease_annotation: boolean;
   has_unknowns_list: boolean;
   has_characterisation_status: boolean;
@@ -365,10 +372,7 @@ export interface AppConfig {
   seq_and_features_download_url?: string;
   canto_url?: string;
   canto_documentation_url?: string;
-  intermine?: {
-    list_post_url: string;
-    mine_name: string;
-  };
+
   community_mailing_list?: {
     url: string;
     icon: string;
@@ -398,7 +402,7 @@ export interface AppConfig {
     largest: number;
   };
   predefinedQueries: { [key: string]: PredefinedQueryConfig };
-  cannedQueries: Array<CannedQueryGroup>;
+
   goAspects: Array<string>;
   cvNameMap: { [cvName: string]: string };
   termPageConfig: TermPageConfig;
@@ -436,10 +440,6 @@ export interface AppConfig {
   proteinFeatureTable: ProteinFeatureTableConfig;
 
   _geneResults: GeneResultsConfig;
-
-  // the names of fields that can be queried and used in the client
-  // see: GeneQueryData in data.rs and class QueryOutputOptions in pombase-query.ts
-  allowedQueryFieldName: Array<string>;
 
   getGeneResultsConfig(): GeneResultsConfig;
 
@@ -698,7 +698,7 @@ export interface AnnotationTableConfig {
 const GO_ASPECTS = ['molecular_function', 'biological_process', 'cellular_component'];
 
 let _config: AnnotationTableConfig = {
-  annotationTypes: pombaseConfig.cv_config,
+  annotationTypes: pombaseConfig.cv_config as unknown as AnnotationTypes,
   annotationTypeOrder: (pombaseConfig.annotation_type_order as Array<TypeOrderConfigItem>)
     .filter(typeConfig => {
       return typeConfig.name in pombaseConfig.cv_config || typeConfig.sub_types != undefined;
@@ -731,7 +731,8 @@ for (let configName of Object.keys(_config.annotationTypes)) {
     for (const filterConfig of thisConfig.filters) {
       if (filterConfig.filter_subtype) {
         filterConfig.extension_categories =
-          pombaseConfig.extension_categories[filterConfig.filter_subtype];
+          (pombaseConfig.extension_categories as unknown as
+            { [filterSubType: string]: Array<ExtensionFilterCategory> }) [filterConfig.filter_subtype];
       }
     }
   }
@@ -744,9 +745,10 @@ if (pombaseConfig.term_page_extensions_cv_names &&
   for (let extNameConf of pombaseConfig.extension_display_names) {
     const extDisplayName = extNameConf.display_name;
 
-    for (let cvName of pombaseConfig.term_page_extensions_cv_names) {
+    for (let cvName of pombaseConfig.term_page_extensions_cv_names as Array<string>) {
       const typeName = `extension:${cvName}:${extDisplayName}`;
-      const cvDisplayName = pombaseConfig.cv_config[cvName].display_name;
+      const cvDisplayName =
+        (pombaseConfig.cv_config as unknown as AnnotationTypes)[cvName].display_name;
       const displayName = `${cvDisplayName} / ${extDisplayName}`;
 
       if (seenNames[typeName]) {
@@ -844,10 +846,9 @@ let _appConfig: AppConfig = {
   details_popup_delay: pombaseConfig.details_popup_delay,
   top_level_complex_termid: pombaseConfig.top_level_complex_termid,
   data_sources: pombaseConfig.data_sources,
-  example_pages: pombaseConfig.example_pages,
+  example_pages: pombaseConfig.example_pages as ExamplePages,
   search_box_examples: pombaseConfig.search_box_examples,
   social_media: pombaseConfig.social_media,
-  twitter_account: pombaseConfig.twitter_account,
   has_disease_annotation: pombaseConfig.has_disease_annotation,
   has_unknowns_list: pombaseConfig.has_unknowns_list,
   has_characterisation_status: pombaseConfig.has_characterisation_status,
@@ -863,17 +864,17 @@ let _appConfig: AppConfig = {
   seq_and_features_download_url: pombaseConfig.seq_and_features_download_url,
   canto_url: pombaseConfig.canto_url,
   canto_documentation_url: pombaseConfig.canto_documentation_url,
-  intermine: pombaseConfig.intermine,
+
   community_mailing_list: pombaseConfig.community_mailing_list,
   welcome_message: pombaseConfig.welcome_message,
 
   canto_data_config: pombaseConfig.canto_data_config,
-  organisms: pombaseConfig.organisms,
+  organisms: pombaseConfig.organisms as Array<ConfigOrganism>,
   ortholog_taxonids: pombaseConfig.ortholog_taxonids,
   targetOfConfig: pombaseConfig.target_of_config,
 
   docPageAliases: pombaseConfig.doc_page_aliases,
-  defaultJBrowseTracks: pombaseConfig.default_jbrowse_tracks,
+  defaultJBrowseTracks: pombaseConfig.default_jbrowse_tracks as Array<JBrowseTrackInfo>,
   refPageExtraLinks: pombaseConfig.reference_page_extra_links || [],
   refPageJBrowseColumns: pombaseConfig.reference_page_jbrowse_columns,
   genePageExtraLinks: pombaseConfig.gene_page_extra_links || [],
@@ -890,8 +891,8 @@ let _appConfig: AppConfig = {
     smallest: Math.min(...pombaseConfig.api_seq_chunk_sizes),
     largest: Math.max(...pombaseConfig.api_seq_chunk_sizes)
   },
-  predefinedQueries: pombaseConfig.predefined_queries,
-  cannedQueries: pombaseConfig.canned_queries,
+  predefinedQueries: pombaseConfig.predefined_queries as unknown as { [key: string]: PredefinedQueryConfig },
+
   termPageConfig: {
     ancestorRelNames: ['is_a', 'part_of', 'regulates'],
   },
@@ -903,7 +904,7 @@ let _appConfig: AppConfig = {
     'PSI-MOD': 'PSI-MOD',
     'SO-protein': 'sequence',
   },
-  slims: pombaseConfig.slims,
+  slims: pombaseConfig.slims as unknown as { [slimName: string]: SlimConfig },
   extensionCategories: pombaseConfig.extension_categories,
 
   externalTermLinkPrefixes: pombaseConfig.external_term_link_prefixes || [],
@@ -929,17 +930,15 @@ let _appConfig: AppConfig = {
   stats: pombaseConfig.stats,
 
   // query builder node configuration:
-  queryBuilder: pombaseConfig.query_builder,
+  queryBuilder: pombaseConfig.query_builder as QueryBuilderConfig,
 
   gocams: pombaseConfig.gocams,
 
-  termDisplayNames: pombaseConfig.term_display_names,
+  termDisplayNames: pombaseConfig.term_display_names as { [termName in FeatureType]: FeatureType },
 
   proteinFeatureTable: pombaseConfig.protein_feature_table,
 
-  allowedQueryFieldName: pombaseConfig.gene_results.allowed_query_field_names,
-
-  _geneResults: processGeneResults(pombaseConfig.gene_results),
+  _geneResults: processGeneResults(pombaseConfig.gene_results as unknown as GeneResultsConfig),
 
   getGeneResultsConfig(): GeneResultsConfig {
     return this._geneResults;
@@ -1077,7 +1076,7 @@ let _appConfig: AppConfig = {
 };
 
 
-let geneResults = pombaseConfig.gene_results as GeneResultsConfig;
+let geneResults = pombaseConfig.gene_results as unknown as GeneResultsConfig;
 
 _appConfig._geneResults = geneResults;
 
@@ -1158,7 +1157,7 @@ type XrfConfigMap = { [key: string]: XrfConfig };
 let xrfConfig: XrfConfigMap|undefined = undefined;
 
 // aliases that aren't in GO.xrf_abbs
-let xrfConfigAliases = pombaseConfig.extra_database_aliases;
+let xrfConfigAliases: { [key: string]: string } = pombaseConfig.extra_database_aliases;
 
 let xrfExtraConfigMap: { [key: string]: XrfConfig } = {
   'MobiDB': {
@@ -1255,8 +1254,8 @@ function getXrfConfig(): { [key: string]: XrfConfig } {
   if (!xrfConfig) {
     xrfConfig = {} as { [key: string]: XrfConfig };
 
-    for (let key of Object.keys(goXrfConfigMap)) {
-      let goXrfDetail = goXrfConfigMap[key];
+    for (let key of Object.keys(goXrfConfigMapTyped)) {
+      let goXrfDetail = goXrfConfigMapTyped[key];
       xrfConfig[key] = {
         displayName: goXrfDetail.name,
         description: goXrfDetail.description,

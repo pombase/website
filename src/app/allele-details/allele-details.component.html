@@ -1,7 +1,12 @@
 <div>
-    <app-loading-spinner *ngIf="!alleleDetails && !apiError"></app-loading-spinner>
-    <app-api-error-display *ngIf="apiError" [error]="apiError"></app-api-error-display>
-    <div id="allele-details" *ngIf="alleleDetails && !apiError">
+  @if (!alleleDetails && !apiError) {
+    <app-loading-spinner></app-loading-spinner>
+  }
+  @if (apiError) {
+    <app-api-error-display [error]="apiError"></app-api-error-display>
+  }
+  @if (alleleDetails && !apiError) {
+    <div id="allele-details">
       <app-social-contact></app-social-contact>
       <div class="details-page-name-and-id">
         <span class="details-page-name-and-id-prefix">Allele:</span>
@@ -10,64 +15,91 @@
       <div id="allele-summary" class="details-page-summary">
         <div class="details-label">Name</div>
         <div>{{alleleDetails.name}}</div>
-        <div *ngIf="alleleDetails.description" class="details-label">Description</div>
-        <div *ngIf="alleleDetails.description">{{alleleDetails.description}}</div>
+        @if (alleleDetails.description) {
+          <div class="details-label">Description</div>
+        }
+        @if (alleleDetails.description) {
+          <div>{{alleleDetails.description}}</div>
+        }
         <div class="details-label">Type</div>
         <div>{{alleleDetails.allele_type}}</div>
-        <div *ngIf="synonymString" class="details-label">Synonyms</div>
-        <div *ngIf="synonymString">{{synonymString}}</div>
-        <div *ngIf="alleleDetails.comments.length > 0" class="details-label">Comment</div>
-        <div *ngIf="alleleDetails.comments.length > 0">
-          <div *ngFor="let commentDetails of alleleDetails.comments">
-            {{commentDetails.comment}}
-            <span *ngIf="commentDetails.reference">
-              (<a routerLink="/reference/{{commentDetails.reference}}">{{commentDetails.reference}}</a>)
-            </span>
+        @if (synonymString) {
+          <div class="details-label">Synonyms</div>
+        }
+        @if (synonymString) {
+          <div>{{synonymString}}</div>
+        }
+        @if (alleleDetails.comments.length > 0) {
+          <div class="details-label">Comment</div>
+        }
+        @if (alleleDetails.comments.length > 0) {
+          <div>
+            @for (commentDetails of alleleDetails.comments; track commentDetails) {
+              <div>
+                {{commentDetails.comment}}
+                @if (commentDetails.reference) {
+                  <span>
+                    (<a routerLink="/reference/{{commentDetails.reference}}">{{commentDetails.reference}}</a>)
+                  </span>
+                }
+              </div>
+            }
           </div>
-        </div>
+        }
         <div class="details-label">Gene</div>
         <div><a routerLink="/gene/{{alleleDetails.gene.uniquename}}">{{geneDisplayName}}</a></div>
       </div>
-
-      <div class="obsolete-warning" *ngIf="alleleDetails.is_obsolete">
-        Warning: this allele is not currently used in {{siteName}}
-      </div>
-
+      @if (alleleDetails.is_obsolete) {
+        <div class="obsolete-warning">
+          Warning: this allele is not currently used in {{siteName}}
+        </div>
+      }
       <div class="all-alleles-link">
         View <a routerLink="/gene_alleles/{{alleleDetails.gene.uniquename}}">all alleles of {{geneDisplayName}}</a>
       </div>
-
       <div class="allele-flex-container">
-      <div class="allele-details-genotypes">
-        <div *ngIf="singleLocusGenotypes.length != 0">
-          <h5>
-            Single locus genotypes:
-          </h5>
-          <div *ngFor="let genotypeObj of singleLocusGenotypes">
-            <app-genotype-link [genotype]="genotypeObj.genotypeShort"></app-genotype-link>
-          </div>
+        <div class="allele-details-genotypes">
+          @if (singleLocusGenotypes.length != 0) {
+            <div>
+              <h5>
+                Single locus genotypes:
+              </h5>
+              @for (genotypeObj of singleLocusGenotypes; track genotypeObj) {
+                <div>
+                  <app-genotype-link [genotype]="genotypeObj.genotypeShort"></app-genotype-link>
+                </div>
+              }
+            </div>
+          }
+          @if (multiLocusGenotypes.length != 0) {
+            <div>
+              <h5>
+                Multi locus genotypes:
+              </h5>
+              @for (genotypeObj of multiLocusGenotypes; track genotypeObj) {
+                <div>
+                  <app-genotype-link [genotype]="genotypeObj.genotypeShort"></app-genotype-link>
+                </div>
+              }
+            </div>
+          }
         </div>
-        <div *ngIf="multiLocusGenotypes.length != 0">
-          <h5>
-            Multi locus genotypes:
-          </h5>
-          <div *ngFor="let genotypeObj of multiLocusGenotypes">
-            <app-genotype-link [genotype]="genotypeObj.genotypeShort"></app-genotype-link>
-          </div>
-        </div>
-      </div>
-
-      <div class="allele-details-phenotypes">
-        <div *ngIf="alleleDetails.phenotypes && alleleDetails.phenotypes.length > 0">
-          <h5>Phenotypes of <span class="name-id-highlight" [innerHTML]="displayName"></span>:</h5>
-          <div *ngFor="let phenotype of alleleDetails.phenotypes">
-            <app-term-link [term]="phenotype">
-              {{phenotype.name}}
-            </app-term-link>
-          </div>
+        <div class="allele-details-phenotypes">
+          @if (alleleDetails.phenotypes && alleleDetails.phenotypes.length > 0) {
+            <div>
+              <h5>Phenotypes of <span class="name-id-highlight" [innerHTML]="displayName"></span>:</h5>
+              @for (phenotype of alleleDetails.phenotypes; track phenotype) {
+                <div>
+                  <app-term-link [term]="phenotype">
+                    {{phenotype.name}}
+                  </app-term-link>
+                </div>
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
-   </div>
+  }
 </div>
 

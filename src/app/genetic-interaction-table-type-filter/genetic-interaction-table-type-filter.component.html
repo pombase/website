@@ -3,8 +3,10 @@
 
   <select [(ngModel)]="selectedType" (ngModelChange)="setType($event)">
     <option [ngValue]="null">No filter</option>
-    <option *ngFor="let category of choiceData" [disabled]="!category.active" [ngValue]="category">
-      {{category.interactionType}}
-    </option>
+    @for (category of choiceData; track category) {
+      <option [disabled]="!category.active" [ngValue]="category">
+        {{category.interactionType}}
+      </option>
+    }
   </select>
 </span>

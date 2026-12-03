@@ -1,119 +1,180 @@
-<fieldset *ngIf="annotationTable && annotationTable.length > 0" class="annotation-table">
-  <legend>
-    Quantitative gene expression
-
-    <app-help-link [route]="'/documentation/gene-page-gene-expression'"
-                   [title]="'Click to view documentation for Quantitative gene expression'">
-    </app-help-link>
-  </legend>
-
-  <div class="view-controls">
-    <a *ngIf="!detailsMode()" (click)="setDetailsView()">
-      Show details ...
-    </a>
-    <a *ngIf="detailsMode()" (click)="setSummaryView()">
-      Show summary ...
-    </a>
-  </div>
-
-  <div class="filter-controls">
-    <app-annotation-table-filters *ngIf="filterConfig"
-                                  [filterConfig]="filterConfig"
-                                  [scope]="scope"
-                                  [annotationTable]="annotationTable"
-                                  [currentViewState]="currentViewState"
-                                  (filterChange)="updateCurrentFilter($event)">
-    </app-annotation-table-filters>
-  </div>
-
-  <div *ngIf="tableIsFiltered" class="filter-count">
-    <span *ngIf="filteredAnnotationCount == annotationCount">
-      Showing all annotations
-    </span>
-    <span *ngIf="filteredAnnotationCount != annotationCount">
-      Showing {{filteredAnnotationCount}} of {{annotationCount}} annotations
-    </span>
-  </div>
-
-  <table *ngIf="filteredTable.length != 0">
-    <thead>
-      <tr>
-        <th>Description</th>
-        <th *ngIf="showGene">Gene</th>
-        <th>Molecules/cell (avg.)</th>
-        <th>Extension</th>
-        <th *ngIf="detailsMode()">Condition</th>
-        <th *ngIf="detailsMode()">Scale</th>
-        <th *ngIf="detailsMode()">Evidence</th>
-        <th *ngIf="detailsMode() && showReference">Reference</th>
-      </tr>
-    </thead>
-    <tbody *ngFor="let termAnnotation of filteredTable ; trackBy:trackByTermId">
-      <tr class="term-annotation"
-          *ngFor="let annotation of termAnnotation.annotations ; let i = index">
-        <td><span  *ngIf="i==0">{{termAnnotation.term.name}}</span></td>
-        <td *ngIf="showGene">
-          <span *ngFor="let gene of annotation.genes">
-            <app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>
+@if (annotationTable && annotationTable.length > 0) {
+  <fieldset class="annotation-table">
+    <legend>
+      Quantitative gene expression
+      <app-help-link [route]="'/documentation/gene-page-gene-expression'"
+        [title]="'Click to view documentation for Quantitative gene expression'">
+      </app-help-link>
+    </legend>
+    <div class="view-controls">
+      @if (!detailsMode()) {
+        <a (click)="setDetailsView()">
+          Show details ...
+        </a>
+      }
+      @if (detailsMode()) {
+        <a (click)="setSummaryView()">
+          Show summary ...
+        </a>
+      }
+    </div>
+    <div class="filter-controls">
+      @if (filterConfig) {
+        <app-annotation-table-filters
+          [filterConfig]="filterConfig"
+          [scope]="scope"
+          [annotationTable]="annotationTable"
+          [currentViewState]="currentViewState"
+          (filterChange)="updateCurrentFilter($event)">
+        </app-annotation-table-filters>
+      }
+    </div>
+    @if (tableIsFiltered) {
+      <div class="filter-count">
+        @if (filteredAnnotationCount == annotationCount) {
+          <span>
+            Showing all annotations
           </span>
-        </td>
-        <td *ngIf="annotation.gene_ex_props">{{annotation.gene_ex_props.avg_copies_per_cell}}</td>
-        <td>
-          {{annotation.qualifiers}}<app-extension-display
-                                      *ngIf="annotation.extension"
-                                      [extension]="annotation.extension"></app-extension-display>
-        </td>
-        <td *ngIf="detailsMode()">
-          <div class="conditions">
-            <div *ngFor="let condition of annotation.conditions ; let i = index">
-              <app-term-link [term]="condition">
-              {{condition.name}}</app-term-link><span *ngIf="i < annotation.conditions.length - 1">,</span>
-            </div>
-          </div>
-        </td>
-        <td *ngIf="detailsMode()">
-          <span *ngIf="annotation.gene_ex_props">{{annotation.gene_ex_props.scale}}</span>
-        </td>
-        <td *ngIf="detailsMode()">
-          <app-evidence-link class="app-link" *ngIf="annotation.evidence"
-                             [curationSession]="annotation.curation_session"
-                             [sourceFile]="annotation.source_file"
-                             [evidence]="annotation.evidence"></app-evidence-link>
-        </td>
-        <td *ngIf="detailsMode() && showReference">
-          <app-reference-short *ngIf="annotation.reference"
-                               [reference]="annotation.reference"></app-reference-short>
-        </td>
-      </tr>
-    </tbody>
+        }
+        @if (filteredAnnotationCount != annotationCount) {
+          <span>
+            Showing {{filteredAnnotationCount}} of {{annotationCount}} annotations
+          </span>
+        }
+      </div>
+    }
+    @if (filteredTable.length != 0) {
+      <table>
+        <thead>
+          <tr>
+            <th>Description</th>
+            @if (showGene) {
+              <th>Gene</th>
+            }
+            <th>Molecules/cell (avg.)</th>
+            <th>Extension</th>
+            @if (detailsMode()) {
+              <th>Condition</th>
+            }
+            @if (detailsMode()) {
+              <th>Scale</th>
+            }
+            @if (detailsMode()) {
+              <th>Evidence</th>
+            }
+            @if (detailsMode() && showReference) {
+              <th>Reference</th>
+            }
+          </tr>
+        </thead>
+        @for (termAnnotation of filteredTable ; track trackByTermId($index, termAnnotation)) {
+          <tbody>
+            @for (annotation of termAnnotation.annotations ; track annotation; let i = $index) {
+              <tr class="term-annotation"
+                >
+                <td>@if (i==0) {
+                  <span >{{termAnnotation.term.name}}</span>
+                }</td>
+                @if (showGene) {
+                  <td>
+                    @for (gene of annotation.genes; track gene) {
+                      <span>
+                        <app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>
+                      </span>
+                    }
+                  </td>
+                }
+                @if (annotation.gene_ex_props) {
+                  <td>{{annotation.gene_ex_props.avg_copies_per_cell}}</td>
+                }
+                <td>
+                  {{annotation.qualifiers}}@if (annotation.extension) {
+                  <app-extension-display
+                  [extension]="annotation.extension"></app-extension-display>
+                }
+              </td>
+              @if (detailsMode()) {
+                <td>
+                  <div class="conditions">
+                    @for (condition of annotation.conditions ; track condition; let i = $index) {
+                      <div>
+                        <app-term-link [term]="condition">
+                        {{condition.name}}</app-term-link>@if (i < annotation.conditions.length - 1) {
+                        <span>,</span>
+                      }
+                    </div>
+                  }
+                </div>
+              </td>
+            }
+            @if (detailsMode()) {
+              <td>
+                @if (annotation.gene_ex_props) {
+                  <span>{{annotation.gene_ex_props.scale}}</span>
+                }
+              </td>
+            }
+            @if (detailsMode()) {
+              <td>
+                @if (annotation.evidence) {
+                  <app-evidence-link class="app-link"
+                    [curationSession]="annotation.curation_session"
+                    [sourceFile]="annotation.source_file"
+                  [evidence]="annotation.evidence"></app-evidence-link>
+                }
+              </td>
+            }
+            @if (detailsMode() && showReference) {
+              <td>
+                @if (annotation.reference) {
+                  <app-reference-short
+                  [reference]="annotation.reference"></app-reference-short>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    }
   </table>
-
-  <span class="no-annotations" *ngIf="filteredTable.length == 0">
+}
+@if (filteredTable.length == 0) {
+  <span class="no-annotations">
     (No annotations after filtering)
   </span>
-
-
-  <div class="violin-plot" *ngIf="geneDetails">
-    <a *ngIf="!plotVisible" (click)="showPlot()">
-      <img alt="Violin plot icon" src="/assets/violin_plot_icon.png"/>
-
-      View gene expression plots
-
-    </a>
-    <div *ngIf="plotVisible">
-      <span *ngIf="!plotLoaded">
-        Loading ...
-      </span>
-      <span *ngIf="plotLoaded">
-        "Violin plots" of available gene expression datasets
-        <span *ngIf="geneDetails">
-          with the expression of {{geneDetails.displayName}} (if
-          available) shown as a red point:
-        </span>
-      </span>
-      <img (load)="plotLoaded=true" class="violin-plot-image"
-           alt="Violin plot for {{geneDetails.name || geneDetails.uniquename}}"
-           src="/api/v2/dataset/latest/gene_ex_violin_plot/small/{{geneDetails.uniquename}}"/>
-    </div>
+}
+@if (geneDetails) {
+  <div class="violin-plot">
+    @if (!plotVisible) {
+      <a (click)="showPlot()">
+        <img alt="Violin plot icon" src="/assets/violin_plot_icon.png"/>
+        View gene expression plots
+      </a>
+    }
+    @if (plotVisible) {
+      <div>
+        @if (!plotLoaded) {
+          <span>
+            Loading ...
+          </span>
+        }
+        @if (plotLoaded) {
+          <span>
+            "Violin plots" of available gene expression datasets
+            @if (geneDetails) {
+              <span>
+                with the expression of {{geneDetails.displayName}} (if
+                available) shown as a red point:
+              </span>
+            }
+          </span>
+        }
+        <img (load)="plotLoaded=true" class="violin-plot-image"
+          alt="Violin plot for {{geneDetails.name || geneDetails.uniquename}}"
+          src="/api/v2/dataset/latest/gene_ex_violin_plot/small/{{geneDetails.uniquename}}"/>
+      </div>
+    }
   </div>
+}
 </fieldset>
+}

@@ -1,59 +1,79 @@
-<div *ngIf="matches && matches.length > 0" class="interpro-matches">
-  <div class="interpro-matches-title">
-Protein families and domains
+@if (matches && matches.length > 0) {
+  <div class="interpro-matches">
+    <div class="interpro-matches-title">
+      Protein families and domains
+    </div>
+    @if (displayMatches.length > 0) {
+      <table class="interpro-matches-table">
+        <thead>
+          <tr>
+            <th>Match ID</th>
+            <th>Source</th>
+            <th>Name</th>
+            <th>InterPro ID</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Count</th>
+          </tr>
+        </thead>
+        @for (match of displayMatches; track match) {
+          <tr [class.highlighted]="match.id == highlightedId"
+            (mouseenter)="highlightMatch(match.id)"
+            >
+            <td>
+              @if (!match.dbEntryUrl) {
+                <span>{{match.id}}</span>
+              }
+              @if (match.dbEntryUrl) {
+                <a title="View {{match.id}} at {{match.dbDisplayName}}"
+                href="{{match.dbEntryUrl}}">{{match.id}}</a>
+              }
+            </td>
+            <td>
+              <span title="{{match.dbDescription}}">{{match.dbDisplayName}}</span>
+            </td>
+            <td>
+              {{match.interpro_description || match.interpro_name || match.name || match.description}}
+            </td>
+            <td>
+              @if (!match.interProEntryUrl) {
+                <span>{{match.interpro_id}}</span>
+              }
+              @if (match.interProEntryUrl) {
+                <a title="View {{match.interpro_id}} at InterPro"
+                href="{{match.interProEntryUrl}}">{{match.interpro_id}}</a>
+              }
+            </td>
+            <td>
+              @for (loc of match.locations; track loc) {
+                <div>
+                  {{loc.start}}
+                </div>
+              }
+            </td>
+            <td>
+              @for (loc of match.locations; track loc) {
+                <div>
+                  {{loc.end}}
+                </div>
+              }
+            </td>
+            <td>
+              @if (match.geneCount) {
+                <a title="{{match.countLinkTitle}}"
+                routerLink="{{match.countLinkUrl}}">{{match.geneCount}}</a>
+              }
+            </td>
+          </tr>
+        }
+      </table>
+    }
+    Domain organization at
+    @if (uniprotIdentifier) {
+      <a
+        href="https://www.ebi.ac.uk/interpro/protein/{{uniprotIdentifier}}">
+        InterPro ...
+      </a>
+    }
   </div>
-
-  <table class="interpro-matches-table" *ngIf="displayMatches.length > 0">
-    <thead>
-      <tr>
-        <th>Match ID</th>
-        <th>Source</th>
-        <th>Name</th>
-        <th>InterPro ID</th>
-        <th>Start</th>
-        <th>End</th>
-        <th>Count</th>
-      </tr>
-    </thead>
-    <tr [class.highlighted]="match.id == highlightedId"
-        (mouseenter)="highlightMatch(match.id)"
-        *ngFor="let match of displayMatches">
-      <td>
-        <span *ngIf="!match.dbEntryUrl">{{match.id}}</span>
-        <a *ngIf="match.dbEntryUrl" title="View {{match.id}} at {{match.dbDisplayName}}"
-           href="{{match.dbEntryUrl}}">{{match.id}}</a>
-      </td>
-      <td>
-        <span title="{{match.dbDescription}}">{{match.dbDisplayName}}</span>
-      </td>
-      <td>
-        {{match.interpro_description || match.interpro_name || match.name || match.description}}
-      </td>
-      <td>
-        <span *ngIf="!match.interProEntryUrl">{{match.interpro_id}}</span>
-        <a *ngIf="match.interProEntryUrl" title="View {{match.interpro_id}} at InterPro"
-           href="{{match.interProEntryUrl}}">{{match.interpro_id}}</a>
-      </td>
-      <td>
-        <div *ngFor="let loc of match.locations">
-          {{loc.start}}
-        </div>
-      </td>
-      <td>
-        <div *ngFor="let loc of match.locations">
-          {{loc.end}}
-        </div>
-      </td>
-      <td>
-        <a *ngIf="match.geneCount" title="{{match.countLinkTitle}}"
-           routerLink="{{match.countLinkUrl}}">{{match.geneCount}}</a>
-      </td>
-    </tr>
-  </table>
-
-  Domain organization at
-  <a *ngIf="uniprotIdentifier"
-     href="https://www.ebi.ac.uk/interpro/protein/{{uniprotIdentifier}}">
-    InterPro ...
-  </a>
-</div>
+}

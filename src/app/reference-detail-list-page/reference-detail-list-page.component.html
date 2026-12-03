@@ -1,1 +1,3 @@
-<app-reference-detail-list *ngIf="constraint" [constraint]="constraint"></app-reference-detail-list>
+@if (constraint) {
+  <app-reference-detail-list [constraint]="constraint"></app-reference-detail-list>
+}

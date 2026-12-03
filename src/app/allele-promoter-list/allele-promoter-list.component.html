@@ -1,7 +1,15 @@
-<div class="allele-promoter" *ngFor="let allelePromoter of annotation.allele_promoters">
-  <span *ngIf="isMultiLocusGenotype">{{allelePromoter.allele_display_name}}</span>
-  <span *ngIf="(long || isMultiLocusGenotype)">promoter:</span>
-  <span *ngIf="allelePromoter.promoter">
-   {{allelePromoter.promoter}}
-  </span>
-</div>
+@for (allelePromoter of annotation.allele_promoters; track allelePromoter) {
+  <div class="allele-promoter">
+    @if (isMultiLocusGenotype) {
+      <span>{{allelePromoter.allele_display_name}}</span>
+    }
+    @if ((long || isMultiLocusGenotype)) {
+      <span>promoter:</span>
+    }
+    @if (allelePromoter.promoter) {
+      <span>
+        {{allelePromoter.promoter}}
+      </span>
+    }
+  </div>
+}

@@ -1,5 +1,15 @@
-<span *ngIf="descriptionParts.length == 0">{{description}}</span>
-<span *ngIf="descriptionParts.length != 0">
-  <span *ngFor="let part of descriptionParts"><span *ngIf="part.text" [innerHTML]="part.text"></span><a *ngIf="part.termid" routerLink="/term/{{part.termid}}">{{part.termid}}</a></span>
-</span>
+@if (descriptionParts.length == 0) {
+  <span>{{description}}</span>
+}
+@if (descriptionParts.length != 0) {
+  <span>
+    @for (part of descriptionParts; track part) {
+      <span>@if (part.text) {
+        <span [innerHTML]="part.text"></span>
+        }@if (part.termid) {
+        <a routerLink="/term/{{part.termid}}">{{part.termid}}</a>
+      }</span>
+    }
+  </span>
+}
 

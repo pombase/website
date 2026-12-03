@@ -1,86 +1,113 @@
-<div *ngIf="nodeConfig">
-  <div class="node-top-description" *ngIf="nodeConfig.topDescription">
-    <span *ngFor="let part of nodeConfig.topDescription"><span [innerHTML]="part.text"></span><a *ngIf="part.link" routerLink="{{part.link.route}}">{{part.link.link_text}}</a></span>:
+@if (nodeConfig) {
+  <div>
+    @if (nodeConfig.topDescription) {
+      <div class="node-top-description">
+        @for (part of nodeConfig.topDescription; track part) {
+          <span><span [innerHTML]="part.text"></span>@if (part.link) {
+          <a routerLink="{{part.link.route}}">{{part.link.link_text}}</a>
+        }</span>
+        }:
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'ontology') {
+      <div>
+        <app-query-term-node [termNodeConfig]="nodeConfig"
+          [placeholder]="nodeConfig.placeholder ? nodeConfig.placeholder :'Start typing a ' + nodeConfig.displayName + ' term name or ID ...'"
+        (newTermNode)="newTermNode($event)"></app-query-term-node>
+      </div>
+    }
+    @if (nodeConfig.id == 'gene_list') {
+      <div>
+        <app-gene-list-lookup [lookupFieldType]="'id-and-name'"
+          [exampleListQueryId]="'genes_with_rna_levels_increased_during_cesr'"
+        (genesFound)="genesFound($event)"></app-gene-list-lookup>
+      </div>
+    }
+    @if (nodeConfig.id == 'uniprot_id_list') {
+      <div>
+        <span>For bulk lookup of UniProt accessions use the</span>
+        <a routerLink="/identifier-mapper/">Identifier Mapper</a>
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'has-ortholog') {
+      <div>
+        <select [(ngModel)]="selectedOrthologOrganism"
+          (ngModelChange)="selectedOrthologChange()">
+          <option [ngValue]="undefined">Pick a species ...</option>
+          @for (org of orthologOrganisms; track org) {
+            <option [ngValue]="org">
+              {{org.common_name}}
+            </option>
+          }
+        </select>
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'small-ontology') {
+      <div>
+        <select [(ngModel)]="selectedTerm"
+          (ngModelChange)="smallOntologyChange()">
+          <option [ngValue]="undefined">Choose ...</option>
+          @for (term of nodeConfig.terms; track term) {
+            <option [ngValue]="term">
+              {{term.name}}
+            </option>
+          }
+        </select>
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'subset-select') {
+      <div>
+        <select [(ngModel)]="selectedSubset"
+          (ngModelChange)="subsetChange()">
+          <option [ngValue]="undefined">Choose ...</option>
+          @for (subset of nodeConfig.subsets; track subset) {
+            <option [ngValue]="subset">
+              {{removePrefix(subset.displayName)}}
+            </option>
+          }
+        </select>
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'canned-queries') {
+      <div id="canned-queries">
+        <ul>
+          @for (queryId of nodeConfig.query_ids!; track queryId) {
+            <li>
+              <a (click)="selectPredefinedQuery(queryId)"
+              [innerHTML]="nameOfQueryById(queryId)"></a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'subset-input') {
+      <div>
+        <app-query-subset-input [nodeConfig]="nodeConfig"
+          (nodeEvent)="subNodeEvent($event)">
+        </app-query-subset-input>
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'int-range' || nodeConfig.nodeType == 'float-range') {
+      <div
+        class="range">
+        <app-query-range-node [nodeConfig]="nodeConfig"
+          (nodeEvent)="subNodeEvent($event)">
+        </app-query-range-node>
+      </div>
+    }
+    @if (nodeConfig.id == 'genome_range') {
+      <div class="genome-range">
+        <app-query-genome-range-node [nodeConfig]="nodeConfig"
+          (nodeEvent)="subNodeEvent($event)">
+        </app-query-genome-range-node>
+      </div>
+    }
+    @if (nodeConfig.nodeType == 'sub-nodes') {
+      <div>
+        <app-query-sub-nodes [nodeConfig]="nodeConfig"
+          (subNodeEvent)="subNodeEvent($event)">
+        </app-query-sub-nodes>
+      </div>
+    }
   </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'ontology'">
-    <app-query-term-node [termNodeConfig]="nodeConfig"
-                         [placeholder]="nodeConfig.placeholder ? nodeConfig.placeholder :'Start typing a ' + nodeConfig.displayName + ' term name or ID ...'"
-                         (newTermNode)="newTermNode($event)"></app-query-term-node>
-  </div>
-
-  <div *ngIf="nodeConfig.id == 'gene_list'">
-    <app-gene-list-lookup [lookupFieldType]="'id-and-name'"
-                          [exampleListQueryId]="'genes_with_rna_levels_increased_during_cesr'"
-                          (genesFound)="genesFound($event)"></app-gene-list-lookup>
-  </div>
-
-  <div *ngIf="nodeConfig.id == 'uniprot_id_list'">
-    <span>For bulk lookup of UniProt accessions use the</span>
-    <a routerLink="/identifier-mapper/">Identifier Mapper</a>
-  </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'has-ortholog'">
-    <select [(ngModel)]="selectedOrthologOrganism"
-            (ngModelChange)="selectedOrthologChange()">
-      <option [ngValue]="undefined">Pick a species ...</option>
-      <option *ngFor="let org of orthologOrganisms" [ngValue]="org">
-        {{org.common_name}}
-      </option>
-    </select>
-  </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'small-ontology'">
-    <select [(ngModel)]="selectedTerm"
-            (ngModelChange)="smallOntologyChange()">
-      <option [ngValue]="undefined">Choose ...</option>
-      <option *ngFor = "let term of nodeConfig.terms" [ngValue]="term">
-        {{term.name}}
-      </option>
-    </select>
-  </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'subset-select'">
-    <select [(ngModel)]="selectedSubset"
-            (ngModelChange)="subsetChange()">
-      <option [ngValue]="undefined">Choose ...</option>
-      <option *ngFor = "let subset of nodeConfig.subsets" [ngValue]="subset">
-        {{removePrefix(subset.displayName)}}
-      </option>
-    </select>
-  </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'canned-queries'" id="canned-queries">
-    <ul>
-      <li *ngFor="let queryId of nodeConfig.query_ids!">
-        <a (click)="selectPredefinedQuery(queryId)"
-           [innerHTML]="nameOfQueryById(queryId)"></a>
-      </li>
-    </ul>
-  </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'subset-input'">
-    <app-query-subset-input [nodeConfig]="nodeConfig"
-                            (nodeEvent)="subNodeEvent($event)">
-    </app-query-subset-input>
-  </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'int-range' || nodeConfig.nodeType == 'float-range'"
-       class="range">
-    <app-query-range-node [nodeConfig]="nodeConfig"
-                          (nodeEvent)="subNodeEvent($event)">
-    </app-query-range-node>
-  </div>
-
-  <div class="genome-range" *ngIf="nodeConfig.id == 'genome_range'">
-    <app-query-genome-range-node [nodeConfig]="nodeConfig"
-                                 (nodeEvent)="subNodeEvent($event)">
-    </app-query-genome-range-node>
-  </div>
-
-  <div *ngIf="nodeConfig.nodeType == 'sub-nodes'">
-    <app-query-sub-nodes [nodeConfig]="nodeConfig"
-                         (subNodeEvent)="subNodeEvent($event)">
-    </app-query-sub-nodes>
-  </div>
-</div>
+}

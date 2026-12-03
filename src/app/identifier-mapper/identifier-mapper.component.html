@@ -20,30 +20,32 @@
     <div class="id-mapper-query">
       <div class="id-select">
         Identifier type: <select [compareWith]="mapperTypeCompare"
-                                 [(ngModel)]="identifierMapperService.mapperType">
-          <option *ngFor="let mapperType of identifierMapperService.mapperTypes()"
-                  [selected]="mapperType.id == 'uniprot'"
-                  [ngValue]="mapperType">{{mapperType.displayNameWithExamples}}</option>
-        </select>
-      </div>
+        [(ngModel)]="identifierMapperService.mapperType">
+        @for (mapperType of identifierMapperService.mapperTypes(); track mapperType) {
+          <option
+            [selected]="mapperType.id == 'uniprot'"
+          [ngValue]="mapperType">{{mapperType.displayNameWithExamples}}</option>
+        }
+      </select>
+    </div>
 
-      <textarea class="id-input" cols="50" rows="8"
-                (ngModelChange)="inputTextChanged($event)"
-                [(ngModel)]="identifierMapperService.inputText"></textarea>
+    <textarea class="id-input" cols="50" rows="8"
+      (ngModelChange)="inputTextChanged($event)"
+    [(ngModel)]="identifierMapperService.inputText"></textarea>
 
-      <div class="id-actions">
-        <button class="id-lookup-action btn btn-primary"
-                [disabled]="filteredIds().length == 0"
-                (click)="lookup()">Lookup</button>
+    <div class="id-actions">
+      <button class="id-lookup-action btn btn-primary"
+        [disabled]="filteredIds().length == 0"
+      (click)="lookup()">Lookup</button>
 
-        <button class="id-lookup-action btn btn-warning"
-                [disabled]="filteredIds().length == 0"
-                (click)="clear()">Clear</button>
+      <button class="id-lookup-action btn btn-warning"
+        [disabled]="filteredIds().length == 0"
+      (click)="clear()">Clear</button>
 
-        <span class="id-read-from-file">
-          Read from file: <input type="file" (change)="readFile($event)">
-        </span>
-      </div>
+      <span class="id-read-from-file">
+        Read from file: <input type="file" (change)="readFile($event)">
+      </span>
     </div>
   </div>
+</div>
 </div>

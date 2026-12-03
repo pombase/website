@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, OnDestroy, Renderer2, AfterViewInit } from '@angular/core';
+import { Component, OnInit, Inject, OnDestroy, Renderer2, AfterViewInit, DOCUMENT } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Title } from '@angular/platform-browser';
 
@@ -9,7 +9,7 @@ import { DeployConfigService } from '../../deploy-config.service';
 import { PombaseAPIService } from '../../pombase-api.service';
 import { QueryService } from '../../query.service';
 import { Subscription } from 'rxjs';
-import { DOCUMENT } from '@angular/common';
+
 import { QueryRouterService } from '../../query-router.service';
 
 const urlRe = new RegExp('/([^/]+)(?:/([^/]+))?');

@@ -1,19 +1,29 @@
 <table>
-  <tr *ngFor="let row of table">
-    <td class="ext-ref-type" *ngIf="showTypeColumn">
-      {{row.refType}}
-    </td>
-    <td class="ext-ref-name" *ngIf="!useNameAsLink">
-      {{row.name}}
-    </td>
-    <td class="ext-ref-link" *ngIf="!useNameAsLink">
-      <a href="{{row.url}}">{{row.linkLabel}}</a>
-    </td>
-    <td class="ext-ref-link" *ngIf="useNameAsLink">
-      <a href="{{row.url}}">{{row.name}}</a>
-    </td>
-    <td>
-      {{row.description}}
-    </td>
-  </tr>
+  @for (row of table; track row) {
+    <tr>
+      @if (showTypeColumn) {
+        <td class="ext-ref-type">
+          {{row.refType}}
+        </td>
+      }
+      @if (!useNameAsLink) {
+        <td class="ext-ref-name">
+          {{row.name}}
+        </td>
+      }
+      @if (!useNameAsLink) {
+        <td class="ext-ref-link">
+          <a href="{{row.url}}">{{row.linkLabel}}</a>
+        </td>
+      }
+      @if (useNameAsLink) {
+        <td class="ext-ref-link">
+          <a href="{{row.url}}">{{row.name}}</a>
+        </td>
+      }
+      <td>
+        {{row.description}}
+      </td>
+    </tr>
+  }
 </table>

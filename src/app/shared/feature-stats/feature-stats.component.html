@@ -1,48 +1,66 @@
 <div class="feature-stats">
   <table>
-    <ng-container *ngFor="let summGroup of featureTypeSummaries; let i=index">
-    <thead>
-      <tr>
-        <th>{{summGroup[0]}}</th>
-        <th *ngIf="i == 0" class="num">Total</th>
-        <ng-container *ngIf="i == 0">
-        <th class="num" *ngFor="let chr of appConfig.chromosomes">
-          {{chr.short_display_name}}
-        </th>
-        </ng-container>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let featureType of summGroup[1]">
-        <td>
-          {{featureType.display_type_name}}
-        </td>
-        <td class="num">
-          <span *ngIf="featureType.is_gene_type">
-            <a title="Click to view all {{featureType.display_type_name}} features"
-               routerLink="{{makeFeatureGenesLink(featureType.type_name)}}">
-              {{total(featureType)}}
-            </a>
-          </span>
-          <span *ngIf="!featureType.is_gene_type">
-            {{total(featureType)}}
-          </span>
-        </td>
-        <td class="num" *ngFor="let chr of appConfig.chromosomes">
-          <span *ngIf="featureType.is_gene_type">
-            <a *ngIf="featureType.by_chromosome[chr.name]"
-               title="Click to view {{featureType.display_type_name}} features from {{chr.long_display_name}}"
-               routerLink="{{makeChrGenesLink(chr.name, featureType.type_name)}}">
-              {{featureType.by_chromosome[chr.name]}}
-            </a>
-          </span>
-          <span *ngIf="!featureType.is_gene_type">
-          {{featureType.by_chromosome[chr.name] || ''}}
-          </span>
-        </td>
-      </tr>
-    </tbody>
-    </ng-container>
+    @for (summGroup of featureTypeSummaries; track summGroup; let i = $index) {
+      <thead>
+        <tr>
+          <th>{{summGroup[0]}}</th>
+          @if (i == 0) {
+            <th class="num">Total</th>
+          }
+          @if (i == 0) {
+            @for (chr of appConfig.chromosomes; track chr) {
+              <th class="num">
+                {{chr.short_display_name}}
+              </th>
+            }
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (featureType of summGroup[1]; track featureType) {
+          <tr>
+            <td>
+              {{featureType.display_type_name}}
+            </td>
+            <td class="num">
+              @if (featureType.is_gene_type) {
+                <span>
+                  <a title="Click to view all {{featureType.display_type_name}} features"
+                    routerLink="{{makeFeatureGenesLink(featureType.type_name)}}">
+                    {{total(featureType)}}
+                  </a>
+                </span>
+              }
+              @if (!featureType.is_gene_type) {
+                <span>
+                  {{total(featureType)}}
+                </span>
+              }
+            </td>
+            @for (chr of appConfig.chromosomes; track chr) {
+              <td class="num">
+                @if (featureType.is_gene_type) {
+                  <span>
+                    @if (featureType.by_chromosome[chr.name]) {
+                      <a
+                        title="Click to view {{featureType.display_type_name}} features from {{chr.long_display_name}}"
+                        routerLink="{{makeChrGenesLink(chr.name, featureType.type_name)}}">
+                        {{featureType.by_chromosome[chr.name]}}
+                      </a>
+                    }
+                  </span>
+                }
+                @if (!featureType.is_gene_type) {
+                  <span>
+                    {{featureType.by_chromosome[chr.name] || ''}}
+                  </span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    }
 
   </table>
 

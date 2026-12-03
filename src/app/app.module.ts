@@ -167,7 +167,6 @@ import { RnaStructureComponent } from './rna-structure/rna-structure.component';
 import { ProteinFeatureTableComponent } from './protein-feature-table/protein-feature-table.component';
 
 import { IntersectionObserverModule } from 'ngx-intersection-observer';
-import { IntersectionObserverConfig } from 'ngx-intersection-observer/lib/intersection-observer-config.model';
 
 @Pipe({
     name: 'safeUrl',
@@ -333,7 +332,7 @@ export class PomBaseUrlSerializer extends DefaultUrlSerializer {
           debounce: 50,
           threshold: 2,
           autoRemove: true
-        } as IntersectionObserverConfig),
+        } as any),
         BrowserModule,
         CommonModule,
         BrowserAnimationsModule,

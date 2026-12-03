@@ -4,9 +4,11 @@
     <h4>Data sources</h4>
     <div class="section-body">
       <ul>
-        <li *ngFor="let nameVersion of dataSourceNameVersions">
-          {{nameVersion[0]}}: {{nameVersion[1]}}
-        </li>
+        @for (nameVersion of dataSourceNameVersions; track nameVersion) {
+          <li>
+            {{nameVersion[0]}}: {{nameVersion[1]}}
+          </li>
+        }
       </ul>
     </div>
   </div>
@@ -23,14 +25,18 @@
             <th></th>
           </tr>
         </thead>
-        <tr *ngFor="let cvDetail of cvDetails">
-          <td>{{cvDetail.cvName}}</td>
-          <td>{{cvDetail.description}}</td>
-          <td>{{cvDetail.version}}</td>
-          <td class="external-link">
-            <a *ngIf="cvDetail.externalLink" href="{{cvDetail.externalLink}}">source</a>
-          </td>
-        </tr>
+        @for (cvDetail of cvDetails; track cvDetail) {
+          <tr>
+            <td>{{cvDetail.cvName}}</td>
+            <td>{{cvDetail.description}}</td>
+            <td>{{cvDetail.version}}</td>
+            <td class="external-link">
+              @if (cvDetail.externalLink) {
+                <a href="{{cvDetail.externalLink}}">source</a>
+              }
+            </td>
+          </tr>
+        }
       </table>
     </div>
   </div>

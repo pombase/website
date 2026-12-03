@@ -1,44 +1,61 @@
 <div>
-  <app-loading-spinner *ngIf="!refDetails && !apiError"></app-loading-spinner>
-  <app-api-error-display *ngIf="apiError" [error]="apiError"></app-api-error-display>
+  @if (!refDetails && !apiError) {
+    <app-loading-spinner></app-loading-spinner>
+  }
+  @if (apiError) {
+    <app-api-error-display [error]="apiError"></app-api-error-display>
+  }
 
-  <div id="ref-genes-view" *ngIf="refDetails && !apiError">
-    <app-social-contact></app-social-contact>
-
-    <div class="details-page-name-and-id">
-      <span *ngIf="isPubMedRef" class="details-page-name-and-id-prefix">Publication:</span>
-      <span *ngIf="!isPubMedRef" class="details-page-name-and-id-prefix">Reference:</span>
-      <span class="reference-title name-id-highlight" *ngIf="refDetails.title">
-        <a routerLink="/reference/{{refDetails.uniquename}}">{{refDetails.title}}</a>
-      </span>
-    </div>
-
-    <div class="author-and-citation">
-      <ng-container *ngIf="refDetails.authors_abbrev">
-        {{refDetails.authors_abbrev}} <span *ngIf="refDetails.publication_year">({{refDetails.publication_year}})</span>
-      </ng-container>
-      <div class="citation" *ngIf="refDetails.citation">
-        {{refDetails.citation}}
+  @if (refDetails && !apiError) {
+    <div id="ref-genes-view">
+      <app-social-contact></app-social-contact>
+      <div class="details-page-name-and-id">
+        @if (isPubMedRef) {
+          <span class="details-page-name-and-id-prefix">Publication:</span>
+        }
+        @if (!isPubMedRef) {
+          <span class="details-page-name-and-id-prefix">Reference:</span>
+        }
+        @if (refDetails.title) {
+          <span class="reference-title name-id-highlight">
+            <a routerLink="/reference/{{refDetails.uniquename}}">{{refDetails.title}}</a>
+          </span>
+        }
       </div>
-
+      <div class="author-and-citation">
+        @if (refDetails.authors_abbrev) {
+          {{refDetails.authors_abbrev}} @if (refDetails.publication_year) {
+          <span>({{refDetails.publication_year}})</span>
+        }
+      }
+      @if (refDetails.citation) {
+        <div class="citation">
+          {{refDetails.citation}}
+        </div>
+      }
       <div class="ref-page-view-change">
         <a routerLink="/reference/{{refDetails.uniquename}}" routerLinkActive="active">Publication details ...</a>
       </div>
     </div>
-
-    <div *ngIf="genes.length > 0">
-      <div class="ref-actions">
-        <span class="title">Actions: </span>
-        <a routerLink="{{queryBuilderRouterLink}}">
-          Use these genes in query...
-        </a>
+    @if (genes.length > 0) {
+      <div>
+        <div class="ref-actions">
+          <span class="title">Actions: </span>
+          <a routerLink="{{queryBuilderRouterLink}}">
+            Use these genes in query...
+          </a>
+        </div>
       </div>
-    </div>
-
-    <div *ngIf="genes.length == 0">No genes from {{refDetails.uniquename}}</div>
-    <div *ngIf="genes.length != 0">
-      <app-genes-table [description]="'genes from ' + refDetails.uniquename"
-                       [genesOrResults]="genes"></app-genes-table>
-    </div>
+    }
+    @if (genes.length == 0) {
+      <div>No genes from {{refDetails.uniquename}}</div>
+    }
+    @if (genes.length != 0) {
+      <div>
+        <app-genes-table [description]="'genes from ' + refDetails.uniquename"
+        [genesOrResults]="genes"></app-genes-table>
+      </div>
+    }
   </div>
+}
 </div>

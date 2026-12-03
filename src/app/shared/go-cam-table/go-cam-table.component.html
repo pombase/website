@@ -1,21 +1,29 @@
-<table *ngIf="gocams.length > 0">
-  <tr>
-    <th>Pathway title</th>
-    <th>Process</th>
-  </tr>
-  <tr *ngFor="let gocam of gocams">
-    <td>
-      <a *ngIf="gocam.title" routerLink="/gocam/pombase-view/docs/{{gocam.gocam_id}}">{{gocam.title}}</a>
-    </td>
-    <td>
-      <details>
-        <summary>View process terms ...</summary>
-        <ul>
-          <li *ngFor="let termDetails of gocam.title_child_process_terms">
-            <a routerLink="/term/{{termDetails.termid}}">{{termDetails.name}}</a>
-          </li>
-        </ul>
-      </details>
-    </td>
-  </tr>
-</table>
+@if (gocams.length > 0) {
+  <table>
+    <tr>
+      <th>Pathway title</th>
+      <th>Process</th>
+    </tr>
+    @for (gocam of gocams; track gocam) {
+      <tr>
+        <td>
+          @if (gocam.title) {
+            <a routerLink="/gocam/pombase-view/docs/{{gocam.gocam_id}}">{{gocam.title}}</a>
+          }
+        </td>
+        <td>
+          <details>
+            <summary>View process terms ...</summary>
+            <ul>
+              @for (termDetails of gocam.title_child_process_terms; track termDetails) {
+                <li>
+                  <a routerLink="/term/{{termDetails.termid}}">{{termDetails.name}}</a>
+                </li>
+              }
+            </ul>
+          </details>
+        </td>
+      </tr>
+    }
+  </table>
+}

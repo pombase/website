@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnChanges } from '@angular/core';
 import { CompleteService } from '../complete.service';
-import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
+import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
 
 import { Observable, of } from 'rxjs';
 import { switchMap, catchError } from 'rxjs/operators';

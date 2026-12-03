@@ -6,35 +6,51 @@
   </div>
 
   <div class="status-table">
-  <app-loading-spinner *ngIf="!characterisationSubsets && !apiError"></app-loading-spinner>
-  <app-api-error-display *ngIf="apiError" [error]="apiError"></app-api-error-display>
+    @if (!characterisationSubsets && !apiError) {
+      <app-loading-spinner></app-loading-spinner>
+    }
+    @if (apiError) {
+      <app-api-error-display [error]="apiError"></app-api-error-display>
+    }
 
-  <table *ngIf="characterisationSubsets">
-    <thead>
-      <tr>
-        <th>&nbsp;</th>
-        <th class="content">Gene status overview</th>
-        <th class="content">Annotated</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let subset of characterisationSubsets">
-        <td [class]="'colour-patch ' + subset.elClass || '#0000'"></td>
-        <td class="content" title="{{subset.title || subset.displayName}}">
-          <span *ngIf="subset.name == 'Sub total'"><span class="total">{{subset.displayName}}</span> (proteome size)</span>
-          <span *ngIf="subset.name != 'Sub total'">{{subset.displayName}}</span>
-        </td>
-        <td class="content">
-          <span class="total" *ngIf="subset.name == 'Sub total'">{{subset.geneCount}}</span>
-          <a *ngIf="subset.name != 'Sub total'" routerLink="/gene_subset/{{subset.name}}">{{subset.geneCount}}</a>
-        </td>
-      </tr>
-      <tr>
-        <td>&nbsp;</td>
-        <td class="content"><span class="total">Total</span></td>
-        <td class="content"><span class="total">{{total}}</span></td>
-      </tr>
-    </tbody>
-  </table>
+    @if (characterisationSubsets) {
+      <table>
+        <thead>
+          <tr>
+            <th>&nbsp;</th>
+            <th class="content">Gene status overview</th>
+            <th class="content">Annotated</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (subset of characterisationSubsets; track subset) {
+            <tr>
+              <td [class]="'colour-patch ' + subset.elClass || '#0000'"></td>
+              <td class="content" title="{{subset.title || subset.displayName}}">
+                @if (subset.name == 'Sub total') {
+                  <span><span class="total">{{subset.displayName}}</span> (proteome size)</span>
+                }
+                @if (subset.name != 'Sub total') {
+                  <span>{{subset.displayName}}</span>
+                }
+              </td>
+              <td class="content">
+                @if (subset.name == 'Sub total') {
+                  <span class="total">{{subset.geneCount}}</span>
+                }
+                @if (subset.name != 'Sub total') {
+                  <a routerLink="/gene_subset/{{subset.name}}">{{subset.geneCount}}</a>
+                }
+              </td>
+            </tr>
+          }
+          <tr>
+            <td>&nbsp;</td>
+            <td class="content"><span class="total">Total</span></td>
+            <td class="content"><span class="total">{{total}}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    }
   </div>
 </div>

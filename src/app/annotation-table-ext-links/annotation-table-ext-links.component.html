@@ -1,7 +1,11 @@
-<div class="annotation-table-ext-links-component" *ngIf="termIds.length > 0">
-  <ul>
-    <li *ngFor="let config of extLinksConfig">
-      <a target="_blank" href="{{config.url_prefix}}{{termIdString}}">{{config.display_text}}</a>
-    </li>
-  </ul>
-</div>
+@if (termIds.length > 0) {
+  <div class="annotation-table-ext-links-component">
+    <ul>
+      @for (config of extLinksConfig; track config) {
+        <li>
+          <a target="_blank" href="{{config.url_prefix}}{{termIdString}}">{{config.display_text}}</a>
+        </li>
+      }
+    </ul>
+  </div>
+}

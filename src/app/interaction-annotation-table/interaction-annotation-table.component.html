@@ -1,82 +1,117 @@
-<fieldset *ngIf="displayTable && displayTable.length > 0" class="annotation-table">
-  <legend>
-    {{annotationTypeDisplayName}}
-
-    <app-help-link [route]="'/documentation/genetic-and-physical-interactions'"
-                   [title]="helpIconTitle">
-    </app-help-link>
-  </legend>
-
-  <div *ngIf="interactionSources.length != 0" class="interaction-source">
-    <span class="interaction-source-label">Source:</span>
-    Interactions curated by
-    <span *ngFor="let source of interactionSources; let i = index">
-       <a href="{{source.url}}">{{source.name}}</a>
-       <span *ngIf="i != interactionSources.length - 1">, </span>
-    </span> and
-    {{siteName}}
-  </div>
-
-  <a *ngIf="biogridUrl" class="biogrid-link" href="{{biogridUrl}}">
-    View interactions for {{currentGene.displayName}} at BioGRID ...
-  </a>
-
-  <div class="filter-controls" *ngIf="filters">
-    <app-interaction-table-filters [interactionTable]="annotationTable"
-                                   [filters]="filters"
-                                   (filterChange)="updateCurrentFilter($event)">
-    </app-interaction-table-filters>
-  </div>
-
-  <div *ngIf="queryLinkUrl"  class="query-link">
-    <a routerLink="{{queryLinkUrl}}">Query using interacting genes ...</a>
-  </div>
-
-  <div *ngIf="tableIsFiltered" class="filter-count">
-    <span *ngIf="filteredTable.length == annotationTable.length">
-      Showing all annotations
-    </span>
-    <span *ngIf="filteredTable.length != annotationTable.length">
-      Showing {{filteredAnnotationCount}} of {{annotationCount}} annotations
-    </span>
-  </div>
-
-  <div class="annotation-table-container">
-  <table>
-    <thead>
-      <tr>
-        <th *ngIf="!currentGene">Gene</th>
-        <th *ngIf="!currentGene">Product</th>
-        <th></th>
-        <th>Interacting gene</th>
-        <th>Interacting product</th>
-        <th>Evidence</th>
-        <th *ngIf="!hideColumn['reference']">Reference</th>
-        <th *ngIf="!hideColumn['interactionNote']">Interaction note</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let annotation of displayTable">
-        <td *ngIf="!currentGene">
-          <app-gene-link class="app-link" [long]="false" [gene]="annotation.gene"></app-gene-link>
-        </td>
-        <td *ngIf="!currentGene">{{annotation.gene.product}}</td>
-        <td class="interaction-directional-label">{{annotation.displayLabel}}</td>
-        <td>
-          <app-gene-link class="app-link" [long]="false" [gene]="annotation.interactor"></app-gene-link>
-        </td>
-        <td class="interaction-product">{{annotation.interactor.product}}</td>
-        <td class="interaction-evidence">{{annotation.evidence}}</td>
-        <td class="interaction-reference" *ngIf="!hideColumn['reference']">
-          <span *ngIf="annotation.reference">
-            <app-reference-short [reference]="annotation.reference"></app-reference-short>
+@if (displayTable && displayTable.length > 0) {
+  <fieldset class="annotation-table">
+    <legend>
+      {{annotationTypeDisplayName}}
+      <app-help-link [route]="'/documentation/genetic-and-physical-interactions'"
+        [title]="helpIconTitle">
+      </app-help-link>
+    </legend>
+    @if (interactionSources.length != 0) {
+      <div class="interaction-source">
+        <span class="interaction-source-label">Source:</span>
+        Interactions curated by
+        @for (source of interactionSources; track source; let i = $index) {
+          <span>
+            <a href="{{source.url}}">{{source.name}}</a>
+            @if (i != interactionSources.length - 1) {
+              <span>, </span>
+            }
           </span>
-        </td>
-        <td class="interaction-note" *ngIf="!hideColumn['interactionNote']">
-          <a *ngIf="annotation.interactionNote" (click)="showInteractionNote(annotation)">View ...</a>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-</fieldset>
+          } and
+          {{siteName}}
+        </div>
+      }
+      @if (biogridUrl) {
+        <a class="biogrid-link" href="{{biogridUrl}}">
+          View interactions for {{currentGene.displayName}} at BioGRID ...
+        </a>
+      }
+      @if (filters) {
+        <div class="filter-controls">
+          <app-interaction-table-filters [interactionTable]="annotationTable"
+            [filters]="filters"
+            (filterChange)="updateCurrentFilter($event)">
+          </app-interaction-table-filters>
+        </div>
+      }
+      @if (queryLinkUrl) {
+        <div  class="query-link">
+          <a routerLink="{{queryLinkUrl}}">Query using interacting genes ...</a>
+        </div>
+      }
+      @if (tableIsFiltered) {
+        <div class="filter-count">
+          @if (filteredTable.length == annotationTable.length) {
+            <span>
+              Showing all annotations
+            </span>
+          }
+          @if (filteredTable.length != annotationTable.length) {
+            <span>
+              Showing {{filteredAnnotationCount}} of {{annotationCount}} annotations
+            </span>
+          }
+        </div>
+      }
+      <div class="annotation-table-container">
+        <table>
+          <thead>
+            <tr>
+              @if (!currentGene) {
+                <th>Gene</th>
+              }
+              @if (!currentGene) {
+                <th>Product</th>
+              }
+              <th></th>
+              <th>Interacting gene</th>
+              <th>Interacting product</th>
+              <th>Evidence</th>
+              @if (!hideColumn['reference']) {
+                <th>Reference</th>
+              }
+              @if (!hideColumn['interactionNote']) {
+                <th>Interaction note</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (annotation of displayTable; track annotation) {
+              <tr>
+                @if (!currentGene) {
+                  <td>
+                    <app-gene-link class="app-link" [long]="false" [gene]="annotation.gene"></app-gene-link>
+                  </td>
+                }
+                @if (!currentGene) {
+                  <td>{{annotation.gene.product}}</td>
+                }
+                <td class="interaction-directional-label">{{annotation.displayLabel}}</td>
+                <td>
+                  <app-gene-link class="app-link" [long]="false" [gene]="annotation.interactor"></app-gene-link>
+                </td>
+                <td class="interaction-product">{{annotation.interactor.product}}</td>
+                <td class="interaction-evidence">{{annotation.evidence}}</td>
+                @if (!hideColumn['reference']) {
+                  <td class="interaction-reference">
+                    @if (annotation.reference) {
+                      <span>
+                        <app-reference-short [reference]="annotation.reference"></app-reference-short>
+                      </span>
+                    }
+                  </td>
+                }
+                @if (!hideColumn['interactionNote']) {
+                  <td class="interaction-note">
+                    @if (annotation.interactionNote) {
+                      <a (click)="showInteractionNote(annotation)">View ...</a>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </fieldset>
+  }

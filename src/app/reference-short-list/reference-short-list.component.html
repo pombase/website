@@ -1,5 +1,7 @@
 <div>
-  <div class="short-ref" *ngFor="let referenceShort of references">
-    <app-reference-short [showRefTitle]="true" [reference]="referenceShort"></app-reference-short>
-  </div>
+  @for (referenceShort of references; track referenceShort) {
+    <div class="short-ref">
+      <app-reference-short [showRefTitle]="true" [reference]="referenceShort"></app-reference-short>
+    </div>
+  }
 </div>

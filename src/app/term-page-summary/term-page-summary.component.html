@@ -1,58 +1,85 @@
-<div *ngIf="termDetails">
-  <div class="details-page-name-and-id">
-    <span class="details-page-name-and-id-prefix">{{nameAndIdPrefix}}:</span>
-    <span class="name-id-highlight">{{termDetails.name}}</span> ({{displayTermId}})
-  </div>
-
-  <div id="term-summary" class="details-page-summary">
-    <div class="ontology-graph" *ngIf="graphImageUrl">
-      <div class="ontology-graph-title">Ontology graph (click to expand):</div>
-      <a [hidden]="!ontologyGraphLoaded" href="{{graphImageUrl}}">
-        <img (load)="ontologyGraphLoaded = true" width="150" height="200" src="{{graphImageUrl}}">
-      </a>
-      <div class="ontology-graph-loading" *ngIf="!ontologyGraphLoaded">Loading ...</div>
+@if (termDetails) {
+  <div>
+    <div class="details-page-name-and-id">
+      <span class="details-page-name-and-id-prefix">{{nameAndIdPrefix}}:</span>
+      <span class="name-id-highlight">{{termDetails.name}}</span> ({{displayTermId}})
     </div>
-
-    <table>
-      <tr>
-        <td *ngIf="termDetails.definition" class="details-label">Definition</td>
-        <td *ngIf="!isChemical(termDetails) && filteredAncestors.length > 0" class="details-label">Parents</td>
-      </tr>
-      <tr>
-        <td *ngIf="termDetails.definition">
-          {{termDetails.definition}}
-          <span *ngIf="defXrefs.length > 0">
-[<span *ngFor="let xrefDetail of defXrefs ; let i = index"><a *ngIf="xrefDetail.refShort" title="Reference for this definition"
-       routerLink="/reference/{{xrefDetail.identifier}}">{{xrefDetail.identifier}}</a><span
-       title="Reference for this definition"
-       *ngIf="!xrefDetail.refShort && !xrefDetail.url">{{xrefDetail.identifier}}</span><a
-       *ngIf="!xrefDetail.refShort && xrefDetail.url"
-       href="{{xrefDetail.url}}">{{xrefDetail.identifier}}</a><span
-       *ngIf="i < defXrefs.length - 1">, </span></span>]
-          </span>
-        </td>
-        <td *ngIf="!isChemical(termDetails)" class="term-parent-column">
-          <div *ngFor="let parentDetails of filteredAncestors">
-          <span class="details-label term-parent-rel">{{parentDetails.relation_name}}</span>
-          <a routerLink="/term/{{parentDetails.termid}}"
-             routerLinkActive="active">{{parentDetails.term_name}}</a>
+    <div id="term-summary" class="details-page-summary">
+      @if (graphImageUrl) {
+        <div class="ontology-graph">
+          <div class="ontology-graph-title">Ontology graph (click to expand):</div>
+          <a [hidden]="!ontologyGraphLoaded" href="{{graphImageUrl}}">
+            <img (load)="ontologyGraphLoaded = true" width="150" height="200" src="{{graphImageUrl}}">
+          </a>
+          @if (!ontologyGraphLoaded) {
+            <div class="ontology-graph-loading">Loading ...</div>
+          }
+        </div>
+      }
+      <table>
+        <tr>
+          @if (termDetails.definition) {
+            <td class="details-label">Definition</td>
+          }
+          @if (!isChemical(termDetails) && filteredAncestors.length > 0) {
+            <td class="details-label">Parents</td>
+          }
+        </tr>
+        <tr>
+          @if (termDetails.definition) {
+            <td>
+              {{termDetails.definition}}
+              @if (defXrefs.length > 0) {
+                <span>
+                  [@for (xrefDetail of defXrefs ; track xrefDetail; let i = $index) {
+                  <span>@if (xrefDetail.refShort) {
+                    <a title="Reference for this definition"
+                    routerLink="/reference/{{xrefDetail.identifier}}">{{xrefDetail.identifier}}</a>
+                    }@if (!xrefDetail.refShort && !xrefDetail.url) {
+                    <span
+                      title="Reference for this definition"
+                    >{{xrefDetail.identifier}}</span>
+                    }@if (!xrefDetail.refShort && xrefDetail.url) {
+                    <a
+                    href="{{xrefDetail.url}}">{{xrefDetail.identifier}}</a>
+                    }@if (i < defXrefs.length - 1) {
+                    <span
+                    >, </span>
+                  }</span>
+                  }]
+                </span>
+              }
+            </td>
+          }
+          @if (!isChemical(termDetails)) {
+            <td class="term-parent-column">
+              @for (parentDetails of filteredAncestors; track parentDetails) {
+                <div>
+                  <span class="details-label term-parent-rel">{{parentDetails.relation_name}}</span>
+                  <a routerLink="/term/{{parentDetails.termid}}"
+                  routerLinkActive="active">{{parentDetails.term_name}}</a>
+                </div>
+              }
+            </td>
+          }
+        </tr>
+      </table>
+    </div>
+    <div class="external-links">
+      @for (slimName of slimConfigNames; track slimName) {
+        @if (isInSubset(slimName)) {
+          <div>
+            This term is part of the
+            <a (click)="goToFullSlim(slimName)">{{slimConfig[slimName].slim_display_name}}</a>
           </div>
-        </td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="external-links">
-    <ng-container *ngFor="let slimName of slimConfigNames">
-      <div *ngIf="isInSubset(slimName)">
-        This term is part of the
-        <a (click)="goToFullSlim(slimName)">{{slimConfig[slimName].slim_display_name}}</a>
-      </div>
-    </ng-container>
-
-    <div *ngIf="typeConfig">
-      <app-term-external-links [typeConfig]="typeConfig" [termId]="termDetails.termid">
-      </app-term-external-links>
+        }
+      }
+      @if (typeConfig) {
+        <div>
+          <app-term-external-links [typeConfig]="typeConfig" [termId]="termDetails.termid">
+          </app-term-external-links>
+        </div>
+      }
     </div>
   </div>
-</div>
+}

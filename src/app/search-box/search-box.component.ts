@@ -7,7 +7,7 @@ import { PombaseAPIService, GeneSummary, IdNameAndOrganism, GoCamSummary } from 
 import { CompleteService, SolrTermSummary, SolrRefSummary, SolrAlleleSummary } from '../complete.service';
 import { getAppConfig, ConfigOrganism } from '../config';
 
-import { TypeaheadMatch } from 'ngx-bootstrap/typeahead/typeahead-match.class';
+import { TypeaheadMatch } from 'ngx-bootstrap/typeahead';
 import { switchMap } from 'rxjs/operators';
 import { combineLatest } from 'rxjs';
 import { DeployConfigService } from '../deploy-config.service';
@@ -82,7 +82,7 @@ export class SearchBoxComponent implements OnInit {
   appConfig = getAppConfig();
 
   searchBoxExamples = this.appConfig.search_box_examples;
-  
+
   configuredTaxonIds = this.appConfig.organisms.map(org => org.taxonid);
 
   goCvNamesForTermComplete = '(' + this.appConfig.goCvNames.join(' OR ') + ')';

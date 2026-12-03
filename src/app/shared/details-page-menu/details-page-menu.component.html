@@ -1,26 +1,31 @@
 <div class="details-page-menu"
-     [ngClass]="{'menu-pos-fixed': menuPositionFixed, 'menu-pos-absolute': !menuPositionFixed}">
+  [ngClass]="{'menu-pos-fixed': menuPositionFixed, 'menu-pos-absolute': !menuPositionFixed}">
   <a [ngClass]="{'small-logo-visible': menuPositionFixed, 'small-logo-hidden': !menuPositionFixed}"
-     routerLink="/" title="{{siteName}} home">
+    routerLink="/" title="{{siteName}} home">
     <img src="assets/{{smallLogoFileName}}" alt="{{siteName}} home" />
   </a>
   <div class="left-menu-part left-menu-header">
     <a (click)="scrollToPageTop()">{{title}}</a>
   </div>
-  <div *ngFor="let menuItem of displayMenuItems">
-    <div id="menu-item-{{menuItem.id}}" class="left-menu-part left-menu-item"
-         (click)="clicked(menuItem)">
-      <span [ngClass]="{'is-on-screen': isOnScreen(menuItem, menuItem.subItemsVisible)}">
-      <a pageScroll href="#{{menuItem.id}}">{{menuItem.displayName}}</a>
-      </span>
-    </div>
-
-    <div *ngIf="menuItem.subItems && menuItem.subItemsVisible">
-      <div class="left-menu-part left-sub-menu-item" *ngFor="let subMenuItem of menuItem.subItems">
-        <span [ngClass]="{'is-on-screen': isOnScreen(subMenuItem, false)}">
-        <a pageScroll href="#{{subMenuItem.id}}">{{subMenuItem.displayName}}</a>
+  @for (menuItem of displayMenuItems; track menuItem) {
+    <div>
+      <div id="menu-item-{{menuItem.id}}" class="left-menu-part left-menu-item"
+        (click)="clicked(menuItem)">
+        <span [ngClass]="{'is-on-screen': isOnScreen(menuItem, menuItem.subItemsVisible)}">
+          <a pageScroll href="#{{menuItem.id}}">{{menuItem.displayName}}</a>
         </span>
       </div>
+      @if (menuItem.subItems && menuItem.subItemsVisible) {
+        <div>
+          @for (subMenuItem of menuItem.subItems; track subMenuItem) {
+            <div class="left-menu-part left-sub-menu-item">
+              <span [ngClass]="{'is-on-screen': isOnScreen(subMenuItem, false)}">
+                <a pageScroll href="#{{subMenuItem.id}}">{{subMenuItem.displayName}}</a>
+              </span>
+            </div>
+          }
+        </div>
+      }
     </div>
-  </div>
+  }
 </div>

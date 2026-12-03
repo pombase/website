@@ -1,19 +1,28 @@
 <div>
-  <div *ngIf="!results">
-    Loading ...
-  </div>
-  <div *ngIf="results">
-    <div *ngIf="results.getRowCount() == 0" class="description">
-      <span class="description-prefix">No results for:</span>
-      <app-description-display *ngIf="description || descriptionParts.length != 0"
-                                     [description]="description" [descriptionParts]="descriptionParts">
-      </app-description-display>
+  @if (!results) {
+    <div>
+      Loading ...
     </div>
-
-    <app-genes-table *ngIf="results.getRowCount() != 0"
-                     [mode]="mode"
-                     [genesOrResults]="results"
-                     [description]="description"
-                     [descriptionParts]="descriptionParts"></app-genes-table>
-  </div>
+  }
+  @if (results) {
+    <div>
+      @if (results.getRowCount() == 0) {
+        <div class="description">
+          <span class="description-prefix">No results for:</span>
+          @if (description || descriptionParts.length != 0) {
+            <app-description-display
+              [description]="description" [descriptionParts]="descriptionParts">
+            </app-description-display>
+          }
+        </div>
+      }
+      @if (results.getRowCount() != 0) {
+        <app-genes-table
+          [mode]="mode"
+          [genesOrResults]="results"
+          [description]="description"
+        [descriptionParts]="descriptionParts"></app-genes-table>
+      }
+    </div>
+  }
 </div>

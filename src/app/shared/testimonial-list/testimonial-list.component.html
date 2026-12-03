@@ -1,17 +1,19 @@
 <div class="testimonials-wrapper">
   <div class="testimonials-column">
-    <div class="testimonial"
-         *ngFor="let testimonial of testimonials">
-      <div class="testimonial-quote">
-        <div class="testimonial-bigquote">
-          <img src="assets/big_quote.svg"/>
+    @for (testimonial of testimonials; track testimonial) {
+      <div class="testimonial"
+        >
+        <div class="testimonial-quote">
+          <div class="testimonial-bigquote">
+            <img src="assets/big_quote.svg"/>
+          </div>
+          <span [innerHTML]="testimonial.quote">
+          </span>
         </div>
-        <span [innerHTML]="testimonial.quote">
-        </span>
+        <div class="testimonial-author">
+          {{testimonial.author}}
+        </div>
       </div>
-      <div class="testimonial-author">
-        {{testimonial.author}}
-      </div>
-    </div>
+    }
   </div>
 </div>

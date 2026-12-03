@@ -11,7 +11,7 @@
     ],
     "mapRoot": "./",
     "module": "es2020",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "outDir": "../dist/out-tsc",
     "sourceMap": true,

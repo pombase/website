@@ -1,1 +1,3 @@
-<app-gene-results *ngIf="results" [mode]="'results'" [results]="results"></app-gene-results>
+@if (results) {
+  <app-gene-results [mode]="'results'" [results]="results"></app-gene-results>
+}

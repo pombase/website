@@ -1,89 +1,125 @@
-<div id="jbrowse_tracks" *ngIf="hasTracks()">
-  <div class="jbrowse-header">
-Genome browser tracks
-  <span *ngIf="identifierType == 'gene'">associated with this gene:</span>
-  <span *ngIf="identifierType == 'reference'">from this publication:</span>
-  </div>
-<fieldset class="jbrowse-picker annotation-table">
-  <legend>
-    <span *ngIf="tracks.length == 1">
-      A dataset
-      <span *ngIf="identifierType == 'gene'">associated with {{identifier}}</span>
-      <span *ngIf="identifierType == 'reference'">from this publication</span>
-      is available in the genome browser</span>
-    <span *ngIf="tracks.length != 1">{{tracks.length}} datasets
-      <span *ngIf="identifierType == 'gene'">associated with {{identifier}}</span>
-      <span *ngIf="identifierType == 'reference'">from this publication</span>
-      are available in the genome browser</span>
-
-  </legend>
-
-  <div *ngIf="tracksVisible">
-    <div class="select-tracks">
-      <div>
-        <div>
-          Choose tracks to view
-        </div>
-        <div>
-          Select: <a (click)="selectAll()">all</a> | <a (click)="selectNone()">none</a>
-        </div>
-      </div>
-
-      <div>
-        Load tracks in:
-
-        <button class="btn btn-primary load-in-jbrowse"
-          *ngIf="hasJBrowse2"
-          [attr.title]="selectedCount() == 0 ? 'Select some tracks from the list below' : 'View the selected tracks in JBrowse version 2'"
-          [disabled]="loadButtonDisabled()"
-          (click)="loadInJBrowse('2')">New genome browser</button>
-
-
-      <button class="btn btn-primary load-in-jbrowse"
-        [attr.title]="selectedCount() == 0 ? 'Select some tracks from the list below' : 'View the selected tracks in JBrowse version 1'"
-        [disabled]="loadButtonDisabled()"
-        (click)="loadInJBrowse('1')">
-          <span *ngIf="hasJBrowse2">Old genome browser</span>
-          <span *ngIf="!hasJBrowse2">Genome browser</span>
-          </button>
-      </div>
+@if (hasTracks()) {
+  <div id="jbrowse_tracks">
+    <div class="jbrowse-header">
+      Genome browser tracks
+      @if (identifierType == 'gene') {
+        <span>associated with this gene:</span>
+      }
+      @if (identifierType == 'reference') {
+        <span>from this publication:</span>
+      }
     </div>
-
-    <table *ngIf="tracksVisible">
-      <thead>
-        <tr>
-          <th>
-
-          </th>
-          <th *ngFor="let col of colConfig">
-            <div *ngIf="tracks.length != 1">
-              <a *ngIf="orderByFieldName != '+' + col.name && !col.download_link" (click)="setOrderBy(col.name)"
-                 title="Click to sort by {{col.display_name}}"><img src="assets/sort_both.svg"/>{{col.display_name}}</a>
-              <span class="order-column" title="Sorted by: {{col.display_name}}"
-                    *ngIf="orderByFieldName == '+' + col.name && !col.download_link"><img src="assets/sort_up.svg"/>{{col.display_name}}</span>
+    <fieldset class="jbrowse-picker annotation-table">
+      <legend>
+        @if (tracks.length == 1) {
+          <span>
+            A dataset
+            @if (identifierType == 'gene') {
+              <span>associated with {{identifier}}</span>
+            }
+            @if (identifierType == 'reference') {
+              <span>from this publication</span>
+            }
+          is available in the genome browser</span>
+        }
+        @if (tracks.length != 1) {
+          <span>{{tracks.length}} datasets
+            @if (identifierType == 'gene') {
+              <span>associated with {{identifier}}</span>
+            }
+            @if (identifierType == 'reference') {
+              <span>from this publication</span>
+            }
+          are available in the genome browser</span>
+        }
+      </legend>
+      @if (tracksVisible) {
+        <div>
+          <div class="select-tracks">
+            <div>
+              <div>
+                Choose tracks to view
+              </div>
+              <div>
+                Select: <a (click)="selectAll()">all</a> | <a (click)="selectNone()">none</a>
+              </div>
             </div>
-            <div *ngIf="tracks.length == 1">
-              {{col.display_name}}
+            <div>
+              Load tracks in:
+              @if (hasJBrowse2) {
+                <button class="btn btn-primary load-in-jbrowse"
+                  [attr.title]="selectedCount() == 0 ? 'Select some tracks from the list below' : 'View the selected tracks in JBrowse version 2'"
+                  [disabled]="loadButtonDisabled()"
+                (click)="loadInJBrowse('2')">New genome browser</button>
+              }
+              <button class="btn btn-primary load-in-jbrowse"
+                [attr.title]="selectedCount() == 0 ? 'Select some tracks from the list below' : 'View the selected tracks in JBrowse version 1'"
+                [disabled]="loadButtonDisabled()"
+                (click)="loadInJBrowse('1')">
+                @if (hasJBrowse2) {
+                  <span>Old genome browser</span>
+                }
+                @if (!hasJBrowse2) {
+                  <span>Genome browser</span>
+                }
+              </button>
             </div>
-          </th>
-        </tr>
-      </thead>
-      <tr *ngFor="let track of tracks | jbrowseTrackOrderBy: orderByFieldName">
-        <td>
-          <input id="track.label" type="checkbox"
-                 [attr.title]="selectCheckboxesDisabled() ? 'JBrowse track limit reached' : 'Check box to select this track for JBrowse'"
-                 [disabled]="selectCheckboxesDisabled() && !selectedTracks[track.label]"
-                 [(ngModel)]="selectedTracks[track.label]"
-                 (ngModelChange)="trackSelected(track.label)"
-                 title="Select / unselect track"/>
-        </td>
-
-        <td *ngFor="let col of colConfig">
-          <a class="download-link" *ngIf="col.download_link" href="{{track[col.name]}}">Download ...</a>
-          <span *ngIf="!col.download_link">{{track[col.name] || ''}}</span>
-        </td>
-      </tr>
-    </table>
+          </div>
+          @if (tracksVisible) {
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                  </th>
+                  @for (col of colConfig; track col) {
+                    <th>
+                      @if (tracks.length != 1) {
+                        <div>
+                          @if (orderByFieldName != '+' + col.name && !col.download_link) {
+                            <a (click)="setOrderBy(col.name)"
+                            title="Click to sort by {{col.display_name}}"><img src="assets/sort_both.svg"/>{{col.display_name}}</a>
+                          }
+                          @if (orderByFieldName == '+' + col.name && !col.download_link) {
+                            <span class="order-column" title="Sorted by: {{col.display_name}}"
+                            ><img src="assets/sort_up.svg"/>{{col.display_name}}</span>
+                          }
+                        </div>
+                      }
+                      @if (tracks.length == 1) {
+                        <div>
+                          {{col.display_name}}
+                        </div>
+                      }
+                    </th>
+                  }
+                </tr>
+              </thead>
+              @for (track of tracks | jbrowseTrackOrderBy: orderByFieldName; track track) {
+                <tr>
+                  <td>
+                    <input id="track.label" type="checkbox"
+                      [attr.title]="selectCheckboxesDisabled() ? 'JBrowse track limit reached' : 'Check box to select this track for JBrowse'"
+                      [disabled]="selectCheckboxesDisabled() && !selectedTracks[track.label]"
+                      [(ngModel)]="selectedTracks[track.label]"
+                      (ngModelChange)="trackSelected(track.label)"
+                      title="Select / unselect track"/>
+                  </td>
+                  @for (col of colConfig; track col) {
+                    <td>
+                      @if (col.download_link) {
+                        <a class="download-link" href="{{track[col.name]}}">Download ...</a>
+                      }
+                      @if (!col.download_link) {
+                        <span>{{track[col.name] || ''}}</span>
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </table>
+          }
+        </div>
+      }
+    </fieldset>
   </div>
-</fieldset>
-</div>
+}

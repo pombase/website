@@ -1,9 +1,15 @@
 <div class="stats-ribbon">
-  <span *ngIf="dbCreationDate">Last updated: {{dbCreationDate}}</span>
-  <span *ngIf="organismStats" class="annotation-count">
-    {{organismStats.annotations}} annotations
-  </span>
-  <span *ngIf="curatedPublicationsCount != 0" class="publication-count">
-    <a routerLink="/reference_list/community">{{curatedPublicationsCount}} curated publications</a>
-  </span>
+  @if (dbCreationDate) {
+    <span>Last updated: {{dbCreationDate}}</span>
+  }
+  @if (organismStats) {
+    <span class="annotation-count">
+      {{organismStats.annotations}} annotations
+    </span>
+  }
+  @if (curatedPublicationsCount != 0) {
+    <span class="publication-count">
+      <a routerLink="/reference_list/community">{{curatedPublicationsCount}} curated publications</a>
+    </span>
+  }
 </div>

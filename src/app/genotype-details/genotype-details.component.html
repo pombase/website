@@ -1,70 +1,84 @@
 <div>
-  <app-loading-spinner *ngIf="!genotypeDetails && !apiError"></app-loading-spinner>
-  <app-api-error-display *ngIf="apiError" [error]="apiError"></app-api-error-display>
-  <div id="genotype-details" class="details-page" *ngIf="genotypeDetails && !apiError">
-    <app-social-contact></app-social-contact>
-    <div class="details-page-name-and-id">
-      <span class="details-page-name-and-id-prefix">Genotype:</span>
-      <span class="name-id-highlight" [innerHTML]="displayName"></span>
-    </div>
-
-    <div *ngIf="genotypeDetails.name" class="genotype-name">
-      <span class="details-page-name-and-id-prefix">Name:</span>
-      <span [innerHTML]="genotypeDetails.name"></span>
-    </div>
-
-    <div *ngIf="genotypeDetails.comment" class="genotype-comment">
-      <span class="details-page-name-and-id-prefix">Comment:</span>
-      <span [innerHTML]="genotypeDetails.comment"></span>
-    </div>
-
-    <div id="genotype-summary" class="details-page-summary genotype-details-page-summary">
-      <span *ngIf="genotypeDetails.background">
-        <span class="details-label">Background</span>
-        {{genotypeDetails.background}}
-      </span>
-      <div *ngIf="isDiploid">Diploid genotype</div>
-      <div class="allele-summary">
-        <app-genotype-allele-summary [genotype]="genotypeDetails" [showProduct]="true">
-        </app-genotype-allele-summary>
+  @if (!genotypeDetails && !apiError) {
+    <app-loading-spinner></app-loading-spinner>
+  }
+  @if (apiError) {
+    <app-api-error-display [error]="apiError"></app-api-error-display>
+  }
+  @if (genotypeDetails && !apiError) {
+    <div id="genotype-details" class="details-page">
+      <app-social-contact></app-social-contact>
+      <div class="details-page-name-and-id">
+        <span class="details-page-name-and-id-prefix">Genotype:</span>
+        <span class="name-id-highlight" [innerHTML]="displayName"></span>
       </div>
-
-    </div>
-
-    <div id="genotype-details-menu">
-      <app-details-page-menu *ngIf="genotypeDetails"
-                             [title]="'Genotype summary'"
-                             [menuItems]="menuItems">
-      </app-details-page-menu>
-    </div>
-
-    <div *ngFor="let annotationTypeName of annotationTypeNames">
-      <div *ngIf="genotypeDetails.cv_annotations[annotationTypeName]">
-        <app-annotation-table [annotationTypeName]="annotationTypeName"
-                              [scope]="'genotype'"
-                              [hideColumns]="['genotype', 'desc-rel']"
-                              [annotationTable]="genotypeDetails.cv_annotations[annotationTypeName]"></app-annotation-table>
+      @if (genotypeDetails.name) {
+        <div class="genotype-name">
+          <span class="details-page-name-and-id-prefix">Name:</span>
+          <span [innerHTML]="genotypeDetails.name"></span>
+        </div>
+      }
+      @if (genotypeDetails.comment) {
+        <div class="genotype-comment">
+          <span class="details-page-name-and-id-prefix">Comment:</span>
+          <span [innerHTML]="genotypeDetails.comment"></span>
+        </div>
+      }
+      <div id="genotype-summary" class="details-page-summary genotype-details-page-summary">
+        @if (genotypeDetails.background) {
+          <span>
+            <span class="details-label">Background</span>
+            {{genotypeDetails.background}}
+          </span>
+        }
+        @if (isDiploid) {
+          <div>Diploid genotype</div>
+        }
+        <div class="allele-summary">
+          <app-genotype-allele-summary [genotype]="genotypeDetails" [showProduct]="true">
+          </app-genotype-allele-summary>
+        </div>
       </div>
-
-      <div *ngIf="annotationTypeName == 'genetic_interactions'">
-        <app-genetic-interaction-annotation-table
-            *ngIf="genotypeDetails.double_mutant_genetic_interactions.length > 0"
-            id="{{annotationTypeName}}" [annotationTypeName]="annotationTypeName"
-            [annotationTable]="genotypeDetails.double_mutant_genetic_interactions">
-        </app-genetic-interaction-annotation-table>
-        <app-genetic-interaction-annotation-table
-          *ngIf="genotypeDetails.rescue_genetic_interactions.length > 0"
-          id="{{annotationTypeName}}" [annotationTypeName]="annotationTypeName"
-          [annotationTable]="genotypeDetails.rescue_genetic_interactions">
-        </app-genetic-interaction-annotation-table>
+      <div id="genotype-details-menu">
+        @if (genotypeDetails) {
+          <app-details-page-menu
+            [title]="'Genotype summary'"
+            [menuItems]="menuItems">
+          </app-details-page-menu>
+        }
       </div>
+      @for (annotationTypeName of annotationTypeNames; track annotationTypeName) {
+        <div>
+          @if (genotypeDetails.cv_annotations[annotationTypeName]) {
+            <div>
+              <app-annotation-table [annotationTypeName]="annotationTypeName"
+                [scope]="'genotype'"
+                [hideColumns]="['genotype', 'desc-rel']"
+              [annotationTable]="genotypeDetails.cv_annotations[annotationTypeName]"></app-annotation-table>
+            </div>
+          }
+          @if (annotationTypeName == 'genetic_interactions') {
+            <div>
+              @if (genotypeDetails.double_mutant_genetic_interactions.length > 0) {
+                <app-genetic-interaction-annotation-table
+                  id="{{annotationTypeName}}" [annotationTypeName]="annotationTypeName"
+                  [annotationTable]="genotypeDetails.double_mutant_genetic_interactions">
+                </app-genetic-interaction-annotation-table>
+              }
+              @if (genotypeDetails.rescue_genetic_interactions.length > 0) {
+                <app-genetic-interaction-annotation-table
+                  id="{{annotationTypeName}}" [annotationTypeName]="annotationTypeName"
+                  [annotationTable]="genotypeDetails.rescue_genetic_interactions">
+                </app-genetic-interaction-annotation-table>
+              }
+            </div>
+          }
+        </div>
+      }
+      <app-genotype-references-table id="literature"
+        [genotypeDetails]="genotypeDetails"
+        [references]="genotypeDetails.references">
+      </app-genotype-references-table>
     </div>
-
-
-
-    <app-genotype-references-table id="literature"
-                                   [genotypeDetails]="genotypeDetails"
-                                   [references]="genotypeDetails.references">
-    </app-genotype-references-table>
-  </div>
+  }
 </div>

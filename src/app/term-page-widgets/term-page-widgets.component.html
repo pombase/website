@@ -1,61 +1,80 @@
-<div *ngIf="hasWidgetData()" class="widgets">
-  <div class="widgets-picker-container">
-    <div class="widgets-picker"
-         [ngClass]="{'widget-buttons-horizontal': currentWidget() == 'none', 'widget-buttons-vertical': currentWidget() != 'none'}">
-      <span *ngIf="currentWidget() == 'none'" class="widgets-available">
-        Available widgets:
-      </span>
-      <ng-container *ngIf="hasReactionData()">
-        <div *ngIf="currentWidget() != 'rhea'"
-             class="non-active-widget-button"
-             title="Click to view Rhea reaction diagram">
-          <a (click)="setWidget('rhea')">
-            <div>Rhea reaction</div>
-            <img class="widget-button" src="assets/reaction-widget-icon.png" />
-          </a>
-        </div>
-        <div *ngIf="currentWidget() == 'rhea'" class="active-widget-button">
-          <div>Rhea reaction</div>
-          <img class="widget-button" src="assets/reaction-widget-icon.png" />
-        </div>
-      </ng-container>
-
-      <ng-container *ngIf="hasGoCams()">
-        <div *ngIf="currentWidget() != 'gocam_viewer'" class="non-active-widget-button"
-             title="Click to view GO-CAM pathways">
-          <a (click)="setWidget('gocam_viewer')">
-            <div>GO-CAM pathways</div>
-            <img class="widget-button" src="assets/go-cam-widget-icon.png" />
-          </a>
-        </div>
-        <div *ngIf="currentWidget() == 'gocam_viewer'" class="active-widget-button">
-          <div>GO-CAM pathways</div>
-          <img class="widget-button" src="assets/go-cam-widget-icon.png" />
-        </div>
-      </ng-container>
-
-      <div *ngIf="currentWidget() != 'none'"
-           class="non-active-widget-button widget-button-hide-all"
-           title="Click to hide all widgets">
-        <a (click)="hideAllWidgets()">
-          Hide
-        </a>
-      </div>
-      <div *ngIf="currentWidget() == 'none'" class="active-widget-button widget-button-hide-all">
-        Hide
+@if (hasWidgetData()) {
+  <div class="widgets">
+    <div class="widgets-picker-container">
+      <div class="widgets-picker"
+        [ngClass]="{'widget-buttons-horizontal': currentWidget() == 'none', 'widget-buttons-vertical': currentWidget() != 'none'}">
+        @if (currentWidget() == 'none') {
+          <span class="widgets-available">
+            Available widgets:
+          </span>
+        }
+        @if (hasReactionData()) {
+          @if (currentWidget() != 'rhea') {
+            <div
+              class="non-active-widget-button"
+              title="Click to view Rhea reaction diagram">
+              <a (click)="setWidget('rhea')">
+                <div>Rhea reaction</div>
+                <img class="widget-button" src="assets/reaction-widget-icon.png" />
+              </a>
+            </div>
+          }
+          @if (currentWidget() == 'rhea') {
+            <div class="active-widget-button">
+              <div>Rhea reaction</div>
+              <img class="widget-button" src="assets/reaction-widget-icon.png" />
+            </div>
+          }
+        }
+        @if (hasGoCams()) {
+          @if (currentWidget() != 'gocam_viewer') {
+            <div class="non-active-widget-button"
+              title="Click to view GO-CAM pathways">
+              <a (click)="setWidget('gocam_viewer')">
+                <div>GO-CAM pathways</div>
+                <img class="widget-button" src="assets/go-cam-widget-icon.png" />
+              </a>
+            </div>
+          }
+          @if (currentWidget() == 'gocam_viewer') {
+            <div class="active-widget-button">
+              <div>GO-CAM pathways</div>
+              <img class="widget-button" src="assets/go-cam-widget-icon.png" />
+            </div>
+          }
+        }
+        @if (currentWidget() != 'none') {
+          <div
+            class="non-active-widget-button widget-button-hide-all"
+            title="Click to hide all widgets">
+            <a (click)="hideAllWidgets()">
+              Hide
+            </a>
+          </div>
+        }
+        @if (currentWidget() == 'none') {
+          <div class="active-widget-button widget-button-hide-all">
+            Hide
+          </div>
+        }
       </div>
     </div>
+    @if (currentWidget() != 'none') {
+      <div class="widgets-container">
+        @if (currentWidget() == 'rhea') {
+          <div>
+            <div class="rhea">
+              <app-reaction-view [termIdRefs]="termDetails"></app-reaction-view>
+            </div>
+          </div>
+        }
+        @if (currentWidget() == 'gocam_viewer') {
+          <div class="gocam-viewier">
+            <app-go-cam-viewer [geneOrTermDetails]="termDetails">
+            </app-go-cam-viewer>
+          </div>
+        }
+      </div>
+    }
   </div>
-
-  <div *ngIf="currentWidget() != 'none'" class="widgets-container">
-    <div *ngIf="currentWidget() == 'rhea'">
-      <div class="rhea">
-        <app-reaction-view [termIdRefs]="termDetails"></app-reaction-view>
-      </div>
-    </div>
-    <div *ngIf="currentWidget() == 'gocam_viewer'" class="gocam-viewier">
-      <app-go-cam-viewer [geneOrTermDetails]="termDetails">
-      </app-go-cam-viewer>
-    </div>
-  </div>
-</div>
+}

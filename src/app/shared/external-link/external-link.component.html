@@ -1,1 +1,5 @@
-<a *ngIf="getLinkUrl()" [href]="getLinkUrl()">{{linkText}}<img *ngIf="iconImage" src="assets/{{iconImage}}" /></a>
+@if (getLinkUrl()) {
+  <a [href]="getLinkUrl()">{{linkText}}@if (iconImage) {
+    <img src="assets/{{iconImage}}" />
+  }</a>
+}

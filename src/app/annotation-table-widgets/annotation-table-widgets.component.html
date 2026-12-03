@@ -1,6 +1,12 @@
-<div *ngIf="showWidgets()" class="table-widgets">
-  <a *ngIf="hasSubstrates" (click)="sendToQueryBuilder()">{{sendSubstratesText()}}</a>
-  <a *ngIf="hasDownstreamGenes" (click)="sendDownstreamGenesToQueryBuilder()">
-    {{typeConfig.downstream_query_title}}
-  </a>
-</div>
+@if (showWidgets()) {
+  <div class="table-widgets">
+    @if (hasSubstrates) {
+      <a (click)="sendToQueryBuilder()">{{sendSubstratesText()}}</a>
+    }
+    @if (hasDownstreamGenes) {
+      <a (click)="sendDownstreamGenesToQueryBuilder()">
+        {{typeConfig.downstream_query_title}}
+      </a>
+    }
+  </div>
+}

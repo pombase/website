@@ -11,312 +11,515 @@
 </ng-template>
 
 <div class="sub-table">
-  <div *ngIf="!detailsOnly" class="view-controls">
-    <a *ngIf="currentViewState != TableViewState.Details && !isLargeTable()" (click)="allDetailsView()">
-      Show details ...
-    </a>
-    <span *ngIf="currentViewState != TableViewState.Details && isLargeTable()"
+  @if (!detailsOnly) {
+    <div class="view-controls">
+      @if (currentViewState != TableViewState.Details && !isLargeTable()) {
+        <a (click)="allDetailsView()">
+          Show details ...
+        </a>
+      }
+      @if (currentViewState != TableViewState.Details && isLargeTable()) {
+        <span
           class="show-details-disabled"
           [popover]="showDetailsDisabled"
           triggers="mouseenter:mouseleave" placement="bottom" container="body">
-      Show details ...
-    </span>
-    <a *ngIf="currentViewState == TableViewState.Details" (click)="allSummaryView()">Show summary ...</a>
-  </div>
+          Show details ...
+        </span>
+      }
+      @if (currentViewState == TableViewState.Details) {
+        <a (click)="allSummaryView()">Show summary ...</a>
+      }
+    </div>
+  }
 
   <div class="filter-controls">
-    <app-annotation-table-filters *ngIf="filterConfig"
-                                  [filterConfig]="filterConfig"
-                                  [scope]="scope"
-                                  [annotationTable]="annotationTable"
-                                  [currentViewState]="currentViewState"
-                                  (filterChange)="updateCurrentFilter($event)">
-    </app-annotation-table-filters>
+    @if (filterConfig) {
+      <app-annotation-table-filters
+        [filterConfig]="filterConfig"
+        [scope]="scope"
+        [annotationTable]="annotationTable"
+        [currentViewState]="currentViewState"
+        (filterChange)="updateCurrentFilter($event)">
+      </app-annotation-table-filters>
+    }
   </div>
 
-  <div class="large-table-message" *ngIf="isLargeTable()">
-    Note: This section has {{annotationCount}} annotations so page loading may be slow.
-    The {{this.typeConfig.feature_type}} list has been truncated for some terms.
-  </div>
+  @if (isLargeTable()) {
+    <div class="large-table-message">
+      Note: This section has {{annotationCount}} annotations so page loading may be slow.
+      The {{this.typeConfig.feature_type}} list has been truncated for some terms.
+    </div>
+  }
 
-  <div class="gene-structure-changed-message"
-       *ngIf="showStructureChangedMessage()">
-    <div *ngFor="let line of typeConfig.gene_structure_change_message">{{line}}</div>
-  </div>
+  @if (showStructureChangedMessage()) {
+    <div class="gene-structure-changed-message"
+      >
+      @for (line of typeConfig.gene_structure_change_message; track line) {
+        <div>{{line}}</div>
+      }
+    </div>
+  }
 
-  <div *ngIf="geneDetails && typeConfig">
-    <app-annotation-table-widgets [annotationTable]="annotationTable"
-                                  [annotationTypeName]="annotationTypeName"
-                                  [typeConfig]="typeConfig"
-                                  [geneDetails]="geneDetails"
-                                  [filters]="filters">
-    </app-annotation-table-widgets>
-  </div>
+  @if (geneDetails && typeConfig) {
+    <div>
+      <app-annotation-table-widgets [annotationTable]="annotationTable"
+        [annotationTypeName]="annotationTypeName"
+        [typeConfig]="typeConfig"
+        [geneDetails]="geneDetails"
+        [filters]="filters">
+      </app-annotation-table-widgets>
+    </div>
+  }
 
-  <div *ngIf="tableIsFiltered" class="filter-count">
-    <span *ngIf="filteredAnnotationCount == annotationCount">
-      Showing all annotations
-    </span>
-    <span *ngIf="filteredAnnotationCount != annotationCount">
-      Showing {{filteredAnnotationCount}} of {{annotationCount}} annotations
-    </span>
-  </div>
+  @if (tableIsFiltered) {
+    <div class="filter-count">
+      @if (filteredAnnotationCount == annotationCount) {
+        <span>
+          Showing all annotations
+        </span>
+      }
+      @if (filteredAnnotationCount != annotationCount) {
+        <span>
+          Showing {{filteredAnnotationCount}} of {{annotationCount}} annotations
+        </span>
+      }
+    </div>
+  }
 
   <table>
     <thead>
-      <tr *ngIf="currentViewState == TableViewState.Details">
-        <th>&nbsp;</th>
-        <th *ngIf="showColumn['gene'] && featureInFirstColumn">Gene</th>
-        <th *ngIf="showColumn['genotype'] && featureInFirstColumn">Genotype</th>
-        <th *ngIf="showColumn['term_id'] && !typeConfig.is_a_fake_ontology">Term ID</th>
-        <th *ngIf="typeConfig.is_a_fake_ontology">ID</th>
-        <th *ngIf="!typeConfig.is_a_fake_ontology">Term name</th>
-        <th *ngIf="typeConfig.is_a_fake_ontology">Name</th>
-        <th *ngIf="showColumn['gene'] && !featureInFirstColumn">Gene</th>
-        <th *ngIf="showColumn['genotype'] && !featureInFirstColumn">Genotype</th>
-        <th *ngIf="showColumn['genotype_background'] && !featureInFirstColumn">Background</th>
-        <th *ngIf="showColumn['allele_promoters'] && !featureInFirstColumn">Promoter</th>
-        <th *ngIf="showColumn['transcripts']">Transcript ID</th>
-        <th *ngIf="showColumn['evidence']">Evidence</th>
-        <th *ngIf="showColumn['annotation_phenotype_score']">Phenotype score</th>
-        <th *ngIf="showColumn['conditions']">Conditions</th>
-        <th *ngIf="showColumn['qualifiers']">Qualifiers</th>
-        <th *ngIf="showColumn['term-xref']">Source</th>
-        <th *ngIf="showColumn['residue']">Residue</th>
-        <th *ngIf="showColumn['reference']">Reference</th>
-        <th *ngIf="showColumn['count']">Count</th>
-      </tr>
+      @if (currentViewState == TableViewState.Details) {
+        <tr>
+          <th>&nbsp;</th>
+          @if (showColumn['gene'] && featureInFirstColumn) {
+            <th>Gene</th>
+          }
+          @if (showColumn['genotype'] && featureInFirstColumn) {
+            <th>Genotype</th>
+          }
+          @if (showColumn['term_id'] && !typeConfig.is_a_fake_ontology) {
+            <th>Term ID</th>
+          }
+          @if (typeConfig.is_a_fake_ontology) {
+            <th>ID</th>
+          }
+          @if (!typeConfig.is_a_fake_ontology) {
+            <th>Term name</th>
+          }
+          @if (typeConfig.is_a_fake_ontology) {
+            <th>Name</th>
+          }
+          @if (showColumn['gene'] && !featureInFirstColumn) {
+            <th>Gene</th>
+          }
+          @if (showColumn['genotype'] && !featureInFirstColumn) {
+            <th>Genotype</th>
+          }
+          @if (showColumn['genotype_background'] && !featureInFirstColumn) {
+            <th>Background</th>
+          }
+          @if (showColumn['allele_promoters'] && !featureInFirstColumn) {
+            <th>Promoter</th>
+          }
+          @if (showColumn['transcripts']) {
+            <th>Transcript ID</th>
+          }
+          @if (showColumn['evidence']) {
+            <th>Evidence</th>
+          }
+          @if (showColumn['annotation_phenotype_score']) {
+            <th>Phenotype score</th>
+          }
+          @if (showColumn['conditions']) {
+            <th>Conditions</th>
+          }
+          @if (showColumn['qualifiers']) {
+            <th>Qualifiers</th>
+          }
+          @if (showColumn['term-xref']) {
+            <th>Source</th>
+          }
+          @if (showColumn['residue']) {
+            <th>Residue</th>
+          }
+          @if (showColumn['reference']) {
+            <th>Reference</th>
+          }
+          @if (showColumn['count']) {
+            <th>Count</th>
+          }
+        </tr>
+      }
     </thead>
 
-    <tbody *ngFor="let termAnnotation of filteredTable; trackBy:trackByTermId">
-      <tr *ngIf="detailsViewVisible(termAnnotation) && (!compactFirstRows[termAnnotation.term.termid] || tableIsFiltered)" class="term-annotation-top">
-        <td style="width: 2em" [attr.rowspan]="termAnnotation.annotations.length + 1">
-          <a *ngIf="!detailsOnly" (click)="toggleDetails(termAnnotation)">
-            <span class="collapse-icon" *ngIf="detailsViewVisible(termAnnotation)">-</span>
-            <span class="collapse-icon" *ngIf="!detailsViewVisible(termAnnotation)">+</span>
-          </a>
-        </td>
-        <td *ngIf="featureInFirstColumn">
-        </td>
-        <td *ngIf="showColumn['term_id']" [attr.rowspan]="termAnnotation.annotations.length + 1">
-          <span class="rel-and-termid">
-            <span *ngIf="termAnnotation.rel_names && termAnnotation.rel_names.length > 0">
-              <span class='rel-icon'>&#8593;</span><span class="rel-name">{{termAnnotation.rel_names}}</span>
-            </span>
-            <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
-              {{getDisplayTermId(termAnnotation)}}
-            </app-term-link>
-          </span>
-        </td>
-        <td [attr.colspan]="termNameColSpan">
-          <span *ngIf="termAnnotation.is_not" class="not-annotation">NOT</span>
-          <span class="term-name">
-            <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
-              {{termAnnotation.term.name}}
-            </app-term-link>
-          </span>
-        </td>
-        <td *ngIf="showColumn['count']"
-            [attr.rowspan]="termAnnotation.annotations.length + 1">
-          <a *ngIf="termAnnotation.term.genotype_count == 0 && !termAnnotation.is_not"
-             routerLink="/term/{{termAnnotation.term.termid}}"
-             [popover]="termGeneCount"
-             triggers="mouseenter:mouseleave"
-             placement="bottom" container="body"
-             [popoverContext]="getCountPopoverContext(termAnnotation.term)">
-            {{termAnnotation.term.gene_count}}
-          </a>
-        </td>
-      </tr>
-
-      <tr class="term-annotation"
-          *ngFor="let annotation of detailsViewVisible(termAnnotation) ? termAnnotation.annotations : [] ; let i = index">
-        <td  *ngIf="i == 0 && !tableIsFiltered && compactFirstRows[termAnnotation.term.termid]" style="width: 2em"
-             [attr.rowspan]="termAnnotation.annotations.length">
-          <a *ngIf= "!detailsOnly" (click)="toggleDetails(termAnnotation)">
-            <span class="collapse-icon" *ngIf="detailsViewVisible(termAnnotation)">-</span>
-            <span class="collapse-icon" *ngIf="!detailsViewVisible(termAnnotation)">+</span>
-          </a>
-        </td>
-        <td *ngIf="showColumn['gene'] && featureInFirstColumn">
-          <span *ngFor="let gene of annotation.genes">
-            <app-gene-link
-              class="app-link" [long]="false" [gene]="gene"></app-gene-link>
-              <div *ngIf="!showColumn['transcripts']">
-                {{transcriptDisplay(annotation, true)}}
+    @for (termAnnotation of filteredTable; track trackByTermId($index, termAnnotation)) {
+      <tbody>
+        @if (detailsViewVisible(termAnnotation) && (!compactFirstRows[termAnnotation.term.termid] || tableIsFiltered)) {
+          <tr class="term-annotation-top">
+            <td style="width: 2em" [attr.rowspan]="termAnnotation.annotations.length + 1">
+              @if (!detailsOnly) {
+                <a (click)="toggleDetails(termAnnotation)">
+                  @if (detailsViewVisible(termAnnotation)) {
+                    <span class="collapse-icon">-</span>
+                  }
+                  @if (!detailsViewVisible(termAnnotation)) {
+                    <span class="collapse-icon">+</span>
+                  }
+                </a>
+              }
+            </td>
+            @if (featureInFirstColumn) {
+              <td>
+              </td>
+            }
+            @if (showColumn['term_id']) {
+              <td [attr.rowspan]="termAnnotation.annotations.length + 1">
+                <span class="rel-and-termid">
+                  @if (termAnnotation.rel_names && termAnnotation.rel_names.length > 0) {
+                    <span>
+                      <span class='rel-icon'>&#8593;</span><span class="rel-name">{{termAnnotation.rel_names}}</span>
+                    </span>
+                  }
+                  <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
+                    {{getDisplayTermId(termAnnotation)}}
+                  </app-term-link>
+                </span>
+              </td>
+            }
+            <td [attr.colspan]="termNameColSpan">
+              @if (termAnnotation.is_not) {
+                <span class="not-annotation">NOT</span>
+              }
+              <span class="term-name">
+                <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
+                  {{termAnnotation.term.name}}
+                </app-term-link>
+              </span>
+            </td>
+            @if (showColumn['count']) {
+              <td
+                [attr.rowspan]="termAnnotation.annotations.length + 1">
+                @if (termAnnotation.term.genotype_count == 0 && !termAnnotation.is_not) {
+                  <a
+                    routerLink="/term/{{termAnnotation.term.termid}}"
+                    [popover]="termGeneCount"
+                    triggers="mouseenter:mouseleave"
+                    placement="bottom" container="body"
+                    [popoverContext]="getCountPopoverContext(termAnnotation.term)">
+                    {{termAnnotation.term.gene_count}}
+                  </a>
+                }
+              </td>
+            }
+          </tr>
+        }
+        @for (annotation of detailsViewVisible(termAnnotation) ? termAnnotation.annotations : [] ; track annotation; let i = $index) {
+          <tr class="term-annotation"
+            >
+            @if (i == 0 && !tableIsFiltered && compactFirstRows[termAnnotation.term.termid]) {
+              <td  style="width: 2em"
+                [attr.rowspan]="termAnnotation.annotations.length">
+                @if (!detailsOnly) {
+                  <a (click)="toggleDetails(termAnnotation)">
+                    @if (detailsViewVisible(termAnnotation)) {
+                      <span class="collapse-icon">-</span>
+                    }
+                    @if (!detailsViewVisible(termAnnotation)) {
+                      <span class="collapse-icon">+</span>
+                    }
+                  </a>
+                }
+              </td>
+            }
+            @if (showColumn['gene'] && featureInFirstColumn) {
+              <td>
+                @for (gene of annotation.genes; track gene) {
+                  <span>
+                    <app-gene-link
+                    class="app-link" [long]="false" [gene]="gene"></app-gene-link>
+                    @if (!showColumn['transcripts']) {
+                      <div>
+                        {{transcriptDisplay(annotation, true)}}
+                      </div>
+                    }
+                  </span>
+                }
+              </td>
+            }
+            @if (showColumn['genotype'] && featureInFirstColumn) {
+              <td class="genotype-column">
+                @if (annotation.genotype) {
+                  <app-genotype-link class="app-link" [genotype]="annotation.genotype"></app-genotype-link>
+                }
+                @if (annotation.genotype_background) {
+                  <div class="genotype-background">
+                    <span>background:</span> {{annotation.genotype_background}}
+                  </div>
+                }
+                <app-allele-promoter-list [annotation]="annotation" [long]="true"></app-allele-promoter-list>
+              </td>
+            }
+            @if (showColumn['term_id'] && !tableIsFiltered && compactFirstRows[termAnnotation.term.termid] && i == 0) {
+              <td
+                [attr.rowspan]="termAnnotation.annotations.length">
+                <span class="rel-and-termid">
+                  @if (termAnnotation.rel_names && termAnnotation.rel_names.length > 0) {
+                    <span>
+                      <span class="rel-icon">&#8593;</span><span class="rel-name">{{termAnnotation.rel_names}}</span>
+                    </span>
+                  }
+                  <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
+                    {{getDisplayTermId(termAnnotation)}}
+                  </app-term-link>
+                </span>
+              </td>
+            }
+            <td>
+              @if (showColumn['extension'] && annotation.extension) {
+                <div class="extension">
+                  <app-extension-display [extension]="annotation.extension"
+                    [annotationTypeName]="annotationTypeName"
+                  [geneShort]="annotation.genes[0]"></app-extension-display>
+                </div>
+              }
+              @if (!tableIsFiltered && compactFirstRows[termAnnotation.term.termid] && i == 0) {
+                <div>
+                  @if (termAnnotation.is_not) {
+                    <span class="not-annotation">NOT</span>
+                  }
+                  <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
+                    <span class="term-name">{{termAnnotation.term.name}}</span>
+                  </app-term-link>
+                </div>
+              }
+            </td>
+            @if (showColumn['genotype'] && !featureInFirstColumn) {
+              <td>
+                @if (annotation.genotype) {
+                  <app-genotype-link class="app-link"
+                    [genotype]="annotation.genotype"
+                    [background]="annotation.genotype_background">
+                  </app-genotype-link>
+                }
+                @if (annotation.genotype_background) {
+                  <div class="genotype-background">
+                    <span>background:</span> {{annotation.genotype_background}}
+                  </div>
+                }
+                <app-allele-promoter-list [annotation]="annotation" [long]="true"></app-allele-promoter-list>
+              </td>
+            }
+            @if (showColumn['genotype_background']) {
+              <td>
+                <span class="genotype-background">
+                  {{annotation.genotype_background}}
+                </span>
+              </td>
+            }
+            @if (showColumn['allele_promoters']) {
+              <td>
+                <span class="allele-promoters">
+                  <app-allele-promoter-list [annotation]="annotation" [long]="false"></app-allele-promoter-list>
+                </span>
+              </td>
+            }
+            @if (showColumn['transcripts']) {
+              <td>
+                {{transcriptDisplay(annotation, false)}}
+              </td>
+            }
+            @if (showColumn['evidence']) {
+              <td class="with">
+                @if (annotation.evidence) {
+                  <app-evidence-link class="app-link"
+                    [evidence]="annotation.evidence" [assignedBy]="annotation.assigned_by"
+                    [curationSession]="annotation.curation_session"
+                    [sourceFile]="annotation.source_file"
+                    [assignedDate]="annotation.date">
+                  </app-evidence-link>
+                }
+                @if (annotation.withs && annotation.withs.length > 0) {
+                  <span>with
+                    @for (withVal of annotation.withs; track withVal; let lastWith = $last) {
+                      <span>
+                        <app-with-or-from-link [withOrFrom]="withVal"></app-with-or-from-link>@if (!lastWith) {
+                        <span>, </span>
+                      }
+                    </span>
+                  }
+                </span>
+              }
+              @if (annotation.froms && annotation.froms.length > 0) {
+                <span>from
+                  @for (fromVal of annotation.froms; track fromVal; let lastFrom = $last) {
+                    <span>
+                      <app-with-or-from-link [withOrFrom]="fromVal"></app-with-or-from-link>@if (!lastFrom) {
+                      <span>, </span>
+                    }
+                  </span>
+                }
+              </span>
+            }
+          </td>
+        }
+        @if (showColumn['annotation_phenotype_score']) {
+          <td>
+            @if (annotation.annotation_phenotype_score) {
+              <div>
+                {{annotation.annotation_phenotype_score}}
               </div>
-          </span>
-        </td>
-        <td class="genotype-column" *ngIf="showColumn['genotype'] && featureInFirstColumn">
-          <app-genotype-link class="app-link" *ngIf="annotation.genotype" [genotype]="annotation.genotype"></app-genotype-link>
-          <div class="genotype-background" *ngIf="annotation.genotype_background">
-            <span>background:</span> {{annotation.genotype_background}}
-          </div>
-          <app-allele-promoter-list [annotation]="annotation" [long]="true"></app-allele-promoter-list>
-        </td>
-        <td *ngIf="showColumn['term_id'] && !tableIsFiltered && compactFirstRows[termAnnotation.term.termid] && i == 0"
+            }
+          </td>
+        }
+        @if (showColumn['conditions']) {
+          <td>
+            <ul class="conditions">
+              @for (conditionAndDetail of annotation.condition_details; track conditionAndDetail) {
+                <li>
+                  <app-term-link [term]="conditionAndDetail[0]">{{conditionAndDetail[0].name}}</app-term-link>
+                  @if (conditionAndDetail[1]) {
+                    <span>({{conditionAndDetail[1]}})</span>
+                  }
+                </li>
+              }
+            </ul>
+          </td>
+        }
+        @if (showColumn['qualifiers']) {
+          <td>
+            @if (annotation.qualifiers) {
+              <div>
+                {{annotation.qualifiers}}
+              </div>
+            }
+          </td>
+        }
+        @if (showColumn['term-xref']) {
+          <td>
+            @for (xrefKV of termAnnotation.term.xrefs | keyvalue; track xrefKV) {
+              <div>
+                @if (showXRef(xrefSource(xrefKV), annotation.reference)) {
+                  <div>
+                    <a href="{{getTermXrefLink(xrefSource(xrefKV), xrefId(xrefKV), annotation.genes[0].uniquename)}}">{{xrefKV.key}}</a>
+                  </div>
+                }
+              </div>
+            }
+            @for (sourceName of otherSources(annotation.reference); track sourceName) {
+              <div>
+                {{sourceName}}
+              </div>
+            }
+          </td>
+        }
+        @if (showColumn['residue']) {
+          <td>{{annotation.residue}}</td>
+        }
+        @if (showColumn['reference']) {
+          <td>
+            @if (annotation.reference) {
+              <app-reference-short
+              [reference]="annotation.reference"></app-reference-short>
+            }
+          </td>
+        }
+        @if (!tableIsFiltered && compactFirstRows[termAnnotation.term.termid] && showColumn['count'] && i == 0) {
+          <td
             [attr.rowspan]="termAnnotation.annotations.length">
-          <span class="rel-and-termid">
-            <span *ngIf="termAnnotation.rel_names && termAnnotation.rel_names.length > 0">
-              <span class="rel-icon">&#8593;</span><span class="rel-name">{{termAnnotation.rel_names}}</span>
-            </span>
-            <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
-              {{getDisplayTermId(termAnnotation)}}
-            </app-term-link>
-          </span>
-        </td>
-        <td>
-          <div *ngIf="showColumn['extension'] && annotation.extension" class="extension">
-            <app-extension-display [extension]="annotation.extension"
-                                   [annotationTypeName]="annotationTypeName"
-                                   [geneShort]="annotation.genes[0]"></app-extension-display>
-          </div>
-          <div *ngIf="!tableIsFiltered && compactFirstRows[termAnnotation.term.termid] && i == 0">
-            <span *ngIf="termAnnotation.is_not" class="not-annotation">NOT</span>
-            <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
-              <span class="term-name">{{termAnnotation.term.name}}</span>
-            </app-term-link>
-          </div>
-        </td>
-        <td *ngIf="showColumn['genotype'] && !featureInFirstColumn">
-          <app-genotype-link class="app-link" *ngIf="annotation.genotype"
-                             [genotype]="annotation.genotype"
-                             [background]="annotation.genotype_background">
-          </app-genotype-link>
-          <div class="genotype-background" *ngIf="annotation.genotype_background">
-            <span>background:</span> {{annotation.genotype_background}}
-          </div>
-          <app-allele-promoter-list [annotation]="annotation" [long]="true"></app-allele-promoter-list>
-        </td>
-        <td *ngIf="showColumn['genotype_background']">
-          <span class="genotype-background">
-            {{annotation.genotype_background}}
-          </span>
-        </td>
-        <td *ngIf="showColumn['allele_promoters']">
-          <span class="allele-promoters">
-            <app-allele-promoter-list [annotation]="annotation" [long]="false"></app-allele-promoter-list>
-          </span>
-        </td>
-        <td *ngIf="showColumn['transcripts']">
-          {{transcriptDisplay(annotation, false)}}
-        </td>
-        <td class="with" *ngIf="showColumn['evidence']">
-          <app-evidence-link class="app-link" *ngIf="annotation.evidence"
-                            [evidence]="annotation.evidence" [assignedBy]="annotation.assigned_by"
-                            [curationSession]="annotation.curation_session"
-                            [sourceFile]="annotation.source_file"
-                            [assignedDate]="annotation.date">
-          </app-evidence-link>
-          <span *ngIf="annotation.withs && annotation.withs.length > 0">with
-            <span *ngFor="let withVal of annotation.withs; let lastWith = last">
-              <app-with-or-from-link [withOrFrom]="withVal"></app-with-or-from-link><span *ngIf="!lastWith">, </span>
-            </span>
-          </span>
-          <span *ngIf="annotation.froms && annotation.froms.length > 0">from
-            <span *ngFor="let fromVal of annotation.froms; let lastFrom = last">
-              <app-with-or-from-link [withOrFrom]="fromVal"></app-with-or-from-link><span *ngIf="!lastFrom">, </span>
-            </span>
-          </span>
-        </td>
-        <td *ngIf="showColumn['annotation_phenotype_score']">
-          <div *ngIf="annotation.annotation_phenotype_score">
-            {{annotation.annotation_phenotype_score}}
-          </div>
-        </td>
-        <td *ngIf="showColumn['conditions']">
-          <ul class="conditions">
-          <li *ngFor="let conditionAndDetail of annotation.condition_details">
-            <app-term-link [term]="conditionAndDetail[0]">{{conditionAndDetail[0].name}}</app-term-link>
-            <span *ngIf="conditionAndDetail[1]">({{conditionAndDetail[1]}})</span>
-          </li>
-          </ul>
-        </td>
-        <td *ngIf="showColumn['qualifiers']">
-          <div *ngIf="annotation.qualifiers">
-            {{annotation.qualifiers}}
-          </div>
-        </td>
-        <td *ngIf="showColumn['term-xref']">
-          <div *ngFor="let xrefKV of termAnnotation.term.xrefs | keyvalue">
-            <div *ngIf="showXRef(xrefSource(xrefKV), annotation.reference)">
-              <a href="{{getTermXrefLink(xrefSource(xrefKV), xrefId(xrefKV), annotation.genes[0].uniquename)}}">{{xrefKV.key}}</a>
-            </div>
-          </div>
-          <div *ngFor="let sourceName of otherSources(annotation.reference)">
-            {{sourceName}}
-          </div>
-        </td>
-        <td *ngIf="showColumn['residue']">{{annotation.residue}}</td>
-        <td *ngIf="showColumn['reference']">
-          <app-reference-short *ngIf="annotation.reference"
-                               [reference]="annotation.reference"></app-reference-short>
-        </td>
-        <td *ngIf="!tableIsFiltered && compactFirstRows[termAnnotation.term.termid] && showColumn['count'] && i == 0"
-            [attr.rowspan]="termAnnotation.annotations.length">
-          <a *ngIf="typeConfig.feature_type == 'gene' && !termAnnotation.is_not"
-             routerLink="/term/{{termAnnotation.term.termid}}"
-             [popover]="termGeneCount"
-             triggers="mouseenter:mouseleave"
-             placement="bottom" container="body"
-             [popoverContext]="getCountPopoverContext(termAnnotation.term)">
-            {{termAnnotation.term.gene_count}}
-          </a>
-        </td>
+            @if (typeConfig.feature_type == 'gene' && !termAnnotation.is_not) {
+              <a
+                routerLink="/term/{{termAnnotation.term.termid}}"
+                [popover]="termGeneCount"
+                triggers="mouseenter:mouseleave"
+                placement="bottom" container="body"
+                [popoverContext]="getCountPopoverContext(termAnnotation.term)">
+                {{termAnnotation.term.gene_count}}
+              </a>
+            }
+          </td>
+        }
       </tr>
-
-      <tr *ngIf="!detailsViewVisible(termAnnotation) && termAnnotation.summary" class="term-annotation-top">
+    }
+    @if (!detailsViewVisible(termAnnotation) && termAnnotation.summary) {
+      <tr class="term-annotation-top">
         <td style="width: 2em">
           <a (click)="toggleDetails(termAnnotation)">
-            <span class="collapse-icon" *ngIf="detailsViewVisible(termAnnotation)">-</span>
-            <span class="collapse-icon" *ngIf="!detailsViewVisible(termAnnotation)">+</span>
+            @if (detailsViewVisible(termAnnotation)) {
+              <span class="collapse-icon">-</span>
+            }
+            @if (!detailsViewVisible(termAnnotation)) {
+              <span class="collapse-icon">+</span>
+            }
           </a>
         </td>
-
         <td [attr.colspan]="termNameColSpan">
-           <span *ngIf="termAnnotation.is_not" class="not-annotation">NOT</span>
-            <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
-              <span class="term-name">
-                {{termAnnotation.term.name}}
-              </span>
-            </app-term-link>
+          @if (termAnnotation.is_not) {
+            <span class="not-annotation">NOT</span>
+          }
+          <app-term-link [term]="termAnnotation.term" [hideTermIdPrefix]="!!typeConfig.hide_term_id_prefix">
+            <span class="term-name">
+              {{termAnnotation.term.name}}
+            </span>
+          </app-term-link>
         </td>
       </tr>
-
-      <tr class="summary-row" *ngFor="let row of detailsViewVisible(termAnnotation) || !termAnnotation.summary ? [] : termAnnotation.summary; let idx = index">
+    }
+    @for (row of detailsViewVisible(termAnnotation) || !termAnnotation.summary ? [] : termAnnotation.summary; track row; let idx = $index) {
+      <tr class="summary-row">
         <td>
         </td>
         <td class="summary-feature" colspan="6">
-          <span *ngIf="row.genes && row.genes.length > 0">
-            <span *ngFor="let gene of getSummaryRowGenes(termAnnotation, idx); let lastGene = last">
-              <app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link><span *ngIf="!lastGene">, </span>
-            </span>
+          @if (row.genes && row.genes.length > 0) {
+            <span>
+              @for (gene of getSummaryRowGenes(termAnnotation, idx); track gene; let lastGene = $last) {
+                <span>
+                  <app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>@if (!lastGene) {
+                  <span>, </span>
+                }
+              </span>
+            }
           </span>
-          <span *ngIf="row.genotypes && row.genotypes.length > 0">
-            <span *ngFor="let genotype of getSummaryRowGenotypes(termAnnotation, idx); let lastGenotype = last">
-              <app-genotype-link class="app-link" [genotype]="genotype"></app-genotype-link><span *ngIf="!lastGenotype">, &nbsp;</span>
+        }
+        @if (row.genotypes && row.genotypes.length > 0) {
+          <span>
+            @for (genotype of getSummaryRowGenotypes(termAnnotation, idx); track genotype; let lastGenotype = $last) {
+              <span>
+                <app-genotype-link class="app-link" [genotype]="genotype"></app-genotype-link>@if (!lastGenotype) {
+                <span>, &nbsp;</span>
+              }
             </span>
-          </span>
-          <div *ngIf="!allOfSummaryRowVisible(termAnnotation, idx)" class="show-all-summary-row">
-            <a (click)="showAllOfSummaryRow(termAnnotation, idx)">{{showAllSummaryRowLinkText(termAnnotation, idx)}}</a>
-          </div>
-          <app-extension-display *ngIf="row.extension" [extension]="row.extension"
-                                 [annotationTypeName]="annotationTypeName"
-                                 [geneShort]="row.genes[0] || geneDetails"></app-extension-display
->
-        </td>
-      </tr>
+          }
+        </span>
+      }
+      @if (!allOfSummaryRowVisible(termAnnotation, idx)) {
+        <div class="show-all-summary-row">
+          <a (click)="showAllOfSummaryRow(termAnnotation, idx)">{{showAllSummaryRowLinkText(termAnnotation, idx)}}</a>
+        </div>
+      }
+      @if (row.extension) {
+        <app-extension-display [extension]="row.extension"
+          [annotationTypeName]="annotationTypeName"
+          [geneShort]="row.genes[0] || geneDetails"></app-extension-display
+          >
+        }
+      </td>
+    </tr>
+  }
+</tbody>
+}
 
-    </tbody>
+</table>
 
-  </table>
-
-  <span class="no-annotations" *ngIf="filteredTable.length == 0">
+@if (filteredTable.length == 0) {
+  <span class="no-annotations">
     (No annotations after filtering)
   </span>
+}
 
-  <div class="annotation-table-ext-links" *ngIf="externalLinksConfig.length != 0">
+@if (externalLinksConfig.length != 0) {
+  <div class="annotation-table-ext-links">
     <app-annotation-table-ext-links [termIds]="allTermIds" [extLinksConfig]="externalLinksConfig">
     </app-annotation-table-ext-links>
   </div>
+}
 </div>

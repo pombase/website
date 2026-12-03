@@ -1,35 +1,43 @@
 <div class="holes-table">
 
-  <table *ngIf="displayNodes.length > 0" class="data-table">
-    <thead>
-      <tr>
-        <th>GO-CAM pathway</th>
-        <th>Missing activity</th>
-        <th>Process</th>
-        <th>Input / output</th>
-        <th>Occurs in</th>
-      </tr>
-    </thead>
-    <tr *ngFor="let displayNode of displayNodes">
-      <td>
-        <a routerLink="/gocam/pombase-view/docs/{{displayNode.modelId}}">{{displayNode.modelTitle}}</a>
-      </td>
-      <td>
-        {{displayNode.label}} (<a routerLink="/term/{{displayNode.node_id}}">{{displayNode.node_id}}</a>)
-      </td>
-      <td>
-        <span *ngIf="displayNode.part_of_process">
-          {{displayNode.part_of_process.label}} (<a routerLink="/term/{{displayNode.part_of_process.id}}">{{displayNode.part_of_process.id}}</a>)
-        </span>
-      </td>
-      <td>
-        {{displayNode.has_input}}  / {{displayNode.has_output}}
-      </td>
-      <td>
-        <div *ngFor="let occurs_in of displayNode.occurs_in">
-          {{occurs_in.label}} (<a routerLink="/term/{{occurs_in.id}}">{{occurs_in.id}}</a>)
-        </div>
-      </td>
-    </tr>
-  </table>
+  @if (displayNodes.length > 0) {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>GO-CAM pathway</th>
+          <th>Missing activity</th>
+          <th>Process</th>
+          <th>Input / output</th>
+          <th>Occurs in</th>
+        </tr>
+      </thead>
+      @for (displayNode of displayNodes; track displayNode) {
+        <tr>
+          <td>
+            <a routerLink="/gocam/pombase-view/docs/{{displayNode.modelId}}">{{displayNode.modelTitle}}</a>
+          </td>
+          <td>
+            {{displayNode.label}} (<a routerLink="/term/{{displayNode.node_id}}">{{displayNode.node_id}}</a>)
+          </td>
+          <td>
+            @if (displayNode.part_of_process) {
+              <span>
+                {{displayNode.part_of_process.label}} (<a routerLink="/term/{{displayNode.part_of_process.id}}">{{displayNode.part_of_process.id}}</a>)
+              </span>
+            }
+          </td>
+          <td>
+            {{displayNode.has_input}}  / {{displayNode.has_output}}
+          </td>
+          <td>
+            @for (occurs_in of displayNode.occurs_in; track occurs_in) {
+              <div>
+                {{occurs_in.label}} (<a routerLink="/term/{{occurs_in.id}}">{{occurs_in.id}}</a>)
+              </div>
+            }
+          </td>
+        </tr>
+      }
+    </table>
+  }
 </div>

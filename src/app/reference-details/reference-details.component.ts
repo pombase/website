@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Inject } from '@angular/core';
+import { Component, OnInit, Input, Inject, DOCUMENT } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -10,7 +10,7 @@ import { Util } from '../shared/util';
 import { ReferenceDetails, PombaseAPIService, APIError, AnnotationCurator } from '../pombase-api.service';
 import { DeployConfigService } from '../deploy-config.service';
 import { PageScrollService } from 'ngx-page-scroll-core';
-import { DOCUMENT } from '@angular/common';
+
 import { MenuItem } from '../types';
 @Component({
     selector: 'app-reference-details',

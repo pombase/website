@@ -1,34 +1,46 @@
 <div class="modal-content">
   <div class="modal-header">
-    <h4 *ngIf="showInternalDetails" class="modal-title pull-left">Internal query details</h4>
-    <h4 *ngIf="!showInternalDetails" class="modal-title pull-left">Query details</h4>
+    @if (showInternalDetails) {
+      <h4 class="modal-title pull-left">Internal query details</h4>
+    }
+    @if (!showInternalDetails) {
+      <h4 class="modal-title pull-left">Query details</h4>
+    }
     <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
       <span aria-hidden="true">&times;</span>
     </button>
   </div>
-  <div *ngIf="query" class="modal-body">
-    <div class="query-name" *ngIf="query.getQueryName()">
-      <h5>Name:</h5>
-      <div class="detail-div">
-        {{query.getQueryName()}}
-      </div>
+  @if (query) {
+    <div class="modal-body">
+      @if (query.getQueryName()) {
+        <div class="query-name">
+          <h5>Name:</h5>
+          <div class="detail-div">
+            {{query.getQueryName()}}
+          </div>
+        </div>
+      }
+      @if (showInternalDetails) {
+        <div>
+          <h5>Internal JSON representation:</h5>
+          <div class="detail-div">
+            {{query.toPostJSON()}}
+          </div>
+        </div>
+      }
+      @if (!showInternalDetails) {
+        <div class="query-structure">
+          <h5>Structure:</h5>
+          <div class="detail-div">
+            <app-gene-query-structure [node]="query.getTopNode()" (gotoResults)="gotoResults($event)"></app-gene-query-structure>
+          </div>
+        </div>
+      }
     </div>
-    <div *ngIf="showInternalDetails">
-      <h5>Internal JSON representation:</h5>
-      <div class="detail-div">
-        {{query.toPostJSON()}}
-      </div>
-    </div>
-    <div *ngIf="!showInternalDetails" class="query-structure">
-      <h5>Structure:</h5>
-      <div class="detail-div">
-        <app-gene-query-structure [node]="query.getTopNode()" (gotoResults)="gotoResults($event)"></app-gene-query-structure>
-      </div>
-    </div>
-  </div>
+  }
   <div class="modal-footer">
     <button type="button" class="btn btn-default"
-            title="Close dialog"
-            (click)="bsModalRef.hide()">Close</button>
+      title="Close dialog"
+    (click)="bsModalRef.hide()">Close</button>
   </div>
 </div>

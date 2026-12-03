@@ -1,2 +1,4 @@
-<app-reference-short-list *ngIf="recentCommunityCurationPubs"
-                          [references]="recentCommunityCurationPubs"></app-reference-short-list>
+@if (recentCommunityCurationPubs) {
+  <app-reference-short-list
+  [references]="recentCommunityCurationPubs"></app-reference-short-list>
+}

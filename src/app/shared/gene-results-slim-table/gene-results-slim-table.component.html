@@ -1,71 +1,95 @@
 <div>
-  <div class="loading" *ngIf="resultTable.length == 0">
-    Loading ...
-  </div>
-  <div *ngIf="resultTable.length != 0">
-    <div class="description">
-{{slimConfig.slim_results_description}}
+  @if (resultTable.length == 0) {
+    <div class="loading">
+      Loading ...
     </div>
-    <div class="subset-table">
-      <h4>Terms and genes</h4>
-      <table class="subset-table">
-        <thead>
-          <th>
-            <a *ngIf="sortColumnName != 'name'" (click)="setSortColumn('name')" title="Click to sort by name">
-              Name <img title="Click to sort by name" src="assets/sort_both.svg">
-            </a>
-            <span *ngIf="sortColumnName == 'name'" title="Sorted by name">
-              Name <img title="Sorted by name" src="assets/sort_up.svg">
-            </span>
-          </th>
-          <th>Term</th>
-          <th>
-            <a *ngIf="sortColumnName != 'gene_count'" (click)="setSortColumn('gene_count')" title="Click to sort by gene count">
-              Genes <img title="Click to sort by gene count" src="assets/sort_both.svg">
-            </a>
-            <span *ngIf="sortColumnName == 'gene_count'" title="Sorted by gene count">
-              Genes <img title="Sorted by gene count" src="assets/sort_up.svg">
-            </span>
-          </th>
-        </thead>
-        <tbody>
-          <tr *ngFor="let row of resultTable">
-            <td class="term-name">{{row.termName}}</td>
-            <td class="term-id">
-              <a routerLink="/term/{{row.termId}}"
-                 title='Click to visit term page for "{{row.termName}}"'>{{row.termId}}</a>
-            </td>
-            <td class="count">
-              <a *ngIf="row.geneUniquenames.length != 0"
-                 title='Click to view gene{{row.geneUniquenames.length == 1 ? "" : "s"}} from the query annotated with "{{row.termName}}"'
-                 (click)="gotoGenesOfTerm(row.termName, row.termId)">{{row.geneUniquenames.length}}</a>
-              <span *ngIf="row.geneUniquenames.length == 0">0</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-  </div>
-  <div *ngIf="countsReady" class="summary">
-    <h4>Summary</h4>
-    <div class="summary-content">
-    <ul>
-    <li>
-      Total slimmed gene products (protein and ncRNA): {{slimmedGenes.size}}
-    </li>
-    <li>
-      Protein coding genes not covered by the slim:
-      <a *ngIf="unslimmedGenes.size != 0" (click)="gotoUnslimmedGenes()">{{unslimmedGenes.size}}</a>
-      <span *ngIf="unslimmedGenes.size == 0">0</span>
-    </li>
-    </ul>
+  }
+  @if (resultTable.length != 0) {
+    <div>
+      <div class="description">
+        {{slimConfig.slim_results_description}}
+      </div>
+      <div class="subset-table">
+        <h4>Terms and genes</h4>
+        <table class="subset-table">
+          <thead>
+            <th>
+              @if (sortColumnName != 'name') {
+                <a (click)="setSortColumn('name')" title="Click to sort by name">
+                  Name <img title="Click to sort by name" src="assets/sort_both.svg">
+                </a>
+              }
+              @if (sortColumnName == 'name') {
+                <span title="Sorted by name">
+                  Name <img title="Sorted by name" src="assets/sort_up.svg">
+                </span>
+              }
+            </th>
+            <th>Term</th>
+            <th>
+              @if (sortColumnName != 'gene_count') {
+                <a (click)="setSortColumn('gene_count')" title="Click to sort by gene count">
+                  Genes <img title="Click to sort by gene count" src="assets/sort_both.svg">
+                </a>
+              }
+              @if (sortColumnName == 'gene_count') {
+                <span title="Sorted by gene count">
+                  Genes <img title="Sorted by gene count" src="assets/sort_up.svg">
+                </span>
+              }
+            </th>
+          </thead>
+          <tbody>
+            @for (row of resultTable; track row) {
+              <tr>
+                <td class="term-name">{{row.termName}}</td>
+                <td class="term-id">
+                  <a routerLink="/term/{{row.termId}}"
+                  title='Click to visit term page for "{{row.termName}}"'>{{row.termId}}</a>
+                </td>
+                <td class="count">
+                  @if (row.geneUniquenames.length != 0) {
+                    <a
+                      title='Click to view gene{{row.geneUniquenames.length == 1 ? "" : "s"}} from the query annotated with "{{row.termName}}"'
+                    (click)="gotoGenesOfTerm(row.termName, row.termId)">{{row.geneUniquenames.length}}</a>
+                  }
+                  @if (row.geneUniquenames.length == 0) {
+                    <span>0</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (countsReady) {
+        <div class="summary">
+          <h4>Summary</h4>
+          <div class="summary-content">
+            <ul>
+              <li>
+                Total slimmed gene products (protein and ncRNA): {{slimmedGenes.size}}
+              </li>
+              <li>
+                Protein coding genes not covered by the slim:
+                @if (unslimmedGenes.size != 0) {
+                  <a (click)="gotoUnslimmedGenes()">{{unslimmedGenes.size}}</a>
+                }
+                @if (unslimmedGenes.size == 0) {
+                  <span>0</span>
+                }
+              </li>
+            </ul>
+          </div>
+          <div class="summary-content">
+            <ul>
+              <li>
+                See <a routerLink="{{slimConfig.full_slim_path}}">full {{slimConfig.slim_display_name}} set</a> for more information
+              </li>
+            </ul>
+          </div>
+        </div>
+      }
     </div>
-    <div class="summary-content">
-      <ul>
-        <li>
-          See <a routerLink="{{slimConfig.full_slim_path}}">full {{slimConfig.slim_display_name}} set</a> for more information
-        </li>
-      </ul>
-    </div>
-  </div>
- </div>
+  }
 </div>

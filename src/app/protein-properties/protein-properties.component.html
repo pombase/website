@@ -1,16 +1,24 @@
 <table class="protein-properties">
-  <thead *ngIf="proteinDisplayDetails.length > 1">
-    <th>
-    </th>
-    <th *ngFor="let proteinDetails of proteinDisplayDetails">
-      {{proteinDetails.transcript_uniquename}}
-    </th>
-  </thead>
-  <tr *ngFor="let propName of propNames">
-    <td class="prop-name">{{getPropDisplayName(propName)}}</td>
-    <td class="prop-value" *ngFor="let proteinDetails of proteinDisplayDetails">
-      {{getProteinDisplayDetails(proteinDetails, propName)}}
-    </td>
-  </tr>
+  @if (proteinDisplayDetails.length > 1) {
+    <thead>
+      <th>
+      </th>
+      @for (proteinDetails of proteinDisplayDetails; track proteinDetails) {
+        <th>
+          {{proteinDetails.transcript_uniquename}}
+        </th>
+      }
+    </thead>
+  }
+  @for (propName of propNames; track propName) {
+    <tr>
+      <td class="prop-name">{{getPropDisplayName(propName)}}</td>
+      @for (proteinDetails of proteinDisplayDetails; track proteinDetails) {
+        <td class="prop-value">
+          {{getProteinDisplayDetails(proteinDetails, propName)}}
+        </td>
+      }
+    </tr>
+  }
 </table>
 

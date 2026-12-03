@@ -1,73 +1,93 @@
-<fieldset *ngIf="currentComplex || annotationTable.length > 0" class="annotation-table">
-  <legend>
-    Protein complexes
-  </legend>
-
-  <div *ngIf="annotationTable.length > 0" class="annotations">
-    <div class="annotation-sub-table-name">
-Gene Ontology associations
-    </div>
-
-    <app-annotation-sub-table
-      [annotationTypeName]="complexTermId"
-      [scope]="'gene'"
-      [hideColumns]="['gene']"
-      [geneDetails]="geneDetails"
-      [featureInFirstColumn]="false"
-      [annotationTable]="annotationTable">
-    </app-annotation-sub-table>
-    <div class="gap" *ngIf="currentComplex"></div>
-  </div>
-
-  <div class="complex-widget-container" *ngIf="currentComplex">
-  <div class="complex-select">
-
-    <div class="complex-info">
-      Imported from <a href="{{complexPortalUrl(currentComplex.complex_id)}}">Complex Portal</a>:
-    </div>
-
-  <div *ngIf="complexes.length > 1">
-    Select a complex containing {{geneDetails.name || geneDetails.uniquename}}:
-    <select title="Select a complex" [(ngModel)]="currentComplex"
-            (change)="complexChanged()">
-      <option *ngFor = "let complex of complexes" [ngValue]="complex">
-        {{complex.complex_id}} <span *ngIf="complex.complex_name">{{complex.complex_name}}</span>
-      </option>
-    </select>
-  </div>
-
-  <div *ngIf="complexes.length == 1">
-    {{geneDetails.name || geneDetails.uniquename}} is a part of
-    <span class="complex-name" *ngIf="currentComplex.complex_name">{{currentComplex.complex_name}}</span>
-    <span *ngIf="!currentComplex.complex_name">"protein complex"</span>
-    {{currentComplex.complex_id}}
-  </div>
-  </div>
-
-  <div class="flex-container">
-  <div class="complex-container">
-    <div class="complex-view-frame">
-      <iframe [src]="getIFrameURL(currentComplex.complex_id)" frameborder="0" scrolling="no"
+@if (currentComplex || annotationTable.length > 0) {
+  <fieldset class="annotation-table">
+    <legend>
+      Protein complexes
+    </legend>
+    @if (annotationTable.length > 0) {
+      <div class="annotations">
+        <div class="annotation-sub-table-name">
+          Gene Ontology associations
+        </div>
+        <app-annotation-sub-table
+          [annotationTypeName]="complexTermId"
+          [scope]="'gene'"
+          [hideColumns]="['gene']"
+          [geneDetails]="geneDetails"
+          [featureInFirstColumn]="false"
+          [annotationTable]="annotationTable">
+        </app-annotation-sub-table>
+        @if (currentComplex) {
+          <div class="gap"></div>
+        }
+      </div>
+    }
+    @if (currentComplex) {
+      <div class="complex-widget-container">
+        <div class="complex-select">
+          <div class="complex-info">
+            Imported from <a href="{{complexPortalUrl(currentComplex.complex_id)}}">Complex Portal</a>:
+          </div>
+          @if (complexes.length > 1) {
+            <div>
+              Select a complex containing {{geneDetails.name || geneDetails.uniquename}}:
+              <select title="Select a complex" [(ngModel)]="currentComplex"
+                (change)="complexChanged()">
+                @for (complex of complexes; track complex) {
+                  <option [ngValue]="complex">
+                    {{complex.complex_id}} @if (complex.complex_name) {
+                    <span>{{complex.complex_name}}</span>
+                  }
+                </option>
+              }
+            </select>
+          </div>
+        }
+        @if (complexes.length == 1) {
+          <div>
+            {{geneDetails.name || geneDetails.uniquename}} is a part of
+            @if (currentComplex.complex_name) {
+              <span class="complex-name">{{currentComplex.complex_name}}</span>
+            }
+            @if (!currentComplex.complex_name) {
+              <span>"protein complex"</span>
+            }
+            {{currentComplex.complex_id}}
+          </div>
+        }
+      </div>
+      <div class="flex-container">
+        <div class="complex-container">
+          <div class="complex-view-frame">
+            <iframe [src]="getIFrameURL(currentComplex.complex_id)" frameborder="0" scrolling="no"
               id="complex-viewer" class="embedded-complex-viewer" #complexvieweriframe>
-      </iframe>
-    </div>
-  </div>
-
-  <div *ngIf="currentGenes.length > 0" class="complex-members">
-    Complex members:
-    <div class="member-list">
-      <div class="member" *ngFor = "let gene of currentGenes">
-        <span *ngIf="gene.uniquename == geneDetails.uniquename" title="Current gene">
-          {{gene.name || gene.uniquename}}
-        </span>
-        <a *ngIf="gene.uniquename != geneDetails.uniquename"
-           title="Visit gene page for {{gene.name || gene.uniquename}}: {{gene.product || ''}}"
-           routerLink="/gene/{{gene.uniquename}}">
-          {{gene.name || gene.uniquename}}
-        </a>
+            </iframe>
+          </div>
+        </div>
+        @if (currentGenes.length > 0) {
+          <div class="complex-members">
+            Complex members:
+            <div class="member-list">
+              @for (gene of currentGenes; track gene) {
+                <div class="member">
+                  @if (gene.uniquename == geneDetails.uniquename) {
+                    <span title="Current gene">
+                      {{gene.name || gene.uniquename}}
+                    </span>
+                  }
+                  @if (gene.uniquename != geneDetails.uniquename) {
+                    <a
+                      title="Visit gene page for {{gene.name || gene.uniquename}}: {{gene.product || ''}}"
+                      routerLink="/gene/{{gene.uniquename}}">
+                      {{gene.name || gene.uniquename}}
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
       </div>
     </div>
-  </div>
-  </div>
-  </div>
+  }
 </fieldset>
+}

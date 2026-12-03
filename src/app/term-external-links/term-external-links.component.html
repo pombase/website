@@ -1,10 +1,16 @@
 <span class="external-links">
-  <span class="ext-links-title" *ngIf="linkConfigKeys.length > 0">External links:</span>
-  <span *ngFor="let configKey of linkConfigKeys; let lastConf = last">
-    <app-external-link [identifier]="termIdForLink"
-                       [linkText]="configKey"
-                       [linkConfigKey]="configKey">
-    </app-external-link>
-    <span class="link-sep" *ngIf="!lastConf">|</span>
-  </span>
+  @if (linkConfigKeys.length > 0) {
+    <span class="ext-links-title">External links:</span>
+  }
+  @for (configKey of linkConfigKeys; track configKey; let lastConf = $last) {
+    <span>
+      <app-external-link [identifier]="termIdForLink"
+        [linkText]="configKey"
+        [linkConfigKey]="configKey">
+      </app-external-link>
+      @if (!lastConf) {
+        <span class="link-sep">|</span>
+      }
+    </span>
+  }
 </span>

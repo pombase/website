@@ -1,54 +1,66 @@
-<div *ngIf="geneDetails">
-
-<!--  <a routerLink="/gene/{{geneDetails.uniquename}}">&lt;- Back to gene page</a> -->
-
-  <div class="header details-page-name-and-id">
-    <span>
-    <span class="details-page-name-and-id-prefix">Protein features: </span>
-
-    <a routerLink="/gene/{{geneDetails.uniquename}}">
-      <span *ngIf="geneDetails.name">
-        <span class="name-id"><span class="name-id-highlight">{{geneDetails.name}}</span> / {{geneDetails.uniquename}}</span>
+@if (geneDetails) {
+  <div>
+    <!--  <a routerLink="/gene/{{geneDetails.uniquename}}">&lt;- Back to gene page</a> -->
+    <div class="header details-page-name-and-id">
+      <span>
+        <span class="details-page-name-and-id-prefix">Protein features: </span>
+        <a routerLink="/gene/{{geneDetails.uniquename}}">
+          @if (geneDetails.name) {
+            <span>
+              <span class="name-id"><span class="name-id-highlight">{{geneDetails.name}}</span> / {{geneDetails.uniquename}}</span>
+            </span>
+          }
+          @if (!geneDetails.name) {
+            <span class="gene-name">
+              <span class="name-id">{{geneDetails.uniquename}}</span>
+            </span>
+          }
+        </a>
       </span>
-      <span class="gene-name" *ngIf="!geneDetails.name">
-        <span class="name-id">{{geneDetails.uniquename}}</span>
+      <span class="help-link">
+        <app-help-link [route]="'/documentation/gene-page-protein-features-widget'"
+          [title]="'Click to view documentation for the protein feature viewer'">
+          Documentation ...
+        </app-help-link>
       </span>
-    </a>
-    </span>
-
-    <span class="help-link">
-      <app-help-link [route]="'/documentation/gene-page-protein-features-widget'"
-                     [title]="'Click to view documentation for the protein feature viewer'">
-        Documentation ...
-      </app-help-link>
-    </span>
-
-  </div>
-
-  <div class="table-toggle" *ngIf="!deployConfigService.productionMode()">
-    <a *ngIf="!featureTableVisible" (click)="featureTableVisible = true">
-      Show as table
-    </a>
-    <a *ngIf="featureTableVisible" (click)="featureTableVisible = false">
-      Return to diagram
-    </a>
-  </div>
-
-  <div *ngIf="!featureTableVisible">
-  <div *ngIf="getIFrameURL()">
-    <div *ngFor="let gene of [geneDetails]">
-    <iframe [src]="getIFrameURL()"
-            frameborder="0" scrolling="no" onload="resizeIframe(this, 400)"
-            id="protein-feature-viewer-full"
-            class="full-protein-viewer" #proteinfeaturesiframe>
-    </iframe>
     </div>
+    @if (!deployConfigService.productionMode()) {
+      <div class="table-toggle">
+        @if (!featureTableVisible) {
+          <a (click)="featureTableVisible = true">
+            Show as table
+          </a>
+        }
+        @if (featureTableVisible) {
+          <a (click)="featureTableVisible = false">
+            Return to diagram
+          </a>
+        }
+      </div>
+    }
+    @if (!featureTableVisible) {
+      <div>
+        @if (getIFrameURL()) {
+          <div>
+            @for (gene of [geneDetails]; track gene) {
+              <div>
+                <iframe [src]="getIFrameURL()"
+                  frameborder="0" scrolling="no" onload="resizeIframe(this, 400)"
+                  id="protein-feature-viewer-full"
+                  class="full-protein-viewer" #proteinfeaturesiframe>
+                </iframe>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+    @if (featureTableVisible && !deployConfigService.productionMode()) {
+      <div class="feature-table"
+        >
+        <app-protein-feature-table [geneDetails]="geneDetails">
+        </app-protein-feature-table>
+      </div>
+    }
   </div>
-  </div>
-
-  <div class="feature-table"
-       *ngIf="featureTableVisible && !deployConfigService.productionMode()">
-    <app-protein-feature-table [geneDetails]="geneDetails">
-    </app-protein-feature-table>
-  </div>
-</div>
+}

@@ -1,12 +1,18 @@
 <div class="gene-neighbourhood">
   <div class="gene-neighbourhood-inner">
-    <span class="gene-neighbourhood-genes" *ngFor="let gene of neighbourhood">
-      <app-gene-link *ngIf="gene.uniquename != focusGeneUniquename"
-                     [long]="false" [gene]="gene"></app-gene-link>
-      <span class="gene-neighbourhood-focus-gene"
-            *ngIf="gene.uniquename == focusGeneUniquename">
-        {{focusGeneName || focusGeneUniquename}}
+    @for (gene of neighbourhood; track gene) {
+      <span class="gene-neighbourhood-genes">
+        @if (gene.uniquename != focusGeneUniquename) {
+          <app-gene-link
+          [long]="false" [gene]="gene"></app-gene-link>
+        }
+        @if (gene.uniquename == focusGeneUniquename) {
+          <span class="gene-neighbourhood-focus-gene"
+            >
+            {{focusGeneName || focusGeneUniquename}}
+          </span>
+        }
       </span>
-    </span>
+    }
   </div>
 </div>

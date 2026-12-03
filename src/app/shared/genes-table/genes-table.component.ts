@@ -84,8 +84,6 @@ export class GenesTableComponent implements OnInit {
   maxGeneExpressionPlotGenes = this.geneExConfig.max_gene_ex_plot_genes;
   maxMegaModelCoverageGenes = this.gocamConfig.max_genes_mega_model_coverage;
 
-  intermineConfig = getAppConfig().intermine;
-
   gocamModelCount = 0;
 
   queryResultCache: { [key:string]: Promise<string> } = {};
@@ -223,23 +221,6 @@ export class GenesTableComponent implements OnInit {
       class: 'modal-lg',
     };
     this.downloadModalRef = this.modalService.show(GenesDownloadDialogComponent, config);
-  }
-
-  interMineButtonVisible(): boolean {
-    return this.displayGenes.length > 0 && !!this.intermineConfig;
-  }
-
-  sendToInterMine(): void {
-    if (this.interMineButtonVisible()) {
-      const form = this.interMineSendForm;
-      const idsInput = this.interMineExtIDsInput;
-
-      const geneUniquenames = this.displayGenes.map(gene => gene.uniquename);
-
-      idsInput.nativeElement.value = geneUniquenames.join(',');
-
-      form.nativeElement.submit();
-    }
   }
 
   selectionInProgress() {
@@ -569,6 +550,6 @@ export class GenesTableComponent implements OnInit {
 
   ngOnDestroy(): void {
     this.columnsSubscription.unsubscribe();
- 
+
   }
 }

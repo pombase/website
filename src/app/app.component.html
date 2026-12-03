@@ -7,9 +7,11 @@
           <a routerLink="/" routerLinkActive="active" title="{{siteName}} home">
             <img src="assets/{{logoFileName}}" alt="{{siteName}} home" />
           </a>
-          <span *ngIf="!deployConfigService.productionMode()" class="dev-mode-notice">
-            DEV/TEST SERVER
-          </span>
+          @if (!deployConfigService.productionMode()) {
+            <span class="dev-mode-notice">
+              DEV/TEST SERVER
+            </span>
+          }
         </div>
       </div>
       <div id="header-search-box">
@@ -20,29 +22,33 @@
     <app-main-nav-bar></app-main-nav-bar>
   </div>
 
-<app-stats-ribbon class="stats-ribbon"></app-stats-ribbon>
+  <app-stats-ribbon class="stats-ribbon"></app-stats-ribbon>
 
-<div id="content">
+  <div id="content">
 
-<router-outlet></router-outlet>
+    <router-outlet></router-outlet>
 
-</div>
+  </div>
 
-<div id="footer">
-  <span class="footer-line" [innerHTML]="getFundersHtml()">
-  </span>
-  <span *ngIf="showElixirAndGbcMessage" class="footer-line">
-    {{siteName}} is <a href="https://globalbiodata.org/scientific-activities/global-core-biodata-resources/">Global Core Biodata Resource</a>
-    and an <a href="https://elixiruknode.org/services/">ELIXIR-UK Node Service</a>
-  </span>
-</div>
+  <div id="footer">
+    <span class="footer-line" [innerHTML]="getFundersHtml()">
+    </span>
+    @if (showElixirAndGbcMessage) {
+      <span class="footer-line">
+        {{siteName}} is <a href="https://globalbiodata.org/scientific-activities/global-core-biodata-resources/">Global Core Biodata Resource</a>
+        and an <a href="https://elixiruknode.org/services/">ELIXIR-UK Node Service</a>
+      </span>
+    }
+  </div>
 
-<div id="footer-logos">
-  <a *ngFor="let conf of getLogoConfig()"
-     href="{{conf.url}}">
-    <img loading="lazy" src="assets/{{conf.image}}" alt="{{conf.alt_text}}"/>
-  </a>
-</div>
+  <div id="footer-logos">
+    @for (conf of getLogoConfig(); track conf) {
+      <a
+        href="{{conf.url}}">
+        <img loading="lazy" src="assets/{{conf.image}}" alt="{{conf.alt_text}}"/>
+      </a>
+    }
+  </div>
 
 </div>
 <!-- <cookie-law>This site uses cookies</cookie-law> -->

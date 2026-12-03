@@ -1,12 +1,20 @@
 <ng-template #searchBoxTemplate let-model="item" let-index="index">
   <div class="search-box-contents">
-  <span *ngIf="model.name"><strong>{{model.name}}</strong> ({{model.uniquename}})</span>
-  <span *ngIf="!model.name"><strong>{{model.uniquename}}</strong></span>
-    <div *ngIf="model.otherDetails" class="match-extra">
-      <div *ngFor="let detail of model.otherDetails">
-        <span class="completion-match-detail" [innerHTML]="detail"></span>
+    @if (model.name) {
+      <span><strong>{{model.name}}</strong> ({{model.uniquename}})</span>
+    }
+    @if (!model.name) {
+      <span><strong>{{model.uniquename}}</strong></span>
+    }
+    @if (model.otherDetails) {
+      <div class="match-extra">
+        @for (detail of model.otherDetails; track detail) {
+          <div>
+            <span class="completion-match-detail" [innerHTML]="detail"></span>
+          </div>
+        }
       </div>
-    </div>
+    }
   </div>
 </ng-template>
 
@@ -21,10 +29,14 @@
   </div>
 </ng-template>
 
-<span *ngIf="searchSummaries.length == 0 && !geneSummariesFailed" class="data-loading-message">Loading ...</span>
-<span *ngIf="searchSummaries.length == 0 && geneSummariesFailed" class="data-loading-message data-loading-error">
-  Search box initialisation failed - try reloading
-</span>
+@if (searchSummaries.length == 0 && !geneSummariesFailed) {
+  <span class="data-loading-message">Loading ...</span>
+}
+@if (searchSummaries.length == 0 && geneSummariesFailed) {
+  <span class="data-loading-message data-loading-error">
+    Search box initialisation failed - try reloading
+  </span>
+}
 
 <span [class]="{'front-corner-mode': isGhostBox()}">
 <input #searchBox
@@ -46,25 +58,34 @@
        (focus)="onFocus()" (blur)="onBlur()"
        class="form-control search-box">
 
-<span *ngIf="isInitialised()" class="search-help">
-    <img [popover]="searchHelpPopover"
-         triggers="mouseenter:mouseleave" placement="right"
-         container="body"
-         src="/assets/info_icon.svg">
-</span>
+  @if (isInitialised()) {
+    <span class="search-help">
+      <img [popover]="searchHelpPopover"
+        triggers="mouseenter:mouseleave" placement="right"
+        container="body"
+        src="/assets/info_icon.svg">
+      </span>
+    }
 
-<span class="search-info search-info-corner"
-      *ngIf="frontPageMode != 'front-big'"
-      [style.visibility]="noMatches() ? 'visible' : 'hidden'">
-  No matches
-</span>
+    @if (frontPageMode != 'front-big') {
+      <span class="search-info search-info-corner"
+        [style.visibility]="noMatches() ? 'visible' : 'hidden'">
+      No matches
+    </span>
+  }
 
-<div class="front-page-info" *ngIf="frontPageMode == 'front-big'">
-  <div class="search-info" *ngIf="noMatches()">
-No matches
-  </div>
-  <div class="examples" *ngIf="!noMatches() && fieldValue.length == 0">
-    <span class="example-header">Examples</span>: {{searchBoxExamples}}
-  </div>
-</div>
+  @if (frontPageMode == 'front-big') {
+    <div class="front-page-info">
+      @if (noMatches()) {
+        <div class="search-info">
+          No matches
+        </div>
+      }
+      @if (!noMatches() && fieldValue.length == 0) {
+        <div class="examples">
+          <span class="example-header">Examples</span>: {{searchBoxExamples}}
+        </div>
+      }
+    </div>
+  }
 </span>

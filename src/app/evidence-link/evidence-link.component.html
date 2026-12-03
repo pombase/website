@@ -1,26 +1,42 @@
 <ng-template #evidencePopover>
   <div>Evidence: {{title}}</div>
-  <div class="link-hint" *ngIf="link">(click to view evidence code description)</div>
-  <div class="assigned-details" *ngIf="assignedBy || assignedDate">
-    <span class="assigned-by" *ngIf="assignedBy">Assigned by: {{assignedBy}}</span>
-    <span class="assigned-date" *ngIf="assignedDate">{{assignedDate}}</span>
-  </div>
-  <div class="source-details" *ngIf="isDevMode() && curationSession">
-    Curation session: {{curationSession}}
-  </div>
-  <div class="source-details" *ngIf="isDevMode() && sourceFile">
-    Source file: {{sourceFile}}
-  </div>
+  @if (link) {
+    <div class="link-hint">(click to view evidence code description)</div>
+  }
+  @if (assignedBy || assignedDate) {
+    <div class="assigned-details">
+      @if (assignedBy) {
+        <span class="assigned-by">Assigned by: {{assignedBy}}</span>
+      }
+      @if (assignedDate) {
+        <span class="assigned-date">{{assignedDate}}</span>
+      }
+    </div>
+  }
+  @if (isDevMode() && curationSession) {
+    <div class="source-details">
+      Curation session: {{curationSession}}
+    </div>
+  }
+  @if (isDevMode() && sourceFile) {
+    <div class="source-details">
+      Source file: {{sourceFile}}
+    </div>
+  }
 </ng-template>
 <span [popover]="evidencePopover"
-      triggers="mouseenter:mouseleave"
-      placement="bottom" container="body">
-  <span *ngIf="link">
-    <a [attr.href]="link">
+  triggers="mouseenter:mouseleave"
+  placement="bottom" container="body">
+  @if (link) {
+    <span>
+      <a [attr.href]="link">
+        {{displayName}}
+      </a>
+    </span>
+  }
+  @if (!link) {
+    <span>
       {{displayName}}
-    </a>
-  </span>
-  <span *ngIf="!link">
-    {{displayName}}
-  </span>
+    </span>
+  }
 </span>

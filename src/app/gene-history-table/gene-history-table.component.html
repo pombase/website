@@ -28,34 +28,48 @@
     </thead>
 
     <tbody>
-      <tr *ngFor="let entry of processedHistory">
-        <td>
-          {{entry.date}}
-        </td>
-        <td>
-          {{entry.previous_coords}}
-        </td>
-        <td>
-          <span *ngFor="let referenceParts of entry.processedReferences">
-            <span *ngFor="let ref of referenceParts">
-              <span *ngIf="ref.text">
-                {{ref.text}}
+      @for (entry of processedHistory; track entry) {
+        <tr>
+          <td>
+            {{entry.date}}
+          </td>
+          <td>
+            {{entry.previous_coords}}
+          </td>
+          <td>
+            @for (referenceParts of entry.processedReferences; track referenceParts) {
+              <span>
+                @for (ref of referenceParts; track ref) {
+                  <span>
+                    @if (ref.text) {
+                      <span>
+                        {{ref.text}}
+                      </span>
+                    }
+                    @if (ref.referenceUniquename) {
+                      <span>
+                        <a routerLink="/reference/{{ref.referenceUniquename}}">{{ref.referenceUniquename}}</a>
+                      </span>
+                    }
+                  </span>
+                }
               </span>
-              <span *ngIf="ref.referenceUniquename">
-                <a routerLink="/reference/{{ref.referenceUniquename}}">{{ref.referenceUniquename}}</a>
-              </span>
-            </span>
-          </span>
-        </td>
-        <td>
-          <span *ngIf="entry.comments">{{entry.comments}}</span>
-        </td>
-        <td>
-          <a *ngIf="entry.genome_snapshot_link"
-             title="The most recent data file before this change"
-             href="{{entry.genome_snapshot_link}}">{{genomeSnapshotLabel(entry)}}</a>
-        </td>
-      </tr>
+            }
+          </td>
+          <td>
+            @if (entry.comments) {
+              <span>{{entry.comments}}</span>
+            }
+          </td>
+          <td>
+            @if (entry.genome_snapshot_link) {
+              <a
+                title="The most recent data file before this change"
+              href="{{entry.genome_snapshot_link}}">{{genomeSnapshotLabel(entry)}}</a>
+            }
+          </td>
+        </tr>
+      }
       <tr>
         <td>Now</td>
         <td>{{currentStructure()}}</td>

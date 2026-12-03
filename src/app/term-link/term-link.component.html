@@ -1,49 +1,63 @@
 <ng-template #termPopover>
   <div class="term-popover">
-    <div *ngIf="termSummary && cvDisplayName" class="term-cv"><span>{{cvDisplayName}}</span></div>
+    @if (termSummary && cvDisplayName) {
+      <div class="term-cv"><span>{{cvDisplayName}}</span></div>
+    }
 
     <div>
-      <span *ngIf="term.name" class="term-name">{{term.name}}</span>
+      @if (term.name) {
+        <span class="term-name">{{term.name}}</span>
+      }
       <span class="term-id">({{getDisplayTermId()}})</span>
     </div>
-    <div *ngIf="termSummary" class="term-definition">{{termSummary.definition}}</div>
+    @if (termSummary) {
+      <div class="term-definition">{{termSummary.definition}}</div>
+    }
 
-    <div *ngIf="hasReactions" class="term-reactions">
-      <app-reaction-view [viewType]="'reaction'" [termIdRefs]="termSummary!" [miniView]="true"></app-reaction-view>
-    </div>
+    @if (hasReactions) {
+      <div class="term-reactions">
+        <app-reaction-view [viewType]="'reaction'" [termIdRefs]="termSummary!" [miniView]="true"></app-reaction-view>
+      </div>
+    }
 
-    <div *ngIf="gocamCount == 1" class="term-gocams">
-      A GO-CAM pathway model is available for this process
-    </div>
+    @if (gocamCount == 1) {
+      <div class="term-gocams">
+        A GO-CAM pathway model is available for this process
+      </div>
+    }
 
-    <div *ngIf="gocamCount > 1" class="term-gocams">
-      GO-CAM pathway models are available for this process
-    </div>
+    @if (gocamCount > 1) {
+      <div class="term-gocams">
+        GO-CAM pathway models are available for this process
+      </div>
+    }
 
     <div class="link-hint">({{getLinkHint()}})</div>
   </div>
 </ng-template>
 
-<a #link="bs-popover"
-   *ngIf="!externalLink"
-   routerLink="/term/{{term.termid}}"
-   [popover]="termPopover"
-   (onShown)="shown()"
-   triggers=""
-   (mouseenter)="mouseEnter()"
-   (mouseleave)="mouseLeave()"
-   placement="bottom" container="body">
-  <span class="term-link"><ng-content></ng-content></span>
-</a>
+@if (!externalLink) {
+  <a #link="bs-popover"
+    routerLink="/term/{{term.termid}}"
+    [popover]="termPopover"
+    (onShown)="shown()"
+    triggers=""
+    (mouseenter)="mouseEnter()"
+    (mouseleave)="mouseLeave()"
+    placement="bottom" container="body">
+    <span class="term-link"><ng-content></ng-content></span>
+  </a>
+}
 
-<a #link="bs-popover"
-   *ngIf="externalLink"
-   href="{{externalLink}}"
-   [popover]="termPopover"
-   (onShown)="shown()"
-   triggers=""
-   (mouseenter)="mouseEnter()"
-   (mouseleave)="mouseLeave()"
-   placement="bottom" container="body">
-  <span class="term-link">{{term.name}}</span>
-</a>
+@if (externalLink) {
+  <a #link="bs-popover"
+    href="{{externalLink}}"
+    [popover]="termPopover"
+    (onShown)="shown()"
+    triggers=""
+    (mouseenter)="mouseEnter()"
+    (mouseleave)="mouseLeave()"
+    placement="bottom" container="body">
+    <span class="term-link">{{term.name}}</span>
+  </a>
+}

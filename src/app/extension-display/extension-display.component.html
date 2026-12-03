@@ -1,79 +1,143 @@
 <span class="extension-display">
-  <span class="extension-part" *ngFor="let extPart of displayExtension">
-    <span [class.extension-rel-name]="highlightRelations" title="{{relTitle(extPart)}}">{{extPart.relTypeName}}</span>
-    <span *ngFor="let range of extPart.extRange; let i = index">
-
-      <span *ngIf="range.term">
-        <app-term-link [term]="range.term">{{range.term.name}}</app-term-link>
-      </span>
-
-      <span *ngIf="range.summaryTerms">
-        <span class="summary-term-and-comma"><span *ngFor="let term of range.summaryTerms; let lastTerm = last"> <app-term-link [term]="term">{{term.name}}</app-term-link><span *ngIf="!lastTerm">,</span></span></span>
-      </span>
-
-      <span *ngIf="range.gene">
-        <app-gene-link class="app-link" [long]="false" [gene]="range.gene"></app-gene-link>
-      </span>
-
-      <span *ngIf="range.transcript">
-        <span *ngIf="range.transcript.gene">
-          <app-gene-link class="app-link" [long]="false" [gene]="range.transcript.gene"
-                         [displayString]="range.transcript.name || range.transcript.uniquename"></app-gene-link>
-          <span *ngIf="range.transcript.protein">(mRNA)</span>
-        </span>
-        <a *ngIf="!range.transcript.gene" routerLink="/gene/{{range.transcript.gene_uniquename}}">{{range.transcript.uniquename}}</a>
-      </span>
-
-      <span *ngIf="range.promoter">
-        <span *ngIf="range.promoter.gene">
-          promoter of <app-gene-link class="app-link" [long]="false" [gene]="range.promoter.gene"></app-gene-link>
-        </span>
-        <span *ngIf="range.promoter.displayName">
-          {{range.promoter.displayName}}
-        </span>
-      </span>
-
-      <span *ngIf="range.summary_residues">
-        <span *ngFor="let residue of range.summary_residues; let lastSumm = last">
-          <span [popover]="residueTitle(residue)" triggers="mouseenter:mouseleave"
-                container="body">{{displayResidue(extPart.relTypeName, residue)}}</span><span *ngIf="!lastSumm">, </span>
-        </span>
-      </span>
-
-      <span *ngIf="range.summaryGenes">
-        <span *ngFor="let summ of range.summaryGenes; let lastSumm = last">
-          <span class="summary-gene-and-comma"><span *ngFor="let gene of summ; let lastGene = last"><app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link><span *ngIf="!lastGene"> and </span></span><span *ngIf="!lastSumm">,</span></span>
-        </span>
-      </span>
-
-      <span *ngIf="range.summaryTranscripts">
-        <span *ngFor="let summ of range.summaryTranscripts; let lastSumm = last">
-          <span class="summary-transcript-and-comma">
-            <span *ngFor="let tr of summ; let lastTr = last"><span *ngIf="tr.gene"><app-gene-link class="app-link" [long]="false" [gene]="tr.gene" [displayString]="tr.name || tr.uniquename"></app-gene-link><span *ngIf="tr.protein"> (mRNA)</span></span><span *ngIf="!tr.gene"><a routerLink="/gene/{{tr.gene_uniquename}}">{{tr.name || tr.uniquename}}</a><span *ngIf="tr.protein"> (mRNA)</span></span><span *ngIf="!lastTr"> and </span></span><span *ngIf="!lastSumm">,</span>
+  @for (extPart of displayExtension; track extPart) {
+    <span class="extension-part">
+      <span [class.extension-rel-name]="highlightRelations" title="{{relTitle(extPart)}}">{{extPart.relTypeName}}</span>
+      @for (range of extPart.extRange; track range; let i = $index) {
+        <span>
+          @if (range.term) {
+            <span>
+              <app-term-link [term]="range.term">{{range.term.name}}</app-term-link>
+            </span>
+          }
+          @if (range.summaryTerms) {
+            <span>
+              <span class="summary-term-and-comma">@for (term of range.summaryTerms; track term; let lastTerm = $last) {
+                <span> <app-term-link [term]="term">{{term.name}}</app-term-link>@if (!lastTerm) {
+                <span>,</span>
+              }</span>
+            }</span>
           </span>
+        }
+        @if (range.gene) {
+          <span>
+            <app-gene-link class="app-link" [long]="false" [gene]="range.gene"></app-gene-link>
+          </span>
+        }
+        @if (range.transcript) {
+          <span>
+            @if (range.transcript.gene) {
+              <span>
+                <app-gene-link class="app-link" [long]="false" [gene]="range.transcript.gene"
+                [displayString]="range.transcript.name || range.transcript.uniquename"></app-gene-link>
+                @if (range.transcript.protein) {
+                  <span>(mRNA)</span>
+                }
+              </span>
+            }
+            @if (!range.transcript.gene) {
+              <a routerLink="/gene/{{range.transcript.gene_uniquename}}">{{range.transcript.uniquename}}</a>
+            }
+          </span>
+        }
+        @if (range.promoter) {
+          <span>
+            @if (range.promoter.gene) {
+              <span>
+                promoter of <app-gene-link class="app-link" [long]="false" [gene]="range.promoter.gene"></app-gene-link>
+              </span>
+            }
+            @if (range.promoter.displayName) {
+              <span>
+                {{range.promoter.displayName}}
+              </span>
+            }
+          </span>
+        }
+        @if (range.summary_residues) {
+          <span>
+            @for (residue of range.summary_residues; track residue; let lastSumm = $last) {
+              <span>
+                <span [popover]="residueTitle(residue)" triggers="mouseenter:mouseleave"
+                container="body">{{displayResidue(extPart.relTypeName, residue)}}</span>@if (!lastSumm) {
+                <span>, </span>
+              }
+            </span>
+          }
+        </span>
+      }
+      @if (range.summaryGenes) {
+        <span>
+          @for (summ of range.summaryGenes; track summ; let lastSumm = $last) {
+            <span>
+              <span class="summary-gene-and-comma">@for (gene of summ; track gene; let lastGene = $last) {
+                <span><app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>@if (!lastGene) {
+                <span> and </span>
+              }</span>
+              }@if (!lastSumm) {
+              <span>,</span>
+            }</span>
+          </span>
+        }
+      </span>
+    }
+    @if (range.summaryTranscripts) {
+      <span>
+        @for (summ of range.summaryTranscripts; track summ; let lastSumm = $last) {
+          <span>
+            <span class="summary-transcript-and-comma">
+              @for (tr of summ; track tr; let lastTr = $last) {
+                <span>@if (tr.gene) {
+                  <span><app-gene-link class="app-link" [long]="false" [gene]="tr.gene" [displayString]="tr.name || tr.uniquename"></app-gene-link>@if (tr.protein) {
+                  <span> (mRNA)</span>
+                }</span>
+                }@if (!tr.gene) {
+                <span><a routerLink="/gene/{{tr.gene_uniquename}}">{{tr.name || tr.uniquename}}</a>@if (tr.protein) {
+                <span> (mRNA)</span>
+              }</span>
+              }@if (!lastTr) {
+              <span> and </span>
+            }</span>
+            }@if (!lastSumm) {
+            <span>,</span>
+          }
         </span>
       </span>
-
-      <span *ngIf="range.misc">
-        <a *ngIf="range.misc.link" [attr.href]="range.misc.link">{{range.misc.value}}</a><span *ngIf="!range.misc.link">{{range.misc.value}}</span>
-      </span>
-
-      <span *ngIf="range.gene_product">
-        <a title="{{range.gene_product.id}}"
-           [attr.href]="range.gene_product.link">{{range.gene_product.displayName}}</a>
-      </span>
-
-      <span *ngIf="range.gene_and_gene_product">
-        <app-gene-link *ngIf="range.gene_and_gene_product.gene"
-                       class="app-link" [long]="false" [gene]="range.gene_and_gene_product.gene"></app-gene-link>
-        (<a title="{{range.gene_and_gene_product.product.name || range.gene_and_gene_product.product.id}}"
-           [attr.href]="range.gene_and_gene_product.product.link">{{range.gene_and_gene_product.product.displayName}}</a>)
-      </span>
-
-      <span *ngIf="range.domain">
-        <a title="{{range.domain.id}}"
-           [attr.href]="range.domain.link">{{range.domain.id}}</a>
-      </span>
-    </span>
+    }
   </span>
+}
+@if (range.misc) {
+  <span>
+    @if (range.misc.link) {
+      <a [attr.href]="range.misc.link">{{range.misc.value}}</a>
+      }@if (!range.misc.link) {
+      <span>{{range.misc.value}}</span>
+    }
+  </span>
+}
+@if (range.gene_product) {
+  <span>
+    <a title="{{range.gene_product.id}}"
+    [attr.href]="range.gene_product.link">{{range.gene_product.displayName}}</a>
+  </span>
+}
+@if (range.gene_and_gene_product) {
+  <span>
+    @if (range.gene_and_gene_product.gene) {
+      <app-gene-link
+      class="app-link" [long]="false" [gene]="range.gene_and_gene_product.gene"></app-gene-link>
+    }
+    (<a title="{{range.gene_and_gene_product.product.name || range.gene_and_gene_product.product.id}}"
+  [attr.href]="range.gene_and_gene_product.product.link">{{range.gene_and_gene_product.product.displayName}}</a>)
+</span>
+}
+@if (range.domain) {
+  <span>
+    <a title="{{range.domain.id}}"
+    [attr.href]="range.domain.link">{{range.domain.id}}</a>
+  </span>
+}
+</span>
+}
+</span>
+}
 </span>

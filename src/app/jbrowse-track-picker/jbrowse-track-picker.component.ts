@@ -1,5 +1,5 @@
-import { Component, OnInit, OnChanges, Input, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Component, OnInit, OnChanges, Input, Inject, DOCUMENT } from '@angular/core';
+
 
 import { ToastrService } from 'ngx-toastr';
 

@@ -1,18 +1,34 @@
-<div *ngIf="geneSlimTerms && annotationType" class="slim-summary">
-  <div *ngIf="geneSlimTerms.length > 0">
-  <div>
-    <a *ngIf="annotationType.slim_link" class="heading" routerLink="{{annotationType.slim_link}}">{{annotationType.slim_description}}</a>
-    <span *ngIf="!annotationType.slim_link" class="heading">{{annotationType.slim_description}}</span>
+@if (geneSlimTerms && annotationType) {
+  <div class="slim-summary">
+    @if (geneSlimTerms.length > 0) {
+      <div>
+        <div>
+          @if (annotationType.slim_link) {
+            <a class="heading" routerLink="{{annotationType.slim_link}}">{{annotationType.slim_description}}</a>
+          }
+          @if (!annotationType.slim_link) {
+            <span class="heading">{{annotationType.slim_description}}</span>
+          }
+        </div>
+        <div class="slim-link-container">
+          @for (element of geneSlimTerms; track element) {
+            <span class="slim-links">
+              <app-term-link [term]="element"><span>{{element.name}}</span></app-term-link>
+            </span>
+          }
+        </div>
+      </div>
+    }
+    @if (geneSlimTerms.length == 0) {
+      <div class="heading">
+        This gene product is not currently assigned to any
+        @if (annotationType.slim_link) {
+          <a routerLink="{{annotationType.slim_link}}">{{annotationType.slim_no_category_text}}</a>
+        }
+        @if (!annotationType.slim_link) {
+          <span>{{annotationType.slim_no_category_text}}</span>
+        }
+      </div>
+    }
   </div>
-  <div class="slim-link-container">
-  <span class="slim-links" *ngFor="let element of geneSlimTerms">
-    <app-term-link [term]="element"><span>{{element.name}}</span></app-term-link>
-  </span>
-  </div>
-  </div>
-  <div class="heading" *ngIf="geneSlimTerms.length == 0">
-    This gene product is not currently assigned to any
-    <a *ngIf="annotationType.slim_link" routerLink="{{annotationType.slim_link}}">{{annotationType.slim_no_category_text}}</a>
-    <span *ngIf="!annotationType.slim_link">{{annotationType.slim_no_category_text}}</span>
-  </div>
-</div>
+}

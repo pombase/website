@@ -1,183 +1,258 @@
-<div *ngIf="resultsReady" id="id-mapper-results">
-  <h2 class="id-heading">
-    Mapping tool results for {{identifierMapperService.mapperType.displayName}} identifiers
-  </h2>
-
-  <div class="id-results-main">
-  <button class="id-reset btn btn-primary"
-          (click)="backToInput()">
-    &larr; Go back
-  </button>
-
-  <div *ngIf="hasMatches()">
-    <div class="found-message">
-      Found {{allMatchesCount()}} {{organismCommonName}} {{geneOrGenes()}}.
-    </div>
-    <div class="send-genes">
-      Use the {{geneOrGenes()}} as a gene list in the Advanced Search:
-      <span *ngIf="showSubSetSelector()">
-        <select class="subset-selector" [(ngModel)]="subsetForQueryBuilder">
-          <option [ngValue]="'all'">All matches</option>
-          <option *ngIf="hasOneToOneMatches()" [ngValue]="'one-to-one'">One to one matches</option>
-          <option *ngIf="hasOneToManyMatches()" [ngValue]="'one-to-many'">One to many matches</option>
-          <option *ngIf="hasManyToOneMatches()" [ngValue]="'many-to-one'">Many to one matches</option>
-          <option *ngIf="hasManyToManyMatches()" [ngValue]="'many-to-many'">Many to many matches</option>
-        </select>
-      </span>
-      <button class="btn btn-primary" (click)="sendToQueryBuilder()">Use {{geneOrGenes()}}</button>
-    </div>
-  </div>
-
-  <div class="not-found-section" *ngIf="notFound().length != 0 && hasMatches()">
-    <div *ngIf="showingAllNotFound()">
-      <div class="not-found-heading">
-        These {{identifierMapperService.mapperType.displayName}} identifiers could not be found:
-      </div>
-      <div class="not-found-ids">
-        <span *ngFor="let id of notFound()">{{id}} </span>
-      </div>
-    </div>
-    <div *ngIf="!showingAllNotFound()">
-      <div class="not-found-heading">
-        {{notFound().length}} {{identifierMapperService.mapperType.displayName}} identifiers could not be found, showing first {{INITIAL_NOT_FOUND}}:
-      </div>
-      <div class="not-found-ids">
-        <span *ngFor="let id of displayNotFoundList()">{{id}} </span>
-      </div>
-      <div class="show-all-link">
-        <a (click)="revealAllNotFound()">Show all identifiers ...</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="not-found-section" *ngIf="notFound().length != 0 && !hasMatches()">
-    <div class="not-found-heading">
-      No matching {{organismCommonName}} genes were found for {{identifierMapperService.mapperType.displayName}} identifiers.
-    </div>
-  </div>
-
-  <div class="one-one-section" *ngIf="hasOneToOneMatches()">
-    <div class="one-one-heading">
-      <span *ngIf="oneToOneMatchesCount() == 1">One identifier</span>
-      <span *ngIf="oneToOneMatchesCount() != 1">{{oneToOneMatchesCount()}} identifiers</span>
-      matched a single gene (one-to-one matches):
-    </div>
-    <div *ngIf="!showAllOneToOne()" class="show-all-link">
-      <a (click)="revealAllOneToOne()">Show matches ...</a>
-    </div>
-    <div *ngIf="showAllOneToOne() && oneToOneMatchesCount() != 1" class="hide-all-link">
-      <a (click)="hideAllOneToOne()">Hide matches</a>
-    </div>
-    <table *ngIf="showAllOneToOne()">
-      <thead>
-        <th>Identifier</th>
-        <th>{{organismCommonName}} gene</th>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of oneToOneMatches() | keyvalue">
-          <td>{{item.key}}</td>
-          <td>
-            <app-gene-link [long]="true" [gene]="item.value"></app-gene-link>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="one-to-many-section" *ngIf="hasOneToManyMatches()">
-    <div class="multi-heading">
-      <span *ngIf="oneToManyMatchesCount() == 1">One identifier</span>
-      <span *ngIf="oneToManyMatchesCount() != 1">{{oneToManyMatchesCount()}} identifiers</span>
-
-      in your list mapped to multiple genes (paralogs) in {{organismCommonName}}.
-      All paralogs were included.
-    </div>
-    <div *ngIf="!showAllOneToMany()" class="show-all-link">
-      <a (click)="revealAllOneToMany()">Show matches ...</a>
-    </div>
-    <div *ngIf="showAllOneToMany() && oneToManyMatchesCount() != 1" class="hide-all-link">
-      <a (click)="hideAllOneToMany()">Hide matches</a>
-    </div>
-    <table *ngIf="showAllOneToMany()">
-      <thead>
-        <th>Identifier</th>
-        <th>{{organismCommonName}} genes</th>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of oneToManyMatches() | keyvalue">
-          <td>{{item.key}}</td>
-          <td>
-            <div *ngFor="let gene of item.value">
-              <app-gene-link [long]="true" [gene]="gene"></app-gene-link>
+@if (resultsReady) {
+  <div id="id-mapper-results">
+    <h2 class="id-heading">
+      Mapping tool results for {{identifierMapperService.mapperType.displayName}} identifiers
+    </h2>
+    <div class="id-results-main">
+      <button class="id-reset btn btn-primary"
+        (click)="backToInput()">
+        &larr; Go back
+      </button>
+      @if (hasMatches()) {
+        <div>
+          <div class="found-message">
+            Found {{allMatchesCount()}} {{organismCommonName}} {{geneOrGenes()}}.
+          </div>
+          <div class="send-genes">
+            Use the {{geneOrGenes()}} as a gene list in the Advanced Search:
+            @if (showSubSetSelector()) {
+              <span>
+                <select class="subset-selector" [(ngModel)]="subsetForQueryBuilder">
+                  <option [ngValue]="'all'">All matches</option>
+                  @if (hasOneToOneMatches()) {
+                    <option [ngValue]="'one-to-one'">One to one matches</option>
+                  }
+                  @if (hasOneToManyMatches()) {
+                    <option [ngValue]="'one-to-many'">One to many matches</option>
+                  }
+                  @if (hasManyToOneMatches()) {
+                    <option [ngValue]="'many-to-one'">Many to one matches</option>
+                  }
+                  @if (hasManyToManyMatches()) {
+                    <option [ngValue]="'many-to-many'">Many to many matches</option>
+                  }
+                </select>
+              </span>
+            }
+            <button class="btn btn-primary" (click)="sendToQueryBuilder()">Use {{geneOrGenes()}}</button>
+          </div>
+        </div>
+      }
+      @if (notFound().length != 0 && hasMatches()) {
+        <div class="not-found-section">
+          @if (showingAllNotFound()) {
+            <div>
+              <div class="not-found-heading">
+                These {{identifierMapperService.mapperType.displayName}} identifiers could not be found:
+              </div>
+              <div class="not-found-ids">
+                @for (id of notFound(); track id) {
+                  <span>{{id}} </span>
+                }
+              </div>
             </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="many-to-one-section" *ngIf="hasManyToOneMatches()">
-    <div class="multi-heading">
-      Many to one matches - paralogs from
-      {{identifierMapperService.mapperType.displayName}} that match a {{organismCommonName}} gene:
-    </div>
-    <div *ngIf="!showAllManyToOne()" class="show-all-link">
-      <a (click)="revealAllManyToOne()">Show matches ...</a>
-    </div>
-    <div *ngIf="showAllManyToOne() && manyToOneMatchesCount() != 1" class="hide-all-link">
-      <a (click)="hideAllManyToOne()">Hide matches</a>
-    </div>
-    <table *ngIf="showAllManyToOne()">
-      <thead>
-        <th>Identifiers</th>
-        <th>{{organismCommonName}} gene</th>
-      </thead>
-      <tbody>
-        <tr *ngFor="let item of manyToOneMatches() | keyvalue">
-          <td>
-            <div *ngFor="let queryId of item.value">
-              {{queryId}}
+          }
+          @if (!showingAllNotFound()) {
+            <div>
+              <div class="not-found-heading">
+                {{notFound().length}} {{identifierMapperService.mapperType.displayName}} identifiers could not be found, showing first {{INITIAL_NOT_FOUND}}:
+              </div>
+              <div class="not-found-ids">
+                @for (id of displayNotFoundList(); track id) {
+                  <span>{{id}} </span>
+                }
+              </div>
+              <div class="show-all-link">
+                <a (click)="revealAllNotFound()">Show all identifiers ...</a>
+              </div>
             </div>
-          </td>
-          <td>
-            <app-gene-link *ngIf="geneSummaryMap" [long]="true" [gene]="geneSummaryMap[item.key]"></app-gene-link>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="many-to-many-section" *ngIf="hasManyToManyMatches()">
-    <div class="multi-heading">
-      Many to many matches - {{identifierMapperService.mapperType.displayName}} paralogs
-      that match {{organismCommonName}} paralogs:
-    </div>
-    <div *ngIf="!showAllManyToMany()" class="show-all-link">
-      <a (click)="revealAllManyToMany()">Show matches ...</a>
-    </div>
-    <div *ngIf="showAllManyToMany() && manyToManyMatchesCount() != 1" class="hide-all-link">
-      <a (click)="hideAllManyToMany()">Hide matches</a>
-    </div>
-    <table *ngIf="showAllManyToMany()">
-      <thead>
-        <th>Identifiers</th>
-        <th>{{organismCommonName}} genes</th>
-      </thead>
-      <tbody>
-        <tr *ngFor="let group of manyToManyMatches()">
-          <td>
-            <div *ngFor="let queryId of group[0]">
-              {{queryId}}
+          }
+        </div>
+      }
+      @if (notFound().length != 0 && !hasMatches()) {
+        <div class="not-found-section">
+          <div class="not-found-heading">
+            No matching {{organismCommonName}} genes were found for {{identifierMapperService.mapperType.displayName}} identifiers.
+          </div>
+        </div>
+      }
+      @if (hasOneToOneMatches()) {
+        <div class="one-one-section">
+          <div class="one-one-heading">
+            @if (oneToOneMatchesCount() == 1) {
+              <span>One identifier</span>
+            }
+            @if (oneToOneMatchesCount() != 1) {
+              <span>{{oneToOneMatchesCount()}} identifiers</span>
+            }
+            matched a single gene (one-to-one matches):
+          </div>
+          @if (!showAllOneToOne()) {
+            <div class="show-all-link">
+              <a (click)="revealAllOneToOne()">Show matches ...</a>
             </div>
-          </td>
-          <td>
-            <div *ngFor="let geneSummary of group[1]">
-              <app-gene-link [long]="true" [gene]="geneSummary"></app-gene-link>
+          }
+          @if (showAllOneToOne() && oneToOneMatchesCount() != 1) {
+            <div class="hide-all-link">
+              <a (click)="hideAllOneToOne()">Hide matches</a>
             </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+          }
+          @if (showAllOneToOne()) {
+            <table>
+              <thead>
+                <th>Identifier</th>
+                <th>{{organismCommonName}} gene</th>
+              </thead>
+              <tbody>
+                @for (item of oneToOneMatches() | keyvalue; track item) {
+                  <tr>
+                    <td>{{item.key}}</td>
+                    <td>
+                      <app-gene-link [long]="true" [gene]="item.value"></app-gene-link>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </div>
+      }
+      @if (hasOneToManyMatches()) {
+        <div class="one-to-many-section">
+          <div class="multi-heading">
+            @if (oneToManyMatchesCount() == 1) {
+              <span>One identifier</span>
+            }
+            @if (oneToManyMatchesCount() != 1) {
+              <span>{{oneToManyMatchesCount()}} identifiers</span>
+            }
+            in your list mapped to multiple genes (paralogs) in {{organismCommonName}}.
+            All paralogs were included.
+          </div>
+          @if (!showAllOneToMany()) {
+            <div class="show-all-link">
+              <a (click)="revealAllOneToMany()">Show matches ...</a>
+            </div>
+          }
+          @if (showAllOneToMany() && oneToManyMatchesCount() != 1) {
+            <div class="hide-all-link">
+              <a (click)="hideAllOneToMany()">Hide matches</a>
+            </div>
+          }
+          @if (showAllOneToMany()) {
+            <table>
+              <thead>
+                <th>Identifier</th>
+                <th>{{organismCommonName}} genes</th>
+              </thead>
+              <tbody>
+                @for (item of oneToManyMatches() | keyvalue; track item) {
+                  <tr>
+                    <td>{{item.key}}</td>
+                    <td>
+                      @for (gene of item.value; track gene) {
+                        <div>
+                          <app-gene-link [long]="true" [gene]="gene"></app-gene-link>
+                        </div>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </div>
+      }
+      @if (hasManyToOneMatches()) {
+        <div class="many-to-one-section">
+          <div class="multi-heading">
+            Many to one matches - paralogs from
+            {{identifierMapperService.mapperType.displayName}} that match a {{organismCommonName}} gene:
+          </div>
+          @if (!showAllManyToOne()) {
+            <div class="show-all-link">
+              <a (click)="revealAllManyToOne()">Show matches ...</a>
+            </div>
+          }
+          @if (showAllManyToOne() && manyToOneMatchesCount() != 1) {
+            <div class="hide-all-link">
+              <a (click)="hideAllManyToOne()">Hide matches</a>
+            </div>
+          }
+          @if (showAllManyToOne()) {
+            <table>
+              <thead>
+                <th>Identifiers</th>
+                <th>{{organismCommonName}} gene</th>
+              </thead>
+              <tbody>
+                @for (item of manyToOneMatches() | keyvalue; track item) {
+                  <tr>
+                    <td>
+                      @for (queryId of item.value; track queryId) {
+                        <div>
+                          {{queryId}}
+                        </div>
+                      }
+                    </td>
+                    <td>
+                      @if (geneSummaryMap) {
+                        <app-gene-link [long]="true" [gene]="geneSummaryMap[item.key]"></app-gene-link>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </div>
+      }
+      @if (hasManyToManyMatches()) {
+        <div class="many-to-many-section">
+          <div class="multi-heading">
+            Many to many matches - {{identifierMapperService.mapperType.displayName}} paralogs
+            that match {{organismCommonName}} paralogs:
+          </div>
+          @if (!showAllManyToMany()) {
+            <div class="show-all-link">
+              <a (click)="revealAllManyToMany()">Show matches ...</a>
+            </div>
+          }
+          @if (showAllManyToMany() && manyToManyMatchesCount() != 1) {
+            <div class="hide-all-link">
+              <a (click)="hideAllManyToMany()">Hide matches</a>
+            </div>
+          }
+          @if (showAllManyToMany()) {
+            <table>
+              <thead>
+                <th>Identifiers</th>
+                <th>{{organismCommonName}} genes</th>
+              </thead>
+              <tbody>
+                @for (group of manyToManyMatches(); track group) {
+                  <tr>
+                    <td>
+                      @for (queryId of group[0]; track queryId) {
+                        <div>
+                          {{queryId}}
+                        </div>
+                      }
+                    </td>
+                    <td>
+                      @for (geneSummary of group[1]; track geneSummary) {
+                        <div>
+                          <app-gene-link [long]="true" [gene]="geneSummary"></app-gene-link>
+                        </div>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        </div>
+      }
+    </div>
   </div>
-  </div>
-</div>
+}
