@@ -15,7 +15,9 @@
         </div>
       </div>
       <div id="header-search-box">
+        @if (searchBoxMode() == 'other') {
         <app-search-box [frontPageMode]="searchBoxMode()"></app-search-box>
+        }
       </div>
     </div>
 
