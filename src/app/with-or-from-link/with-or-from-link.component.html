@@ -40,13 +40,6 @@
       triggers=""
       (mouseenter)="mouseEnter()"
       (mouseleave)="mouseLeave()"
-      placement="bottom" container="body">
-      @if (linkUrl) {
-        <a class="with-from-id" href="{{linkUrl}}">{{displayIdentifier}}</a>
-      }
-      @if (!linkUrl) {
-        <span class="with-from-id">{{displayIdentifier}}</span>
-      }
-    </span>
-  }
-</span>
+      placement="bottom" container="body">@if (linkUrl) {
+        <a class="with-from-id" href="{{linkUrl}}">{{displayIdentifier}}</a>}@if (!linkUrl) {
+          <span class="with-from-id">{{displayIdentifier}}</span>}</span>}</span>

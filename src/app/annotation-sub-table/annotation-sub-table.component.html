@@ -342,9 +342,7 @@
                   <span>with
                     @for (withVal of annotation.withs; track withVal; let lastWith = $last) {
                       <span>
-                        <app-with-or-from-link [withOrFrom]="withVal"></app-with-or-from-link>@if (!lastWith) {
-                        <span>, </span>
-                      }
+                        <app-with-or-from-link [withOrFrom]="withVal"></app-with-or-from-link>@if (!lastWith) {<span>, </span>}
                     </span>
                   }
                 </span>
@@ -353,9 +351,7 @@
                 <span>from
                   @for (fromVal of annotation.froms; track fromVal; let lastFrom = $last) {
                     <span>
-                      <app-with-or-from-link [withOrFrom]="fromVal"></app-with-or-from-link>@if (!lastFrom) {
-                      <span>, </span>
-                    }
+                      <app-with-or-from-link [withOrFrom]="fromVal"></app-with-or-from-link>@if (!lastFrom) {<span>, </span>}
                   </span>
                 }
               </span>
@@ -473,9 +469,7 @@
             <span>
               @for (gene of getSummaryRowGenes(termAnnotation, idx); track gene; let lastGene = $last) {
                 <span>
-                  <app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>@if (!lastGene) {
-                  <span>, </span>
-                }
+                  <app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>@if (!lastGene) {<span>, </span>}
               </span>
             }
           </span>
@@ -484,9 +478,7 @@
           <span>
             @for (genotype of getSummaryRowGenotypes(termAnnotation, idx); track genotype; let lastGenotype = $last) {
               <span>
-                <app-genotype-link class="app-link" [genotype]="genotype"></app-genotype-link>@if (!lastGenotype) {
-                <span>, &nbsp;</span>
-              }
+                <app-genotype-link class="app-link" [genotype]="genotype"></app-genotype-link>@if (!lastGenotype) {<span>, &nbsp;</span>}
             </span>
           }
         </span>

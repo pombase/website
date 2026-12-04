@@ -55,9 +55,7 @@
           <div class="protein-feature-title">Coordinates of predicted trans-membrane domains <span style="white-space: nowrap">(from <a href="https://services.healthtech.dtu.dk/services/TMHMM-2.0/">TMHMM</a>)</span>: </div>
           @for (coord of geneDetails.tm_domain_coords; track coord; let lastPair = $last) {
             <span>
-              {{coord.range.start}}..{{coord.range.end}}@if (!lastPair) {
-              <span>,</span>
-            }
+              {{coord.range.start}}..{{coord.range.end}}@if (!lastPair) {<span>,</span>}
           </span>
         }
       </div>
@@ -67,9 +65,7 @@
         <div class="protein-feature-title">Coordinates of predicted trans-membrane domains <span style="white-space: nowrap">(from <a href="https://dtu.biolib.com/DeepTMHMM/">DeepTMHMM</a>)</span>: </div>
         @for (coord of geneDetails.deeptmhmm_domain_coords; track coord; let lastPair = $last) {
           <span>
-            {{coord.range.start}}..{{coord.range.end}}@if (!lastPair) {
-            <span>,</span>
-          }
+            {{coord.range.start}}..{{coord.range.end}}@if (!lastPair) {<span>,</span>}
         </span>
       }
     </div>

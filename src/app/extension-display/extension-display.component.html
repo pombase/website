@@ -12,9 +12,7 @@
           @if (range.summaryTerms) {
             <span>
               <span class="summary-term-and-comma">@for (term of range.summaryTerms; track term; let lastTerm = $last) {
-                <span> <app-term-link [term]="term">{{term.name}}</app-term-link>@if (!lastTerm) {
-                <span>,</span>
-              }</span>
+                <span> <app-term-link [term]="term">{{term.name}}</app-term-link>@if (!lastTerm) {<span>,</span>}</span>
             }</span>
           </span>
         }
@@ -58,9 +56,7 @@
             @for (residue of range.summary_residues; track residue; let lastSumm = $last) {
               <span>
                 <span [popover]="residueTitle(residue)" triggers="mouseenter:mouseleave"
-                container="body">{{displayResidue(extPart.relTypeName, residue)}}</span>@if (!lastSumm) {
-                <span>, </span>
-              }
+                container="body">{{displayResidue(extPart.relTypeName, residue)}}</span>@if (!lastSumm) {<span>, </span>}
             </span>
           }
         </span>
@@ -70,12 +66,7 @@
           @for (summ of range.summaryGenes; track summ; let lastSumm = $last) {
             <span>
               <span class="summary-gene-and-comma">@for (gene of summ; track gene; let lastGene = $last) {
-                <span><app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>@if (!lastGene) {
-                <span> and </span>
-              }</span>
-              }@if (!lastSumm) {
-              <span>,</span>
-            }</span>
+                <span><app-gene-link class="app-link" [long]="false" [gene]="gene"></app-gene-link>@if (!lastGene) {<span> and </span>}</span>}@if (!lastSumm) {<span>,</span>}</span>
           </span>
         }
       </span>
@@ -97,9 +88,7 @@
               }@if (!lastTr) {
               <span> and </span>
             }</span>
-            }@if (!lastSumm) {
-            <span>,</span>
-          }
+            }@if (!lastSumm) {<span>,</span>}
         </span>
       </span>
     }

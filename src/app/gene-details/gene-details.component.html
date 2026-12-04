@@ -148,9 +148,7 @@
           <div>
             @for (nameDesc of geneDetails.name_descriptions; track nameDesc; let i = $index) {
               <span>
-                {{nameDesc}}@if (i < geneDetails.name_descriptions.length - 1) {
-                <span>,<br/></span>
-              }
+                {{nameDesc}}@if (i < geneDetails.name_descriptions.length - 1) {<span>,<br/></span>}
             </span>
           }
         </div>

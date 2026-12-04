@@ -40,12 +40,7 @@
                       title="Reference for this definition"
                     >{{xrefDetail.identifier}}</span>
                     }@if (!xrefDetail.refShort && xrefDetail.url) {
-                    <a
-                    href="{{xrefDetail.url}}">{{xrefDetail.identifier}}</a>
-                    }@if (i < defXrefs.length - 1) {
-                    <span
-                    >, </span>
-                  }</span>
+                    <a href="{{xrefDetail.url}}">{{xrefDetail.identifier}}</a>}@if (i < defXrefs.length - 1) {<span>, </span>}</span>
                   }]
                 </span>
               }

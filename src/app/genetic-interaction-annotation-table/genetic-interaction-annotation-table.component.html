@@ -13,9 +13,7 @@
         @for (source of interactionSources; track source; let i = $index) {
           <span>
             <a href="{{source.url}}">{{source.name}}</a>
-            @if (i != interactionSources.length - 1) {
-              <span>, </span>
-            }
+            @if (i != interactionSources.length - 1) {<span>, </span>}
           </span>
           } and
           {{siteName}}
