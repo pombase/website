@@ -321,14 +321,12 @@
                   <div class="header">
                     &gt;{{getSequenceHeader()}}
                   </div>
-                  <div class="residues">@for (part of getDisplaySequence()!.getParts(); track part) {
-                    <span class="residue-part"
+                  <div class="residues">@for (part of getDisplaySequence()!.getParts(); track part) {<span class="residue-part"
                       title="{{partTitle(part)}}" class="{{partClass(part)}}"
                       #partSpan
                       (mouseenter)="mouseenter(part)" (mouseleave)="mouseleave()"
                       (mousedown)="clearManualSelection()"
-                    [attr.data-part-id]="part.partId">{{part.residues}}</span>
-                  }</div>
+                    [attr.data-part-id]="part.partId">{{part.residues}}</span>}</div>
                 </div>
               }
               @if (!wrappedSequence && showNucSequence) {
