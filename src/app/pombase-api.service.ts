@@ -1317,7 +1317,7 @@ export class PombaseAPIService {
                          referencesByUniquename, annotation.genotype.loci);
         annotation.genotype.displayNameLong = Util.genotypeDisplayName(annotation.genotype);
       }
-      if (annotation.reference_uniquename && typeof (annotation.reference) === 'string') {
+      if (annotation.reference_uniquename && typeof (annotation.reference_uniquename) === 'string') {
         annotation.reference = referencesByUniquename[annotation.reference_uniquename];
       }
     }
