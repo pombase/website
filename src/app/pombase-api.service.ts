@@ -701,7 +701,7 @@ export class GenotypeDetails {
   display_name: string;
   name: string;
   background: string;
-  comment: string;
+  comments: Array<string>;
   loci: Array<GenotypeLocus>;
   synonyms: Array<SynonymDetails>;
   cv_annotations: CvAnnotations;
@@ -1580,7 +1580,8 @@ export class PombaseAPIService {
     this.processLoci(allelesByUniquename, genesByUniquename,
                      referencesByUniquename, json.loci);
 
-    for (let fieldName of ['double_mutant_genetic_interactions', 'rescue_genetic_interactions']) {
+    for (let fieldName of ['double_mutant_genetic_interactions', 'rescue_genetic_interactions',
+                           'comments']) {
       if (typeof (json[fieldName]) === 'undefined') {
         json[fieldName] = [];
       }

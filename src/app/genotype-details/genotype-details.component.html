@@ -18,10 +18,10 @@
           <span [innerHTML]="genotypeDetails.name"></span>
         </div>
       }
-      @if (genotypeDetails.comment) {
+      @for (comment of genotypeDetails.comments; track comment) {
         <div class="genotype-comment">
           <span class="details-page-name-and-id-prefix">Comment:</span>
-          <span [innerHTML]="genotypeDetails.comment"></span>
+          <span [innerHTML]="comment"></span>
         </div>
       }
       <div id="genotype-summary" class="details-page-summary genotype-details-page-summary">
