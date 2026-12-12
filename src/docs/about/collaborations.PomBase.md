@@ -37,7 +37,12 @@
 
 - **[PHI-base](http://www.phi-base.org/)** is a pathogen-host interaction database. ${database_name} supports PHI-base by adapting Canto (our community curation tool) for their curation and advising on phenotype ontology and literature curation.
 
-- **[FlyBase](https://flybase.org/)** is a model organism for *Drosophila*. ${database_name} supports FlyBase by adapting Canto (our community curation tool) for their complex phenotype annotation.
+- **[FlyBase](https://flybase.org/)** is a model organism for
+  *Drosophila*. ${database_name} supports FlyBase by adapting Canto
+  (our community curation tool) for their complex phenotype
+  annotation.  We are also working collaboratively with FlyBase to
+  build a comprehensive GO-CAM model of eukaryotic mitochondrial
+  processes.
 
 - [**RNAcentral**](https://rnacentral.org/) is a non-coding RNA sequence database. As part of our data dissemination obligations, along with other model organism databases, we provide curated non-coding RNAs to RNA Central.
 
