@@ -271,8 +271,8 @@
 .gcbr-elixir-logo-row {
   padding: 0em;
   display: flex;
-  width: 95%;
   justify-content: space-between;
+  flex-wrap: wrap;
 }
 
 .gcbr-elixir-logo img {
@@ -280,7 +280,9 @@
 }
 
 .gcbr-elixir-logo {
-  margin-right: 1.5em;
+  margin-right: 2em;
+  margin-bottom: 1em;
+  display: inline-block;
 }
 
 .overview-block {
@@ -304,6 +306,10 @@
 
 .front-right details[open] .summary-details {
   display: none;
+}
+
+.mod-link-logo {
+  padding-right: 2em;
 }
 
 .mod-link-logo img {
