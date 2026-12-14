@@ -13,7 +13,7 @@
   }
 }
 
-@media (max-width: 1260px) and (min-width: 1000px), (max-width: 380px) {
+@media (max-width: 1260px) and (min-width: 1000px), (max-width: 420px) {
   .publication-count {
     display: none;
   }

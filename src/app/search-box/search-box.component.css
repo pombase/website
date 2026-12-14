@@ -30,6 +30,7 @@
   font-size: 75%;
   width: 32em;
   text-indent: 1em hanging;
+  white-space: wrap;
 }
 .example-header {
   font-weight: bold;
@@ -87,4 +88,14 @@
 
 .front-corner-mode {
   filter: opacity(60%);
+}
+
+.search-and-help {
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .search-and-help {
+    font-size: 90%;
+  }
 }
