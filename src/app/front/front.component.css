@@ -105,11 +105,18 @@
     font-size: 125%;
     padding-bottom: 1.5em;
   }
+
+  .search-box {
+    display: block;
+  }
 }
 
 @media (max-width: 799px) {
   .quick-links {
     padding: 0.5em 0;
+  }
+  .search-box {
+    display: none;
   }
 }
 

@@ -67,7 +67,7 @@ interface FieldAndOrth {
     standalone: false
 })
 export class SearchBoxComponent implements OnInit {
-  @Input() frontPageMode: 'front-big'|'front-corner'|'other' = 'other';
+  @Input() frontPageMode: 'front-big'|'other' = 'other';
   dataSource: Observable<Array<DisplayModel>>;
   noResults = false;
   waitingForServer = false;
@@ -771,12 +771,6 @@ export class SearchBoxComponent implements OnInit {
 
   clearBox(): void {
     this.fieldValue = '';
-  }
-
-  isGhostBox(): boolean {
-    return this.frontPageMode == 'front-corner' &&
-      this.fieldValue.length == 0 &&
-      !this.hasFocus;
   }
 
   onFocus() {

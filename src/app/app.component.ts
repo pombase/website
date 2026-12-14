@@ -63,16 +63,8 @@ export class AppComponent implements OnInit, AfterViewInit {
     return getAppConfig().footer.logos;
   }
 
-  showSearchBox(): boolean {
+  showFrontPageSearchBox(): boolean {
     return this.router.url !== '/' || this.deployConfigService.productionMode();
-  }
-
-  searchBoxMode(): 'front-corner'|'other' {
-    if (this.showSearchBox()) {
-      return 'other';
-    } else {
-      return 'front-corner';
-    }
   }
 
   ngAfterViewInit(): void {

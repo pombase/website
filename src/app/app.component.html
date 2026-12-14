@@ -14,10 +14,9 @@
           }
         </div>
       </div>
-      <div id="header-search-box">
-        @if (searchBoxMode() == 'other') {
-        <app-search-box [frontPageMode]="searchBoxMode()"></app-search-box>
-        }
+      <div id="header-search-box"
+           [ngClass]="{'front-header-search-box-style': !showFrontPageSearchBox()}"]>
+        <app-search-box [frontPageMode]="'other'"></app-search-box>
       </div>
     </div>
 

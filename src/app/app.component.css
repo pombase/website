@@ -26,6 +26,11 @@
   }
 }
 
+@media (min-width: 800px) {
+  .front-header-search-box-style {
+    display: none;
+  }
+}
 @media (max-width: 799px) {
   #header-main {
     height: 160px;
@@ -41,6 +46,10 @@
   #header-content, #content {
     padding: 0.3em;
     padding-left: 0.7em;
+  }
+
+  .front-header-search-box-style {
+    display: block;
   }
 }
 
