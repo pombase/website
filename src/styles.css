@@ -125,7 +125,7 @@ a, a:not([href]):not([tabindex]) {
   }
 }
 
-@media (min-width: 1300px) {
+@media (min-width: 1400px) {
   .details-page-summary {
     min-width: 1150px;
   }

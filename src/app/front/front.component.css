@@ -162,7 +162,7 @@
   margin: 0.2em;
 }
 
-@media (min-width: 1300px) {
+@media (min-width: 1400px) {
   .front-grid {
     display: grid;
     grid-template-rows: auto auto min-content min-content min-content;
@@ -197,7 +197,7 @@
   }
 }
 
-@media (min-width: 800px) and (max-width: 1299px) {
+@media (min-width: 800px) and (max-width: 1399px) {
   .front-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
