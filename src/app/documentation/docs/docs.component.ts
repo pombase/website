@@ -85,7 +85,9 @@ export class DocsComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     if (url.startsWith('/')) {
-      const path = url.substring(1);
+      // remove fragment for testing
+      const path = url.substring(1).replace(/#.*/,"");
+      
       return !!documentation.pages[path] || !!docPageAliases[path];
     } else {
       // the url should always start with "/" - this is a fall back

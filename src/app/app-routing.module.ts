@@ -260,7 +260,8 @@ const routes: Routes = [
 const routerModuleOptions: ExtraOptions = {
   preloadingStrategy: NoPreloading,
   anchorScrolling: 'enabled',
-  scrollPositionRestoration: 'enabled'
+  scrollPositionRestoration: 'enabled',
+  scrollOffset: [0, 20]
 };
 @NgModule({
   imports: [RouterModule.forRoot(routes, routerModuleOptions),
