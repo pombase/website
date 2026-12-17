@@ -162,7 +162,7 @@ PomBase: a Global Core Biodata Resource — growth, collaboration, and sustainab
 ::: { .pub-citation }
 Manuel Lera-Ramírez, Jürg Bähler, Juan Mata, Kim Rutherford, Charles S Hoffman, Sarah Lambert, Snezhana Oliferenko, Sophie G Martin, Kathleen L Gould, Li-Lin Du, Sarah A Sabatinos, Susan L Forsburg, Olaf Nielsen, Paul Nurse, Valerie Wood \
 Revised fission yeast gene and allele nomenclature guidelines for machine readability \
-*Genetics*, September 2023, iyad031 \
+*Genetics*, November 2023, iyad143 \
 [PMID:37758508](https://pubmed.ncbi.nlm.nih.gov/37758508/) [10.1093/genetics/iyad143](https://doi.org/10.1093/genetics/iyad143)
 :::
 
@@ -504,7 +504,7 @@ Gene Ontology Consortium: going forward.\
 McDowall MD, Harris MA, Lock A, Rutherford K, Staines DM, Bähler J,
 Kersey PJ, Oliver SG, Wood V.\
 PomBase 2015: updates to the fission yeast database.\
-*Nucleic Acids Res.* 2015 Jan;43(Database issue):D665-61. Epub 2014 Oct 31.\
+*Nucleic Acids Res.* 2015 Jan;43(Database issue):D656–D661. Epub 2014 Oct 31.\
 [PMID:25361970](http://www.ncbi.nlm.nih.gov/pubmed/?term=25361970) [DOI:10.1093/nar/gku1040](http://dx.doi.org/10.1093/nar/gku1040)
 :::
 
