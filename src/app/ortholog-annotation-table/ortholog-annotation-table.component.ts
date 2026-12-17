@@ -50,12 +50,15 @@ export class OrthologAnnotationTableComponent implements OnInit, OnChanges {
   constructor(private modalService: BsModalService) { }
 
   showFullProduct(geneUniquename: string, fullProduct: string) {
+    const initialState = {
+      title: 'Ortholog product for ' + geneUniquename,
+      message: fullProduct
+    };
     const config = {
       animated: false,
+      initialState,
     };
     this.fullProductRef = this.modalService.show(MessageDialogComponent, config);
-    this.fullProductRef.content.title = 'Ortholog product for ' + geneUniquename;
-    this.fullProductRef.content.message = fullProduct;
   }
 
   displayOrthologPredictionResources(): boolean {

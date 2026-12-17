@@ -70,12 +70,15 @@ export class InteractionAnnotationTableComponent implements OnInit, OnChanges {
   }
 
   showInteractionNote(annotation: DisplayAnnotation) {
+    const initialState = {
+      title: 'Interaction note',
+      message: annotation.interactionNote,
+    };
     const config = {
       animated: false,
+      initialState
     };
     this.interactionNoteRef = this.modalService.show(MessageDialogComponent, config);
-    this.interactionNoteRef.content.title = 'Interaction note';
-    this.interactionNoteRef.content.message = annotation.interactionNote;
   }
 
   makeQueryUrl(): string {
