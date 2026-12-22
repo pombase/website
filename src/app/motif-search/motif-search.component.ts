@@ -96,6 +96,7 @@ export class MotifSearchComponent implements OnInit {
       }))
       .subscribe({
         next: (results) => {
+          this.changeDetector.markForCheck();
           if (results.status === 'OK') {
             this.peptideResults = results.peptide_matches;
             if (this.peptideResults.length > 0) {
