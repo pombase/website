@@ -18,11 +18,24 @@ Engaging the scientific community in high-quality biocuration: a report on the I
 
 ### Journal articles
 
+::: { .pub-wrapper } :::
+::: { .publication-badges }
+<app-publication-badge [doi]="'10.17912/micropub-biology-10-years'"></app-publication-badge>
+:::
+::: { .pub-citation }
+Karen Yook, Daniela Raciti, Nicholas Stiffler, The microPublication Editorial Team,
+Paul Sternberg, Tim Schedl (Pascal Carme, Val Wood co-authors) \
+Editorial: microPublication Biology at 10 years and 2000 articles \
+*MicroPubl Biol*. 2026 \
+[10.17912/micropub-biology-10-years](https://doi.org/10.17912/micropub-biology-10-years)
+:::
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyag274'"></app-publication-badge>
 :::
 ::: { .pub-citation }
-
 Valerie Wood, Elspeth A Bruford, Steven J Marygold, Valerie B O’Donnell,
 Katja Röper, Jamie A Davies, Christine Orengo, Paul Nurse, Neil Hall \
 Invisible infrastructure at risk: funding crises threaten global bioscience research. \
@@ -30,6 +43,9 @@ Invisible infrastructure at risk: funding crises threaten global bioscience rese
 [Genetics Article](https://academic.oup.com/genetics/advance-article/doi/10.1093/genetics/iyag274/8876112) [10.1093/genetics/iyag274](https://doi.org/10.1093/genetics/iyag274)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1038/d41586-026-02575-5'"></app-publication-badge>
 :::
@@ -40,6 +56,9 @@ Treat biological databases as infrastructure, not projects. \
 [Correspondence](https://www.nature.com/articles/d41586-026-02575-5) [10.1038/d41586-026-02575-5](https://doi.org/10.1038/d41586-026-02575-5)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyag001'"></app-publication-badge>
 :::
@@ -50,6 +69,9 @@ PomBase in 2026: Expanding Knowledge, Modelling Connections \
 [PMID:41518600](https://pubmed.ncbi.nlm.nih.gov/41518600/) [10.1093/genetics/iyag001](https://doi.org/10.1093/genetics/iyag001)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/bioadv/vbag028'"></app-publication-badge>
 :::
@@ -60,6 +82,9 @@ AI-Driven Literature Curation  \
 [PMID:41695260](https://pubmed.ncbi.nlm.nih.gov/41695260/) [10.1093/bioadv/vbag028](https://doi.org/10.1093/bioadv/vbag028)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1101/2025.10.07.680945'"></app-publication-badge>
 :::
@@ -70,6 +95,9 @@ GOFlowLLM - Curating miRNA literature with Large Language Models and flowcharts 
 [PMID:41495476](https://pubmed.ncbi.nlm.nih.gov/41495476) [10.1093/bioinformatics/btaf683](https://doi.org/10.1093/bioinformatics/btaf683)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkaf1292'"></app-publication-badge>
 :::
@@ -80,6 +108,9 @@ The Gene Ontology knowledgebase in 2026. \
 [PMID:41413728](https://pubmed.ncbi.nlm.nih.gov/41413728/) [10.1093/nar/gkaf1292](https://doi.org/10.1093/nar/gkaf1292)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1101/2025.09.19.677274'"></app-publication-badge>
 :::
@@ -90,6 +121,9 @@ RNAcentral in 2026: Genes and literature integration \
 [PMID:41404707](https://pubmed.ncbi.nlm.nih.gov/41404707/) [10.1093/nar/gkaf1329](https://doi.org/10.1093/nar/gkaf1329)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyaf215'"></app-publication-badge>
 :::
@@ -100,6 +134,9 @@ Mondo: Integrating Disease Terminology Across Communities \
 [PMID:41052288](https://pubmed.ncbi.nlm.nih.gov/41052288/) [10.1093/genetics/iyaf215](https://doi.org/10.1093/genetics/iyaf215)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyaf027'"></app-publication-badge>
 :::
@@ -111,6 +148,9 @@ integrative phenomics \
 [10.1093/genetics/iyaf027](https://pubmed.ncbi.nlm.nih.gov/40048704/)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1038/s41586-025-08592-0'"></app-publication-badge>
 :::
@@ -122,6 +162,9 @@ A compendium of human gene functions derived from evolutionary modelling \
 [10.1038/s41586-025-08592-0](https://doi.org/10.1038/s41586-025-08592-0)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkae997'"></app-publication-badge>
 :::
@@ -132,6 +175,9 @@ The Pfam protein families database: embracing AI/ML \
 [PMID:39540428](https://pubmed.ncbi.nlm.nih.gov/39540428/) [10.1093/nar/gkae997](https://doi.org/10.1093/nar/gkae997)
 :::
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1186/s13326-024-00320-3'"></app-publication-badge>
 :::
@@ -144,6 +190,9 @@ Dynamic Retrieval Augmented Generation of Ontologies using Artificial Intelligen
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyae007'"></app-publication-badge>
 :::
@@ -156,6 +205,9 @@ PomBase: a Global Core Biodata Resource — growth, collaboration, and sustainab
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyad143'"></app-publication-badge>
 :::
@@ -168,6 +220,9 @@ Revised fission yeast gene and allele nomenclature guidelines for machine readab
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.7554/eLife.84658'"></app-publication-badge>
 :::
@@ -180,6 +235,9 @@ A framework for community curation of interspecies interactions literature \
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyad031'"></app-publication-badge>
 :::
@@ -192,6 +250,9 @@ The Gene Ontology knowledgebase in 2023 \
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/bioadv/vbac072'"></app-publication-badge>
 :::
@@ -205,6 +266,9 @@ distant homologues \
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/database/baac062'"></app-publication-badge>
 :::
@@ -217,6 +281,9 @@ A roadmap for the functional annotation of protein families: a community perspec
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyac001'"></app-publication-badge>
 :::
@@ -229,6 +296,9 @@ Making biological knowledge useful for humans and machines \
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyab222'"></app-publication-badge>
 :::
@@ -241,6 +311,9 @@ Fission stories: Using PomBase to understand _Schizosaccharomyces pombe_ biology
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/genetics/iyab223'"></app-publication-badge>
 :::
@@ -253,6 +326,9 @@ JaponicusDB: rapid deployment of a model organism database for an emerging model
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkab1037'"></app-publication-badge>
 :::
@@ -265,6 +341,9 @@ PHI-base in 2022: a multi-species phenotype database for Pathogen–Host Interac
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkaa1113'"></app-publication-badge>
 :::
@@ -277,6 +356,9 @@ The Gene Ontology resource: enriching a GOld mine.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1098/rsob.200149'"></app-publication-badge>
 :::
@@ -290,6 +372,9 @@ Term Matrix: a novel Gene Ontology annotation quality control system based on on
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkz997'"></app-publication-badge>
 :::
@@ -302,6 +387,9 @@ The Monarch Initiative in 2019: an integrative data and analytic platform connec
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkz904'"></app-publication-badge>
 :::
@@ -314,6 +402,9 @@ PHI-base: the pathogen-host interactions database.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/database/baaa028'"></app-publication-badge>
 :::
@@ -326,6 +417,9 @@ Community curation in PomBase: enabling fission yeast experts to provide detaile
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/femsyr/foz014'"></app-publication-badge>
 :::
@@ -338,6 +432,9 @@ Transcriptional regulation of the genes involved in protein metabolism and proce
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1098/rsob.180241'"></app-publication-badge>
 :::
@@ -351,6 +448,9 @@ Hidden in plain sight: What remains to be discovered in the eukaryotic proteome?
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gky1055'"></app-publication-badge>
 :::
@@ -363,6 +463,9 @@ The Gene Ontology Resource: 20 years and still GOing strong.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gky1034'"></app-publication-badge>
 :::
@@ -376,6 +479,9 @@ RNAcentral: a hub of information for non-coding RNA sequences.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gky961'"></app-publication-badge>
 :::
@@ -388,6 +494,9 @@ PomBase 2018: user-driven reimplementation of the fission yeast database provide
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/database/baz007'"></app-publication-badge>
 :::
@@ -400,6 +509,9 @@ Annotation of gene product function from high-throughput studies using the Gene 
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkw1089'"></app-publication-badge>
 :::
@@ -412,6 +524,9 @@ PHI-base: a new interface and further additions for the multi-species pathogen-h
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkw1108'"></app-publication-badge>
 :::
@@ -424,6 +539,9 @@ Expansion of the Gene Ontology knowledgebase and resources.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkw1008'"></app-publication-badge>
 :::
@@ -436,6 +554,9 @@ RNAcentral: a comprehensive database of non-coding RNA sequences.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1261/rna.055301.115'"></app-publication-badge>
 :::
@@ -448,6 +569,9 @@ Guidelines for the functional annotation of microRNAs using the Gene Ontology.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1186/s12915-016-0276-z'"></app-publication-badge>
 :::
@@ -460,6 +584,9 @@ Model organism databases: essential resources that need the support of both fund
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.3389/fgene.2015.00330'"></app-publication-badge>
 :::
@@ -472,6 +599,9 @@ AnGeLi: A Tool for the Analysis of Gene Lists from Fission Yeast.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1534/genetics.115.181503'"></app-publication-badge>
 :::
@@ -485,6 +615,9 @@ Hoffman CS, Wood V, Fantes PA.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gku1179'"></app-publication-badge>
 :::
@@ -497,6 +630,9 @@ Gene Ontology Consortium: going forward.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gku1040'"></app-publication-badge>
 :::
@@ -510,6 +646,9 @@ PomBase 2015: updates to the fission yeast database.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1016/j.tibtech.2014.05.003'"></app-publication-badge>
 :::
@@ -522,6 +661,9 @@ Improving functional annotation for industrial microbes: a case study with Pichi
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1371/journal.pone.0099864'"></app-publication-badge>
 :::
@@ -534,6 +676,9 @@ Representing kidney development using the gene ontology.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1186/1471-2105-15-155'"></app-publication-badge>
 :::
@@ -546,6 +691,9 @@ A method for increasing expressivity of Gene Ontology annotations using a compos
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/bioinformatics/btu103'"></app-publication-badge>
 :::
@@ -558,6 +706,9 @@ Canto: An online tool for community literature curation.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1186/1471-2164-14-513'"></app-publication-badge>
 :::
@@ -570,6 +721,9 @@ Dovetailing biology and chemistry: integrating the Gene Ontology with the ChEBI 
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/database/bat054'"></app-publication-badge>
 :::
@@ -582,6 +736,9 @@ A guide to best practices for Gene Ontology (GO) manual annotation.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1098/rsob.130053'"></app-publication-badge>
 :::
@@ -594,6 +751,9 @@ A genome-wide resource of cell cycle and cell shape genes of fission yeast.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gks1050'"></app-publication-badge>
 :::
@@ -606,6 +766,9 @@ Gene Ontology annotations and resources.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/bioinformatics/btt266'"></app-publication-badge>
 :::
@@ -618,6 +781,9 @@ FYPO: The Fission Yeast Phenotype Ontology.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/bioinformatics/bts577'"></app-publication-badge>
 :::
@@ -630,6 +796,9 @@ InterMine: a flexible data warehouse system for the integration and analysis of 
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/bioinformatics/bts250'"></app-publication-badge>
 :::
@@ -642,6 +811,9 @@ Semantic integration of physiology phenotypes with an application to the Cellula
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1371/journal.pcbi.1002386'"></app-publication-badge>
 :::
@@ -654,6 +826,9 @@ On the Use of Gene Ontology Annotations to Assess Functional Similarity among Or
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkr921'"></app-publication-badge>
 :::
@@ -666,6 +841,9 @@ modMine: flexible access to modENCODE data.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkr853'"></app-publication-badge>
 :::
@@ -679,6 +857,9 @@ PomBase: a comprehensive online resource for fission yeast.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1186/1471-2105-12-325'"></app-publication-badge>
 :::
@@ -691,6 +872,9 @@ How the gene ontology evolves.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1534/genetics.110.123497'"></app-publication-badge>
 :::
@@ -703,6 +887,9 @@ Augmented annotation of the Schizosaccharomyces pombe genome reveals additional 
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkr1028'"></app-publication-badge>
 :::
@@ -715,6 +902,9 @@ The Gene Ontology:enhancements for 2011.\
 
 <div class="clear-float"></div>
 
+::::::::::::::::::::::::
+
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1038/nbt.1628'"></app-publication-badge>
 :::
@@ -724,9 +914,11 @@ Analysis of a genome-wide set of gene deletions in the fission yeast Schizosacch
 *Nat Biotechnol.* 2010 Jun;28(6):617-623.  Epub 2010 May 16.\
 [PMID:20473289](http://www.ncbi.nlm.nih.gov/pubmed/20473289) [DOI:10.1038/nbt.1628](http://dx.doi.org/10.1038/nbt.1628)
 :::
+::::::::::::::::::::::::
 
 <div class="clear-float"></div>
 
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1093/nar/gkp1018'"></app-publication-badge>
 :::
@@ -736,10 +928,12 @@ The Gene Ontology in 2010: extensions and refinements.\
 *Nucleic Acids Res.* 2010 Jan;38(Database issue):D331-5. Epub 2009 Nov 17.\
 [PMID:19920128](http://www.ncbi.nlm.nih.gov/pubmed/19920128) [DOI:10.1093/nar/gkp1018](http://dx.doi.org/10.1093/nar/gkp1018)
 :::
+::::::::::::::::::::::::
 
 
 ### Book chapter
 
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.1007/978-1-4939-7737-6_4'"></app-publication-badge>
 :::
@@ -749,10 +943,12 @@ PomBase: The Scientific Resource for Fission Yeast.\
 In Kollmar M. (ed) *Eukaryotic Genomic Databases. Methods in Molecular Biology*, vol 1757. Humana Press, New York, NY\
 [DOI:10.1007/978-1-4939-7737-6_4](http://dx.doi.org/DOI:10.1007/978-1-4939-7737-6_4)
 :::
+::::::::::::::::::::::::
 
 
 ### Other documents
 
+::: { .pub-wrapper } :::
 ::: { .publication-badges }
 <app-publication-badge [doi]="'10.17863/CAM.36799'"></app-publication-badge>
 :::
@@ -762,7 +958,7 @@ New PomBase Website 2017, Group Leader Survey Summary. \
 *PomBase* 2017-12-01 \
 [10.17863/CAM.36799](https://doi.org/10.17863/CAM.36799)
 :::
-
+::::::::::::::::::::::::
 
 ### Posters
 
